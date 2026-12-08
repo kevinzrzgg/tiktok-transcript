@@ -52,6 +52,7 @@ const primary = {
   errorTooLong: "Use a recording of at most 10 minutes",
   errorLimits: "This file is too long or has too many sound channels. Use a clip of at most 10 minutes.",
   errorTimings: "We couldn't produce complete timings for this clip. Try another recording.",
+  timingsEstimated: "These are the words we heard. Their exact timings could not be verified, so the times shown are estimates; check caption files before publishing.",
   // header, footer and home page chrome
   brandName: "Tiktok Transcript",
   railCaption: "The clip is saved in the TikTok app first, then dropped on the tool.",

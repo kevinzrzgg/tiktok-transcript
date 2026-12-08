@@ -36,13 +36,13 @@ function SectionBlock({ section, index }: { section: Section; index: number }) {
           <h2 id={`${section.id}-h`}>{section.title}</h2>
           {section.body ? <p className="ss-lede"><Rich text={section.body} /></p> : null}
           {section.steps ? (
-            <ol className="ss-steps">{section.steps.map((step) => (
-              <li key={step.title}><h3>{step.title}</h3><p><Rich text={step.body} /></p></li>
+            <ol className="ss-steps">{section.steps.map((step, i) => (
+              <li key={i}><h3>{typeof step === "string" ? `Step ${i + 1}` : step.title}</h3><p><Rich text={typeof step === "string" ? step : step.body} /></p></li>
             ))}</ol>
           ) : null}
           {section.items ? (
-            <ul className={`ss-cards ss-cards-${Math.min(count, 3)}`}>{section.items.map((item) => (
-              <li key={item.title}><h3>{item.title}</h3><p><Rich text={item.body} /></p></li>
+            <ul className={`ss-cards ss-cards-${Math.min(count, 3)}`}>{section.items.map((item, i) => (
+              <li key={i}><h3>{typeof item === "string" ? "" : item.title}</h3><p><Rich text={typeof item === "string" ? item : item.body} /></p></li>
             ))}</ul>
           ) : null}
         </div>

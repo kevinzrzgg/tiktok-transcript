@@ -12,7 +12,7 @@ export default function AboutPage() {
           <section key={s.id} id={s.id} className="doc-section" aria-labelledby={`${s.id}-h`}>
             <h2 id={`${s.id}-h`}>{s.title}</h2>
             {s.body ? <p><Prose text={s.body} /></p> : null}
-            {s.items?.length ? <ul className="doc-bullets">{s.items.map((it, i) => <li key={i}><Prose text={it.body} /></li>)}</ul> : null}
+            {s.items?.length ? <ul className="doc-bullets">{s.items.map((it, i) => <li key={i}><Prose text={String(it)} /></li>)}</ul> : null}
           </section>
         ))}
       </div>

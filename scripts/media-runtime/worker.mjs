@@ -48,6 +48,6 @@ self.onmessage=async ({data})=>{
   const result=await transcriber(data.audio,{language:'english',task:'transcribe',return_timestamps:true,chunk_length_s:30,stride_length_s:5,max_new_tokens:256});
   partialTranscript=result.text;
   const highlights=buildTranscriptHighlights(result,data.audio.length/16000);
-  self.postMessage({id:data.id,ok:true,result,highlights,speech,durationMs:performance.now()-start});
+  self.postMessage({id:data.id,ok:true,result,highlights,chunks:highlights.chunks.map(c=>({timestamp:[c.start,c.end],text:c.text})),speech,durationMs:performance.now()-start});
  }catch(error){self.postMessage({id:data.id,ok:false,error:String(error?.message??error),partialTranscript,durationMs:performance.now()-start});}
 };

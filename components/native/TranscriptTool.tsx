@@ -72,6 +72,7 @@ export default function TranscriptTool({ ui, language = "en" }: { ui: Transcript
   const [copied, setCopied] = useState(false);
   const [dragging, setDragging] = useState(false);
   const [cancelNote, setCancelNote] = useState(false);
+  const [timingsEstimated, setTimingsEstimated] = useState(false);
 
   const inputRef = useRef<HTMLInputElement>(null);
   const audioRef = useRef<HTMLAudioElement>(null);
@@ -138,6 +139,13 @@ export default function TranscriptTool({ ui, language = "en" }: { ui: Transcript
       else if (reason instanceof Error && reason.message === "No speech detected") {
         durationRef.current = 0; setDuration(0);
         setLines([{ start: 0, end: 0, text: ui.noSpeech }]);
+        setProgress(100); setStatus("success");
+      } else if (reason instanceof Error && "partialText" in reason && (reason as { partialText: string | null }).partialText) {
+        // The words were heard but their exact times failed: show them with even, estimated times.
+        const parts = (reason as { partialText: string }).partialText.split(/(?<=[.!?])\s+/).filter((t) => t.trim());
+        const total = durationRef.current || 0, each = total ? Math.max(0.5, total / parts.length) : 3;
+        setLines(parts.map((text, i) => ({ start: i * each, end: (i + 1) * each, text: text.trim() })));
+        setTimingsEstimated(true);
         setProgress(100); setStatus("success");
       } else {
         setError(reason instanceof Error ? reason.message : ui.errorGeneric);
@@ -206,6 +214,7 @@ export default function TranscriptTool({ ui, language = "en" }: { ui: Transcript
       {status === "success" && (
         <div className="tt-result" data-tool-result>
           <div className="tt-result-bar">
+            {timingsEstimated && <p className="tt-note" role="status">{ui.timingsEstimated}</p>}
             <p className="tt-result-title">{ui.resultTitle}<span className="tt-result-summary">{formatMessage(ui.resultSummary, { lines: lines.length, duration: clock(lastTime || duration) })}</span></p>
             {sourceUrl && hasSpeech && (
               <div className="tt-player">

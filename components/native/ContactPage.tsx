@@ -24,7 +24,7 @@ export default function ContactPage() {
       const res = await fetch("/api/_site/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, message, page: "contact" }),
+        body: JSON.stringify({ email, message, page: "contact", path: "/contact/" }),
       });
       if (!res.ok) throw new Error(String(res.status));
       setStatus({ kind: "ok", text: ui.contactSent });
@@ -84,22 +84,4 @@ export default function ContactPage() {
       <BackToTool>{ui.closingAction}</BackToTool>
     </div>
   );
-}
-
-
-function renderCopy(value: string) {
-  const text = String(value ?? "");
-  const chunks = text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)\s]+\))/g);
-  return chunks.map((chunk, index) => {
-    const bold = /^\*\*([^*]+)\*\*$/.exec(chunk);
-    if (bold) return <strong key={index}>{bold[1]}</strong>;
-    const link = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(chunk);
-    if (!link) return chunk;
-    const label = link[1];
-    const href = link[2];
-    if (href.startsWith("https://")) {
-      return <a key={index} href={href} data-prose-link="" rel="nofollow noopener" target="_blank">{label}</a>;
-    }
-    return <a key={index} href={href} data-prose-link="">{label}</a>;
-  });
 }

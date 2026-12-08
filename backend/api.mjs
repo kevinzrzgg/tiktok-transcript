@@ -115,8 +115,8 @@ function paymentConfig(env) {
 }
 const safeParse = (s) => { try { return s ? JSON.parse(s) : null; } catch { return null; } };
 const TIERS = {
-  pro: { name: "Pro", amount: 9, period: "month", minutes: 300 },
-  studio: { name: "Studio", amount: 19, period: "month", minutes: 1200 },
+  pro: { name: "Pro", amount: 9, period: "month", minutes: 200 },
+  studio: { name: "Studio", amount: 19, period: "month", minutes: 600 },
 };
 function stripeHeaders(cfg) {
   return { Authorization: `Bearer ${cfg.key}`, "Content-Type": "application/x-www-form-urlencoded" };
@@ -258,13 +258,34 @@ async function handleContact(request, env) {
     const { success } = await env.RATE_LIMITER.limit({ key: `contact:${ip}` });
     if (!success) return json({ error: "rate_limited" }, 429);
   }
-  const form = await request.formData().catch(() => null);
+  // The page posts JSON; a plain HTML form posts form-data. Both carry the same fields.
+  const type = request.headers.get("content-type") ?? "";
+  let form = null;
+  if (type.includes("application/json")) {
+    const body = await request.json().catch(() => null);
+    form = body && typeof body === "object" ? new Map(Object.entries(body).map(([k, v]) => [k, String(v ?? "")])) : null;
+  } else form = await request.formData().catch(() => null);
   const email = String(form?.get("email") ?? "").trim();
   const message = String(form?.get("message") ?? "").trim();
   if (message.length < 5 || message.length > 5000) return json({ error: "message_invalid" }, 400);
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return json({ error: "email_invalid" }, 400);
   if (!env.DB) return json({ error: "not_connected" }, 503);
-  await env.DB.prepare("INSERT INTO contact_messages (id, email, subject, message, page) VALUES (?, ?, ?, ?, ?)")
-    .bind(id(), email.slice(0, 200) || null, String(form?.get("subject") ?? "").slice(0, 200) || null, message, String(form?.get("page") ?? "").slice(0, 200) || null).run();
+  const msgId = "msg_" + crypto.randomUUID().replace(/-/g, "").slice(0, 16);
+  const payload = JSON.stringify({
+    email: email.slice(0, 200) || null,
+    subject: String(form?.get("subject") ?? "").slice(0, 200) || null,
+    message,
+    page: String(form?.get("page") ?? "").slice(0, 200) || null,
+  });
+  const path = String(form?.get("path") ?? new URL(request.headers.get("Referer") ?? "https://x/").pathname ?? "/contact/").slice(0, 200);
+  const batch = [
+    env.DB.prepare("INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?, ?, ?, ?)")
+      .bind(msgId, path, payload, new Date().toISOString()),
+    env.DB.prepare("INSERT OR IGNORE INTO contact_messages (id, email, subject, message, page) VALUES (?, ?, ?, ?, ?)")
+      .bind(msgId, email.slice(0, 200) || null, String(form?.get("subject") ?? "").slice(0, 200) || null, message, path),
+  ];
+  try { await env.DB.batch(batch); }
+  catch (err) { await batch[0].run().catch(() => { throw err; }); }
   return json({ ok: true });
 }
 

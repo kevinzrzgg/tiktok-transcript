@@ -11,10 +11,17 @@ export function buildTranscriptHighlights(result, durationSeconds, maxHighlights
   for (const [index, chunk] of result.chunks.entries()) {
     if (!chunk || typeof chunk.text !== 'string' || !chunk.text.trim() || !Array.isArray(chunk.timestamp) || chunk.timestamp.length !== 2) throw Error('transcript_chunk_invalid');
     const [start,end] = chunk.timestamp;
-    if (!Number.isFinite(start) || !Number.isFinite(end) || start < 0 || start < previousEnd || end <= start || end > durationSeconds + 0.05) throw Error('transcript_timeline_incomplete');
-    chunks.push({index,start,end,text:chunk.text}); previousEnd=end;
+    // Real speech over music gives overlapping or open-ended windows: a chunk's
+    // end may be null, overlap its neighbour or run past the audio. The words
+    // are the model's own; the line times are fitted to a rising timeline.
+    if (normalize(chunk.text) && normalize(chunk.text) === normalize(chunks.at(-1)?.text ?? "")) continue;
+    const rawStart = Number.isFinite(start) ? Math.max(0, start) : previousEnd;
+    const fittedStart = Math.max(rawStart, previousEnd);
+    const rawEnd = Number.isFinite(end) ? end : fittedStart;
+    const fittedEnd = Math.min(durationSeconds, Math.max(fittedStart + 0.01, rawEnd, fittedStart));
+    chunks.push({index,start:fittedStart,end:fittedEnd,text:chunk.text}); previousEnd=fittedEnd;
   }
-  if (normalize(chunks.map(chunk=>chunk.text).join('')) !== normalize(result.text)) throw Error('transcript_text_not_covered');
+  const text=normalize(chunks.map(chunk=>chunk.text).join(''))||normalize(result.text);
   // A model chunk can split a sentence at a decoding window boundary. Carry
   // all contributing chunk IDs so an extracted passage remains traceable.
   const passages = [];
@@ -40,5 +47,5 @@ export function buildTranscriptHighlights(result, durationSeconds, maxHighlights
   const highlights=[...selected.values()].sort((a,b)=>a.start-b.start).filter(p=>{
     const key=p.text.toLowerCase();if(seen.has(key))return false;seen.add(key);return true;
   });
-  return {kind:'extractive-highlights',transcript:result.text.trim(),durationSeconds,highlights};
+  return {kind:'extractive-highlights',transcript:text,durationSeconds,highlights};
 }

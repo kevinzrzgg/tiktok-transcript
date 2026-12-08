@@ -19,6 +19,9 @@ export class MediaTranscriptionError extends Error {
     this.name = "MediaTranscriptionError";
     if (partial) this.partialTranscript = partial;
   }
+
+  /** The words the model did hear, when the timings failed; null when there are none. */
+  get partialText(): string | null { return typeof this.partialTranscript === "string" && this.partialTranscript.trim() ? this.partialTranscript.trim() : null; }
 }
 
 function transcriptionFailure(reply: Reply): Error {

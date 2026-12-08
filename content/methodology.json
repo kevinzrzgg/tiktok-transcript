@@ -14,37 +14,27 @@
     {
       "id": "two-sources",
       "title": "Two sources of text",
-      "body": "Video to text starts with whichever of these the video offers.",
+      "body": "The tool reads the video's own audio track. It does not read TikTok's burned-in captions and it does not read a caption file from the video, so the transcript is the same for a video with captions and one without.",
       "items": [
-        {
-          "title": "Auto captions",
-          "body": "When a video already carries a caption track, the tool reads its text and timing directly. Nothing is guessed, so the words are as the creator or TikTok wrote them."
-        },
-        {
-          "title": "Speech to text",
-          "body": "Without a caption track, the audio is converted to text and each stretch of speech gets its timestamps. The result reads as a plain paragraph with time marks, or as SRT, VTT and TXT."
-        }
+        "Audio track: decoded in your browser to 16 kHz mono and read by the speech model",
+        "Burned-in captions: ignored; they are pixels, and reading them would duplicate the speech",
+        "On-screen text (titles, prices, names): not in the transcript; read those from the video"
       ]
     },
     {
       "id": "two-places",
       "title": "Two places it runs",
-      "body": "They differ in speed and accuracy.",
+      "body": "On the free tool everything runs in your browser with a small speech model. The paid service, when it opens, will run the same job on larger models in the cloud, with longer files.",
       "items": [
-        {
-          "title": "Free: on your device",
-          "body": "The speech model runs in your browser and that file is never uploaded. It needs a recent desktop browser such as Chrome or Edge, and a long video takes as long as your device needs."
-        },
-        {
-          "title": "Paid: a stronger cloud model",
-          "body": "Each cloud video minute sends your video's audio to the site's server, where a stronger model returns the text faster and more cleanly, and labels who is speaking when voices differ. This is what [plans](/pricing/) buy."
-        }
+        "In your browser: Whisper tiny, the smallest of the open Whisper models, quantised to run on a phone; about 35 MB fetched once and cached",
+        "In the cloud (paid, not yet open): the larger Whisper models, which keep names and fast speech better and handle files over 10 minutes",
+        "Both write the same output: lines with start and end times, in TXT, SRT and VTT"
       ]
     },
     {
       "id": "reading-the-output",
       "title": "Reading the output",
-      "body": "Every transcript carries timestamps in hours, minutes, seconds and fractions, matched to the video. Speaker labels appear only from the paid cloud model. Music, shouting and overlapping speech are where mistakes concentrate, so check names and numbers. Limits are listed in full on the [free tool's page](/)."
+      "body": "The model listens in 30-second windows with a 5-second overlap and writes the words it hears with the time each one starts. Consecutive words are then joined into lines at the model's sentence punctuation, so a line is one sentence or clause and its times are the first and last word's. Key passages are the lines that carry the most of the video's words in the least repetition, chosen by counting word overlap across the whole transcript, not by another model. When a line looks wrong, check it against the video: the times are reliable to about a quarter of a second, the words less so on noisy speech."
     }
   ],
   "schema": {
