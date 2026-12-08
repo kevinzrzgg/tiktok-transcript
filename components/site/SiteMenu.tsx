@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { AccountArea } from "@/components/AccountArea";
 import { uiStringsFor } from "@/lib/ui-strings";
 
 const ui = uiStringsFor("en");
@@ -27,7 +26,6 @@ export default function SiteMenu({ links, current, account }: { links: { label: 
               <a key={link.href} href={link.href} aria-current={link.href === current || (link.href !== "/" && current.startsWith(link.href)) ? "page" : undefined}>{link.label}</a>
             ))}
           </nav>
-          {account ? <AccountArea layout="list" /> : null}
         </div>
       ) : null}
     </div>

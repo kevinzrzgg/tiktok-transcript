@@ -4,7 +4,6 @@ import { ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import type { SiteConfig } from "@/lib/site-config";
 import { uiStringsFor, formatMessage } from "@/lib/ui-strings";
-import { AccountArea } from "@/components/AccountArea";
 import SiteMenu from "./SiteMenu.tsx";
 
 type NavLink = { label: string; href: string };
@@ -47,7 +46,6 @@ export function SiteHeader({ config, currentPath, path }: SiteHeaderProps) {
             <a key={link.href} href={link.href} aria-current={linkFor(link.href) ? "page" : undefined}>{link.label}</a>
           ))}
         </nav>
-        {config.runtimeCapabilityTruth?.authE2E ? <span className="ss-account"><AccountArea /></span> : null}
         <SiteMenu links={links} current={here} account={!!config.runtimeCapabilityTruth?.authE2E} />
       </div>
     </header>
