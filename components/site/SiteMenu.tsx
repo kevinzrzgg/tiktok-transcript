@@ -7,7 +7,7 @@ import { uiStringsFor } from "@/lib/ui-strings";
 const ui = uiStringsFor("en");
 
 /** The phone menu: one button opening one drawer with the nav links. */
-export default function SiteMenu({ links, current }: { links: { label: string; href: string }[]; current: string }) {
+export default function SiteMenu({ links, current, account }: { links: { label: string; href: string }[]; current: string; account?: boolean }) {
   const [open, setOpen] = useState(false);
   return (
     <div className="ss-menu">
@@ -27,7 +27,7 @@ export default function SiteMenu({ links, current }: { links: { label: string; h
               <a key={link.href} href={link.href} aria-current={link.href === current || (link.href !== "/" && current.startsWith(link.href)) ? "page" : undefined}>{link.label}</a>
             ))}
           </nav>
-          <AccountArea layout="list" />
+          {account ? <AccountArea layout="list" /> : null}
         </div>
       ) : null}
     </div>

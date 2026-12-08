@@ -47,8 +47,8 @@ export function SiteHeader({ config, currentPath, path }: SiteHeaderProps) {
             <a key={link.href} href={link.href} aria-current={linkFor(link.href) ? "page" : undefined}>{link.label}</a>
           ))}
         </nav>
-        <span className="ss-account"><AccountArea /></span>
-        <SiteMenu links={links} current={here} />
+        {config.runtimeCapabilityTruth?.authE2E ? <span className="ss-account"><AccountArea /></span> : null}
+        <SiteMenu links={links} current={here} account={!!config.runtimeCapabilityTruth?.authE2E} />
       </div>
     </header>
   );
