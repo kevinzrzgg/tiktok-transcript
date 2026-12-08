@@ -1,0 +1,245 @@
+"use client";
+
+import { useCallback, useEffect, useMemo, useRef, useState, type ChangeEvent, type DragEvent, type FormEvent } from "react";
+import { createMediaTranscriber, type MediaSegment } from "@/lib/media-transcription";
+import { formatMessage, type UiStrings } from "@/lib/ui-strings";
+
+export type TranscriptToolStrings = UiStrings;
+
+const VALID = /\.(wav|webm|mp4|m4v|mov|m4a|aac|flac|ogg)$/i;
+const MAX_BYTES = 1024 * 1024 * 1024;
+
+type Stage = "decoding" | "loading" | "transcribing";
+type Status = "idle" | "working" | "success" | "error";
+
+export type TranscriptLine = { start: number; end: number; text: string };
+
+/** mm:ss, the way the result shows a time. */
+export function clock(seconds: number): string {
+  const total = Math.max(0, Math.floor(seconds));
+  const hours = Math.floor(total / 3600);
+  const minutes = Math.floor((total % 3600) / 60);
+  const rest = String(total % 60).padStart(2, "0");
+  return hours ? `${hours}:${String(minutes).padStart(2, "0")}:${rest}` : `${minutes}:${rest}`;
+}
+
+/** 00:00:00,000 for caption files. */
+export function stamp(seconds: number): string {
+  const ms = Math.max(0, Math.round(seconds * 1000));
+  const h = Math.floor(ms / 3600000), m = Math.floor((ms % 3600000) / 60000), s = Math.floor((ms % 60000) / 1000);
+  const pad = (n: number, w: number) => String(n).padStart(w, "0");
+  return `${pad(h, 2)}:${pad(m, 2)}:${pad(s, 2)},${pad(ms % 1000, 3)}`;
+}
+
+export function toTxt(lines: TranscriptLine[]): string {
+  return lines.map((line) => `${clock(line.start)}  ${line.text}`).join("\n") + "\n";
+}
+export function toSrt(lines: TranscriptLine[]): string {
+  return lines.map((line, i) => `${i + 1}\n${stamp(line.start)} --> ${stamp(line.end)}\n${line.text}\n`).join("\n");
+}
+export function toVtt(lines: TranscriptLine[]): string {
+  return "WEBVTT\n\n" + lines.map((line) => `${stamp(line.start)} --> ${stamp(line.end)}\n${line.text}\n`).join("\n");
+}
+
+/** Caption timings need a real end: a segment without one runs to the next line. */
+export function timedSegments(segments: MediaSegment[]): TranscriptLine[] {
+  return segments.map((segment, i) => {
+    const next = segments[i + 1]?.start;
+    const end = segment.end > segment.start ? segment.end : next && next > segment.start ? next : segment.start + 3;
+    return { start: segment.start, end, text: segment.text };
+  });
+}
+
+function download(name: string, text: string, type: string) {
+  const url = URL.createObjectURL(new Blob([text], { type }));
+  const anchor = document.createElement("a");
+  anchor.href = url; anchor.download = name; anchor.click();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+}
+
+export default function TranscriptTool({ ui, language = "en" }: { ui: TranscriptToolStrings; language?: string }) {
+  const [file, setFile] = useState<File | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [status, setStatus] = useState<Status>("idle");
+  const [stage, setStage] = useState<Stage>("decoding");
+  const [elapsed, setElapsed] = useState(0);
+  const [progress, setProgress] = useState(0);
+  const [duration, setDuration] = useState(0);
+  const [lines, setLines] = useState<TranscriptLine[]>([]);
+  const [sourceUrl, setSourceUrl] = useState<string | null>(null);
+  const [playing, setPlaying] = useState(false);
+  const [position, setPosition] = useState(0);
+  const [copied, setCopied] = useState(false);
+  const [dragging, setDragging] = useState(false);
+  const [cancelNote, setCancelNote] = useState(false);
+
+  const inputRef = useRef<HTMLInputElement>(null);
+  const audioRef = useRef<HTMLAudioElement>(null);
+  const transcriber = useRef<ReturnType<typeof createMediaTranscriber> | null>(null);
+  if (!transcriber.current) transcriber.current = createMediaTranscriber();
+  const abortRef = useRef<AbortController | null>(null);
+  const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const durationRef = useRef(0);
+  const stageRef = useRef<Stage>("decoding");
+  const startedAt = useRef(0);
+
+  useEffect(() => () => { abortRef.current?.abort(); transcriber.current?.dispose(); if (timerRef.current) clearInterval(timerRef.current); }, []);
+  useEffect(() => {
+    if (!file) { setSourceUrl(null); return; }
+    const url = URL.createObjectURL(file);
+    setSourceUrl(url);
+    return () => URL.revokeObjectURL(url);
+  }, [file]);
+
+  const accept = useCallback((picked: File | undefined | null) => {
+    if (!picked) return;
+    abortRef.current?.abort();
+    if (timerRef.current) clearInterval(timerRef.current);
+    transcriber.current?.dispose(); transcriber.current = createMediaTranscriber();
+    setStatus("idle"); setLines([]); setCancelNote(false); setElapsed(0); setProgress(0); setCopied(false);
+    audioRef.current?.pause();
+    if (picked.size > MAX_BYTES || !picked.size) { setFile(null); setError(ui.errorEmpty); return; }
+    if (!VALID.test(picked.name)) { setFile(null); setError(ui.errorBadFile); return; }
+    setError(null); setFile(picked);
+  }, [ui.toolFormats]);
+
+  const onPick = (event: ChangeEvent<HTMLInputElement>) => { accept(event.target.files?.[0]); event.target.value = ""; };
+  const onDrop = (event: DragEvent<HTMLDivElement>) => { event.preventDefault(); setDragging(false); accept(event.dataTransfer.files?.[0]); };
+
+  async function run() {
+    if (!file) { setError(ui.toolStartWaiting); inputRef.current?.focus(); inputRef.current?.click(); return; }
+    const engine = transcriber.current!;
+    const controller = new AbortController();
+    abortRef.current = controller;
+    audioRef.current?.pause();
+    setError(null); setLines([]); setStatus("working"); setStage("decoding"); setProgress(4); setElapsed(0);
+    startedAt.current = performance.now();
+    if (timerRef.current) clearInterval(timerRef.current);
+    timerRef.current = setInterval(() => {
+      const seconds = (performance.now() - startedAt.current) / 1000;
+      setElapsed(seconds);
+      if (stageRef.current === "transcribing") {
+        const expected = durationRef.current * 0.5 + 6;
+        setProgress(Math.min(94, 22 + (seconds / expected) * 70));
+      }
+    }, 250);
+    try {
+      const result = await engine.transcribe(file, {
+        signal: controller.signal,
+        onProgress: (next) => { stageRef.current = next; setStage(next); setProgress(next === "decoding" ? 4 : next === "loading" ? 12 : 22); },
+      });
+      durationRef.current = result.durationSeconds; setDuration(result.durationSeconds);
+      const timed = timedSegments(result.segments);
+      setLines(timed);
+      setProgress(100);
+      setStatus("success");
+    } catch (reason) {
+      if (controller.signal.aborted) { setCancelNote(true); setStatus("idle"); }
+      else if (reason instanceof Error && reason.message === "No speech detected") {
+        durationRef.current = 0; setDuration(0);
+        setLines([{ start: 0, end: 0, text: ui.noSpeech }]);
+        setProgress(100); setStatus("success");
+      } else {
+        setError(reason instanceof Error ? reason.message : ui.errorGeneric);
+        setStatus("error");
+      }
+    } finally {
+      if (timerRef.current) clearInterval(timerRef.current);
+      abortRef.current = null;
+    }
+  }
+
+  const onSubmit = (event: FormEvent<HTMLFormElement>) => { event.preventDefault(); void run(); };
+  const cancel = () => { abortRef.current?.abort(); setStatus("idle"); setCancelNote(true); if (timerRef.current) clearInterval(timerRef.current); };
+  const reset = () => { abortRef.current?.abort(); setFile(null); setLines([]); setStatus("idle"); setError(null); setCancelNote(false); audioRef.current?.pause(); };
+
+  const copy = async () => {
+    const text = lines.map((line) => line.text).join("\n");
+    try { await navigator.clipboard.writeText(text); }
+    catch { const area = document.createElement("textarea"); area.value = text; area.style.position = "fixed"; area.style.opacity = "0"; document.body.appendChild(area); area.select(); document.execCommand("copy"); area.remove(); }
+    setCopied(true); setTimeout(() => setCopied(false), 2000);
+  };
+
+  const seekTo = (seconds: number) => {
+    const audio = audioRef.current; if (!audio) return;
+    audio.currentTime = seconds;
+    void audio.play().catch(() => undefined);
+  };
+
+  const base = file ? file.name.replace(/\.[^.]+$/, "") : "transcript";
+  const stageLine = stage === "decoding" ? ui.stageDecoding : stage === "loading" ? ui.stageLoading : ui.stageTranscribing;
+  const lastTime = lines.length ? lines[lines.length - 1].end : 0;
+  const hasSpeech = lines.length > 0 && lines[0].text !== ui.noSpeech;
+  const ready = !!file && status !== "working";
+
+  return (
+    <section id="tool" className="tt" data-capability="tiktok-transcript" data-operation="tool-spec" data-tool-id="tiktok-transcript" data-state={status} aria-labelledby="tt-heading">
+      <form className="tt-form" onSubmit={onSubmit} noValidate>
+        <h2 id="tt-heading" className="tt-heading">{ui.toolStart}</h2>
+        <div className={`tt-drop${dragging ? " is-dragging" : ""}${file ? " has-file" : ""}`} onDragOver={(e) => { e.preventDefault(); setDragging(true); }} onDragLeave={() => setDragging(false)} onDrop={onDrop}>
+          <input ref={inputRef} data-tool-input="source" id="tt-file" className="tt-file" type="file" accept=".mp4,.mov,.webm,.m4a,.wav,audio/*,video/mp4" onChange={onPick} aria-describedby="tt-hint" />
+          <label className="tt-choose" htmlFor="tt-file">{file ? ui.toolChangeFile : ui.toolChooseFile}</label>
+          <p className="tt-hint" id="tt-hint">
+            {file ? formatMessage(ui.toolFileNamed, { name: file.name, size: `${(file.size / (1024 * 1024)).toFixed(file.size > 10 * 1024 * 1024 ? 0 : 1)} MB` }) : <>{ui.toolDropHint}. {ui.toolFormats}</>}
+          </p>
+        </div>
+        {error && status !== "working" && <p className="tt-error" role="alert">{error}</p>}
+        {cancelNote && status === "idle" && <p className="tt-note" role="status">{ui.errorCancelled}</p>}
+
+        {status === "working" ? (
+          <div className="tt-working">
+            <div className="tt-progress" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress)} aria-valuetext={`${stageLine}, ${formatMessage(ui.elapsed, { time: clock(elapsed) })}`}>
+              <span className="tt-progress-fill" style={{ width: `${progress}%` }} />
+            </div>
+            <p className="tt-stage" role="status" aria-live="polite">{stageLine}. <span className="tt-elapsed">{formatMessage(ui.elapsed, { time: clock(elapsed) })}</span></p>
+            <button type="button" className="tt-btn tt-btn-quiet" onClick={cancel}>{ui.toolCancel}</button>
+          </div>
+        ) : (
+          <button type="submit" className="tt-btn tt-btn-primary" data-jtbd-action="transcribe" data-tool-primary aria-disabled={!ready} onClick={() => { if (!ready) { setError(ui.toolStartWaiting); } }}>{status === "success" ? ui.toolAgain : file ? ui.toolStart : ui.toolStartWaiting}</button>
+        )}
+      </form>
+
+      {sourceUrl && status !== "working" && (
+        <audio ref={audioRef} className="tt-audio" src={sourceUrl} preload="metadata" onTimeUpdate={(e) => setPosition(e.currentTarget.currentTime)} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)} onError={() => setSourceUrl(null)} />
+      )}
+
+      {status === "success" && (
+        <div className="tt-result" data-tool-result>
+          <div className="tt-result-bar">
+            <p className="tt-result-title">{ui.resultTitle}<span className="tt-result-summary">{formatMessage(ui.resultSummary, { lines: lines.length, duration: clock(lastTime || duration) })}</span></p>
+            {sourceUrl && hasSpeech && (
+              <div className="tt-player">
+                <button type="button" className="tt-play" onClick={() => { const a = audioRef.current; if (!a) return; if (a.paused) void a.play().catch(() => undefined); else a.pause(); }} aria-label={playing ? ui.playerPause : ui.playerPlay}>
+                  {playing ? <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="4" height="12" /><rect x="9" y="2" width="4" height="12" /></svg> : <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z" /></svg>}
+                  {playing ? ui.playerPause : ui.playerPlay}
+                </button>
+                <input className="tt-seek" type="range" min={0} max={Math.max(duration || lastTime, position, 0.1)} step={0.05} value={position} aria-label={ui.playerSeek} onChange={(e) => { if (audioRef.current) audioRef.current.currentTime = Number(e.target.value); }} />
+              </div>
+            )}
+          </div>
+
+          <ol className="tt-lines" data-tool-output="transcript" aria-label={ui.resultTitle}>
+            {lines.map((line, i) => (
+              <li key={i} className={`tt-line${line.start < 3 ? " is-hook" : ""}`} style={{ animationDelay: `${Math.min(i, 12) * 40}ms` }}>
+                {sourceUrl && hasSpeech ? (
+                  <button type="button" className="tt-time" onClick={() => seekTo(line.start)} aria-label={formatMessage(ui.jumpToLine, { time: clock(line.start) })}>{clock(line.start)}</button>
+                ) : <span className="tt-time">{clock(line.start)}</span>}
+                <span className="tt-text">{line.text}</span>
+              </li>
+            ))}
+          </ol>
+
+          <div className="tt-actions">
+            <button type="button" className="tt-btn tt-btn-quiet" onClick={copy} disabled={!hasSpeech}>{copied ? ui.toolCopied : ui.toolCopy}</button>
+            {hasSpeech && (<>
+              <button type="button" className="tt-btn tt-btn-quiet" onClick={() => download(`${base}.txt`, toTxt(lines), "text/plain")}>{ui.toolDownloadTxt}</button>
+              <button type="button" className="tt-btn tt-btn-quiet" onClick={() => download(`${base}.srt`, toSrt(lines), "application/x-subrip")}>{ui.toolDownloadSrt}</button>
+              <button type="button" className="tt-btn tt-btn-quiet" onClick={() => download(`${base}.vtt`, toVtt(lines), "text/vtt")}>{ui.toolDownloadVtt}</button>
+            </>)}
+          </div>
+        </div>
+      )}
+      <span className="tt-lang" hidden data-language={language} />
+    </section>
+  );
+}

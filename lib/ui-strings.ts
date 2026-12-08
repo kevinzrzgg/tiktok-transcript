@@ -5,31 +5,80 @@
 // states, error messages and their fixes, aria-labels, the header's and the
 // footer's own words. A component never writes a sentence inline.
 //
-// How a page uses it: the page (a server component) knows its language
-// (the resolved locale's code, or siteConfig.language) and passes
-// `uiStringsFor(language)` to its "use client" tool as a prop; the tool
-// renders `t.someKey`. This module imports nothing, so a client component
+// A page (a server component) passes `uiStringsFor(language)` to its "use
+// client" tool as a prop. This module imports nothing, so a client component
 // that does import it ships only these strings, never lib/site-config.json.
-// A new language is then a data change: add its entry below and its pages
-// under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
 
 /** Every string the site's code uses, in the primary language. */
 const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
+  // header and footer
+  menuOpen: "Open menu",
+  menuClose: "Close menu",
+  skipToContent: "Skip to content",
+  // transcript tool: input
+  toolChooseFile: "Choose file",
+  toolChangeFile: "Choose another file",
+  toolDropHint: "or drop it here",
+  toolFormats: "MP4, MOV, WebM, M4A or WAV, up to 1 GB and 10 minutes",
+  toolFileNamed: "{name}, {size}",
+  // transcript tool: primary
+  toolStart: "Transcribe video",
+  toolStartWaiting: "Choose a video first",
+  toolCancel: "Cancel",
+  toolAgain: "Transcribe another",
+  // transcript tool: working
+  stageDecoding: "Reading your file",
+  stageLoading: "Loading the speech model (about 70 MB, once)",
+  stageTranscribing: "Listening and writing",
+  elapsed: "{time} elapsed",
+  // transcript tool: result
+  resultTitle: "Transcript",
+  resultSummary: "{lines} lines, {duration} of speech",
+  noSpeech: "No speech was detected",
+  toolCopy: "Copy text",
+  toolCopied: "Copied",
+  toolDownloadTxt: "Download TXT",
+  toolDownloadSrt: "Download SRT",
+  toolDownloadVtt: "Download VTT",
+  playerPlay: "Play",
+  playerPause: "Pause",
+  playerSeek: "Seek in the recording",
+  jumpToLine: "Play from {time}",
+  // transcript tool: errors
+  errorGeneric: "Something went wrong. Try the file again.",
+  errorCancelled: "Cancelled. Your file never left this device.",
+  errorBadFile: "Upload an MP4, MOV, WebM, M4A or WAV file",
+  errorEmpty: "Choose a non-empty file no larger than 1 GB",
+  errorTooLong: "Use a recording of at most 10 minutes",
+  errorLimits: "This file is too long or has too many sound channels. Use a clip of at most 10 minutes.",
+  errorTimings: "We couldn't produce complete timings for this clip. Try another recording.",
+  // header, footer and home page chrome
+  brandName: "Tiktok Transcript",
+  railCaption: "The clip is saved in the TikTok app first, then dropped on the tool.",
+  railImageAlt: "A hand holding a phone showing a vertical TikTok video, just saved from the app",
+  sampleTitle: "What the result looks like",
+  closingAction: "Transcribe my video",
+  account: "Account",
+  planLabel: "Plan: {plan}",
+  faqTitle: "Questions",
+  // contact form
+  contactEmail: "Your email, for the reply",
+  contactMessage: "Your message",
+  contactSend: "Send message",
+  contactSending: "Sending",
+  contactSent: "Your message was stored. You will get a reply at the email you gave.",
+  contactFailed: "Your message was not sent. Check your connection and try again.",
+  // pricing
+  pricingFree: "Free",
+  pricingPaused: "Paid plans are not open for purchase right now. The free tool on this site keeps working.",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;
 export type UiStrings = Record<UiStringKey, string>;
 
-/** Each secondary language, keyed by its locale code ("es", "pt"). Written
- * for that market, not translated word for word: its examples, units and
- * genres are the ones its visitors know. A key left out shows the primary
- * text, which QA reports on that locale's pages. */
-const translations: Record<string, Partial<UiStrings>> = {
-};
+/** Each secondary language, keyed by its locale code. A key left out shows
+ * the primary text. */
+const translations: Record<string, Partial<UiStrings>> = {};
 
 /** The strings of one language, the primary text filling any key it lacks. */
 export function uiStringsFor(language: string): UiStrings {
@@ -38,17 +87,12 @@ export function uiStringsFor(language: string): UiStrings {
   return { ...primary, ...own } as UiStrings;
 }
 
-/** Fill "{name}" slots: formatMessage(t.toolErrorTooLarge, { limit: "50 MB" }). */
+/** Fill "{name}" slots: formatMessage(t.playerError, { limit: "50 MB" }). */
 export function formatMessage(template: string, values: Record<string, string | number>): string {
   return template.replace(/\{(\w+)\}/g, (slot, name: string) => (name in values ? String(values[name]) : slot));
 }
 
-/** A number as this language writes it (1,234.5 or 1.234,5). */
-export function formatNumber(value: number, language: string, options?: Intl.NumberFormatOptions): string {
-  return new Intl.NumberFormat(language || "en", options).format(value);
-}
-
-/** A price in its own currency, as this language writes it (R$ 29,90, 9,99 €). */
+/** A price in its own currency, as this language writes it. */
 export function formatPrice(amount: number, currency: string, language: string): string {
   return new Intl.NumberFormat(language || "en", { style: "currency", currency }).format(amount);
 }

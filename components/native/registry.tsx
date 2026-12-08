@@ -30,4 +30,24 @@ export type NativeRouteProps = {
   config: SiteConfig;
 };
 
-export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {};
+import HomePage from "./HomePage";
+import PricingPage from "./PricingPage";
+import AboutPage from "./AboutPage";
+import ContactPage from "./ContactPage";
+import PrivacyPage from "./PrivacyPage";
+import TermsPage from "./TermsPage";
+import RefundsPage from "./RefundsPage";
+import AccessibilityPage from "./AccessibilityPage";
+import MethodologyPage from "./MethodologyPage";
+
+export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
+  "/": HomePage,
+  "/pricing/": PricingPage,
+  "/about/": AboutPage,
+  "/contact/": ContactPage,
+  "/privacy/": PrivacyPage,
+  "/terms/": TermsPage,
+  "/refunds/": RefundsPage,
+  "/accessibility/": AccessibilityPage,
+  "/methodology/": MethodologyPage,
+};

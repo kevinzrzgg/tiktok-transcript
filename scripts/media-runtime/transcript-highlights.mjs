@@ -4,7 +4,7 @@ const normalize = value => value.replace(/\s+/g, ' ').trim();
  * This validates structure and provenance; ASR word accuracy needs separate QA.
  */
 export function buildTranscriptHighlights(result, durationSeconds, maxHighlights = 5) {
-  if (!Number.isFinite(durationSeconds) || durationSeconds <= 0 || durationSeconds > 120 || !Number.isInteger(maxHighlights) || maxHighlights < 1 || maxHighlights > 8) throw Error('transcript_limits_invalid');
+  if (!Number.isFinite(durationSeconds) || durationSeconds <= 0 || durationSeconds > 600 || !Number.isInteger(maxHighlights) || maxHighlights < 1 || maxHighlights > 8) throw Error('transcript_limits_invalid');
   if (!result || typeof result.text !== 'string' || !result.text.trim() || result.text.length > 20000 || !Array.isArray(result.chunks) || !result.chunks.length || result.chunks.length > 1000) throw Error('transcript_structure_invalid');
   const chunks = [];
   let previousEnd = 0;

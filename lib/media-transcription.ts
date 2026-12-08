@@ -1,7 +1,8 @@
 export type MediaHighlight = { text: string; start: number; end: number; sourceChunkIndices: number[] };
-export type MediaTranscript = { kind: "extractive-highlights"; transcript: string; durationSeconds: number; highlights: MediaHighlight[] };
+export type MediaSegment = { start: number; end: number; text: string };
+export type MediaTranscript = { kind: "extractive-highlights"; transcript: string; durationSeconds: number; highlights: MediaHighlight[]; segments: MediaSegment[] };
 export type MediaTranscriptionOptions = { signal?: AbortSignal; onProgress?: (phase: "decoding" | "loading" | "transcribing") => void };
-type Reply = { id: number; ok?: boolean; type?: string; phase?: "loading" | "transcribing"; error?: string; partialTranscript?: unknown; highlights?: MediaTranscript };
+type Reply = { id: number; ok?: boolean; type?: string; phase?: "loading" | "transcribing"; error?: string; partialTranscript?: unknown; highlights?: MediaTranscript; result?: { chunks?: unknown } };
 
 /** A failed transcription may retain unverified text for manual review.
  * This is never a successful MediaTranscript and has no usable timestamps.
@@ -27,8 +28,8 @@ function transcriptionFailure(reply: Reply): Error {
   return new Error(reply.error === "No speech detected" ? "No speech detected" : "Unable to transcribe this recording. Try again or choose another recording.");
 }
 
-const MAX_BYTES = 10 * 1024 * 1024;
-const MAX_SECONDS = 120;
+const MAX_BYTES = 1024 * 1024 * 1024;
+const MAX_SECONDS = 600;
 const abortError = () => new DOMException("Transcription cancelled", "AbortError");
 
 function abortable<T>(promise: Promise<T>, signal: AbortSignal): Promise<T> {
@@ -47,7 +48,7 @@ async function mediaDuration(file: File, signal?: AbortSignal): Promise<number> 
       const cleanup = () => { clearTimeout(timer); signal?.removeEventListener("abort", abort); media.onloadedmetadata = null; media.onerror = null; };
       const abort = () => { cleanup(); reject(abortError()); };
       const timer = setTimeout(() => { cleanup(); reject(new Error("Media metadata timed out")); }, 15000);
-      media.onloadedmetadata = () => { const duration = media.duration; cleanup(); Number.isFinite(duration) && duration > 0 && duration <= MAX_SECONDS ? resolve(duration) : reject(new Error("Use a recording of at most 2 minutes")); };
+      media.onloadedmetadata = () => { const duration = media.duration; cleanup(); Number.isFinite(duration) && duration > 0 && duration <= MAX_SECONDS ? resolve(duration) : reject(new Error("Use a recording of at most 10 minutes")); };
       media.onerror = () => { cleanup(); reject(new Error("Unable to read this recording")); };
       signal?.addEventListener("abort", abort, { once: true });
       if (signal?.aborted) { abort(); return; }
@@ -85,8 +86,8 @@ export function createMediaTranscriber() {
     async transcribe(file: File, options: MediaTranscriptionOptions = {}): Promise<MediaTranscript> {
       if (disposed) throw new Error("Media transcriber is disposed");
       if (busy) throw new Error("A transcription is already running");
-      if (!(file instanceof File) || !file.size || file.size > MAX_BYTES) throw new Error("Choose a non-empty recording no larger than 10 MB");
-      if (!/\.(wav|webm)$/i.test(file.name)) throw new Error("Choose a WAV or WebM recording");
+      if (!(file instanceof File) || !file.size || file.size > MAX_BYTES) throw new Error("Choose a non-empty file no larger than 1 GB");
+      if (!/\.(wav|webm|mp4|m4v|mov|m4a|aac|flac|ogg)$/i.test(file.name)) throw new Error("Upload an MP4, MOV, WebM, M4A or WAV file");
       options.signal?.throwIfAborted(); busy = true;
       const controller = new AbortController(); activeController = controller;
       const signal = controller.signal;
@@ -120,7 +121,13 @@ export function createMediaTranscriber() {
         const response = await call("transcribe", pcm, options.onProgress);
         signal.throwIfAborted();
         if (!response.ok || !response.highlights) throw transcriptionFailure(response);
-        return response.highlights;
+        const chunks = Array.isArray((response as { result?: { chunks?: unknown } }).result?.chunks) ? (response.result!.chunks as unknown[]) : [];
+        const segments: MediaSegment[] = chunks.flatMap(chunk => {
+          const c = chunk as { timestamp?: [number, number] | [number, null]; text?: unknown };
+          const start = c.timestamp?.[0], end = c.timestamp?.[1];
+          return typeof start === "number" && Number.isFinite(start) && typeof c.text === "string" && c.text.trim() ? [{ start, end: typeof end === "number" ? end : start, text: c.text.trim() }] : [];
+        });
+        return { ...response.highlights, segments };
       } finally { busy = false; activeController = null; options.signal?.removeEventListener("abort", forwardAbort); signal.removeEventListener("abort", abort); }
     },
     dispose() { disposed = true; activeController?.abort(); stop(abortError()); },

@@ -47,3 +47,19 @@
   --radius-panel: var(--radius);
   --radius-control: var(--radius-control);
 }
+
+@import "./site.css";
+
+/* Home sections: a section with a table is two columns; otherwise the content takes the full width. */
+.ss-section-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--spacing-group, 32px); }
+.ss-section-grid:has(.ss-table-wrap) { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: start; }
+.ss-section-main .ss-cards, .ss-section-main .ss-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ss-section-main .ss-cards-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ss-section-grid:has(.ss-table-wrap) .ss-cards,
+.ss-section-grid:has(.ss-table-wrap) .ss-steps { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 900px) {
+  .ss-section-grid:has(.ss-table-wrap) { grid-template-columns: minmax(0, 1fr); }
+  .ss-section-main .ss-cards, .ss-section-main .ss-steps { grid-template-columns: minmax(0, 1fr); }
+  .ss-section-main .ss-cards-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) { .ss-section-main .ss-cards-3 { grid-template-columns: minmax(0, 1fr); } }

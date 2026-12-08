@@ -1,0 +1,279 @@
+// The site's own API routes, imported by worker.mjs. Every route answers
+// honestly when the owner has not connected its service yet.
+const json = (body, status = 200, headers = {}) =>
+  new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", ...headers } });
+const id = () => crypto.randomUUID();
+
+// ----- accounts and sessions -----
+async function hashToken(t) {
+  const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t));
+  return [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+const cookieName = "tt_session";
+function readCookie(request) {
+  const m = /(?:^|;\s*)tt_session=([^;]+)/.exec(request.headers.get("Cookie") ?? "");
+  return m ? decodeURIComponent(m[1]) : null;
+}
+export async function currentAccount(request, env) {
+  if (!env.DB || !readCookie(request)) return null;
+  const row = await env.DB.prepare(
+    `SELECT a.id, a.email FROM sessions s JOIN accounts a ON a.id = s.account_id WHERE s.token_hash = ? AND s.expires_at > datetime('now')`
+  ).bind(await hashToken(readCookie(request))).first();
+  return row ?? null;
+}
+async function activePurchase(env, accountId, email) {
+  if (!env.DB) return null;
+  const row = await env.DB.prepare(
+    `SELECT plan, period, status, ends_at FROM purchases WHERE status IN ('active','trialing') AND (account_id = ? OR (email IS NOT NULL AND email = ?)) ORDER BY started_at DESC LIMIT 1`
+  ).bind(accountId ?? "", email ?? "").first();
+  if (row && row.ends_at && row.ends_at < new Date().toISOString()) return null;
+  return row ?? null;
+}
+export async function planFor(request, env) {
+  const account = await currentAccount(request, env);
+  const purchase = await activePurchase(env, account?.id, null);
+  return { account, plan: purchase?.plan ?? "free" };
+}
+
+function googleReady(env) {
+  return Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET);
+}
+function baseUrl(request, env) {
+  return env.NEXT_PUBLIC_SITE_URL || new URL(request.url).origin;
+}
+
+async function handleAuth(request, env, url) {
+  const p = url.pathname;
+  if (p === "/api/auth/config") {
+    return json({ ready: googleReady(env), sign_in_ready: googleReady(env), methods: googleReady(env) ? ["google"] : [] });
+  }
+  if (p === "/api/auth/me") {
+    const account = await currentAccount(request, env);
+    if (!account) return json({ signed_in: false, plan: "free" }, 401);
+    const purchase = await activePurchase(env, account.id, account.email);
+    return json({ signed_in: true, email: account.email, plan: purchase?.plan ?? "free", period: purchase?.period ?? null });
+  }
+  if (p === "/api/auth/logout") {
+    const token = readCookie(request);
+    if (token && env.DB) await env.DB.prepare("DELETE FROM sessions WHERE token_hash = ?").bind(await hashToken(token)).run();
+    return new Response(null, { status: 204, headers: { "Set-Cookie": `${cookieName}=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax` } });
+  }
+  if (!googleReady(env)) return json({ error: "google_auth_not_configured" }, 409);
+  if (p === "/api/auth/google/start") {
+    if (request.headers.get("Accept")?.includes("text/html")) {
+      const state = id();
+      const redirect = new URL("https://accounts.google.com/o/oauth2/v2/auth");
+      redirect.search = new URLSearchParams({
+        client_id: env.GOOGLE_CLIENT_ID,
+        redirect_uri: `${baseUrl(request, env)}/api/auth/google/callback`,
+        response_type: "code",
+        scope: "openid email profile",
+        state,
+        prompt: "select_account",
+        login_hint: url.searchParams.get("hint") ?? "",
+      }).toString();
+      const next = url.searchParams.get("next") ?? "/";
+      const res = Response.redirect(redirect.toString(), 302);
+      res.headers.append("Set-Cookie", `tt_oauth=${state}.${encodeURIComponent(next)}; Path=/; Max-Age=600; HttpOnly; Secure; SameSite=Lax`);
+      return res;
+    }
+    return json({ error: "google_auth_not_configured" }, 409);
+  }
+  // callback
+  const code = url.searchParams.get("code");
+  const saved = /(?:^|;\s*)tt_oauth=([^;]+)/.exec(request.headers.get("Cookie") ?? "")?.[1];
+  const [state, next] = (saved ? decodeURIComponent(saved).split(".") : []);
+  if (!code || url.searchParams.get("state") !== state) return json({ error: "bad_state" }, 400);
+  const tokenRes = await fetch("https://oauth2.googleapis.com/token", {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({ code, client_id: env.GOOGLE_CLIENT_ID, client_secret: env.GOOGLE_CLIENT_SECRET, redirect_uri: `${baseUrl(request, env)}/api/auth/google/callback`, grant_type: "authorization_code" }),
+  });
+  const tokens = await tokenRes.json();
+  if (!tokens.id_token) return json({ error: "google_token_failed" }, 502);
+  const claims = JSON.parse(atob(tokens.id_token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")));
+  const token = id();
+  await env.DB.batch([
+    env.DB.prepare("INSERT INTO accounts (id, email, google_sub) VALUES (?, ?, ?) ON CONFLICT(google_sub) DO UPDATE SET email = excluded.email")
+      .bind(claims.sub, claims.email, claims.sub),
+    env.DB.prepare("INSERT INTO sessions (token_hash, account_id, expires_at) VALUES (?, ?, datetime('now', '+30 days'))")
+      .bind(await hashToken(token), claims.sub),
+    env.DB.prepare("UPDATE purchases SET account_id = ? WHERE email = ? AND account_id IS NULL").bind(claims.sub, claims.email),
+  ]);
+  const res = Response.redirect(new URL(next, baseUrl(request, env)).toString(), 302);
+  res.headers.append("Set-Cookie", `${cookieName}=${token}; Path=/; Max-Age=2592000; HttpOnly; Secure; SameSite=Lax`);
+  res.headers.append("Set-Cookie", "tt_oauth=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax");
+  return res;
+}
+
+// ----- payments (Stripe) -----
+function paymentConfig(env) {
+  const mode = env.SHIPSITE_ENVIRONMENT === "production" ? "live" : "test";
+  const key = env.SHIPSITE_ENVIRONMENT === "production" ? env.PAYMENT_SECRET_KEY : env.PAYMENT_TEST_SECRET_KEY;
+  const prices = env.SHIPSITE_ENVIRONMENT === "production" ? env.PAYMENT_PRICES : env.PAYMENT_TEST_PRICES;
+  return { mode, key, prices: safeParse(prices) ?? {}, publicSales: env.PUBLIC_SALES_ALLOWED === "true" };
+}
+const safeParse = (s) => { try { return s ? JSON.parse(s) : null; } catch { return null; } };
+const TIERS = {
+  pro: { name: "Pro", amount: 9, period: "month", minutes: 300 },
+  studio: { name: "Studio", amount: 19, period: "month", minutes: 1200 },
+};
+function stripeHeaders(cfg) {
+  return { Authorization: `Bearer ${cfg.key}`, "Content-Type": "application/x-www-form-urlencoded" };
+}
+async function handlePay(request, env, url) {
+  const cfg = paymentConfig(env);
+  const p = url.pathname;
+  const wantsHtml = request.headers.get("Accept")?.includes("text/html");
+  if (p === "/api/pay/plan") {
+    return json({ plans: Object.entries(TIERS).map(([id, t]) => ({ id, ...t })), free: { minutes: 10 }, mode: cfg.mode, public_sales: cfg.publicSales, offers: [] });
+  }
+  if (p === "/api/pay/status") {
+    return json({ keysBound: Boolean(cfg.key), mode: cfg.key ? (/^r?k_live_/.test(cfg.key) ? "live" : "test") : cfg.mode, project: env.SHIPSITE_PROJECT_ID ?? null, products: Object.fromEntries(Object.entries(cfg.prices).map(([tier, v]) => [tier, typeof v === "string" ? v : v?.price ?? v?.product])) });
+  }
+  if (p === "/api/pay/webhook") {
+    if (!cfg.key && !env.PAYMENT_WEBHOOK_SECRET) return json({ error: "payment_not_connected" }, 503);
+    const sig = request.headers.get("Stripe-Signature");
+    if (!sig || !env.PAYMENT_WEBHOOK_SECRET) return json({ error: "bad_signature" }, 400);
+    const raw = await request.text();
+    const parts = sig.split(",").map((s) => s.split("=")).filter((s) => s[0] === "t" || s[0] === "v1");
+    const t = parts.find((s) => s[0] === "t")?.[1];
+    const v1 = parts.find((s) => s[0] === "v1")?.[1];
+    const mac = await crypto.subtle.importKey("raw", new TextEncoder().encode(env.PAYMENT_WEBHOOK_SECRET), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+    const expect = [...new Uint8Array(await crypto.subtle.sign("HMAC", mac, new TextEncoder().encode(`${t}.${raw}`)))].map((b) => b.toString(16).padStart(2, "0")).join("");
+    if (expect !== v1) return json({ error: "bad_signature" }, 400);
+    const event = JSON.parse(raw);
+    const obj = event.data?.object ?? {};
+    const meta = obj.metadata ?? obj.subscription_metadata ?? {};
+    const tier = meta.shipsite_tier_id ?? Object.keys(cfg.prices).find((k) => JSON.stringify(obj).includes(typeof cfg.prices[k] === "string" ? cfg.prices[k] : cfg.prices[k]?.price));
+    if (!tier) return json({ received: true, unattributed: true });
+    const status = obj.status ?? "complete";
+    const amount = (obj.amount_total ?? obj.amount_paid ?? 0) / 100 || null;
+    const row = {
+      id: obj.id ?? obj.subscription ?? id(),
+      account_id: meta.shipsite_account_id ?? null,
+      email: obj.customer_details?.email ?? obj.customer_email ?? null,
+      plan: tier,
+      period: meta.shipsite_period ?? "month",
+      status: ["active", "trialing", "complete", "paid", "succeeded"].includes(status) ? "active" : status === "canceled" || status === "expired" ? "canceled" : status,
+      amount_usd: amount,
+      provider: "stripe",
+      provider_subscription: obj.subscription ?? obj.id ?? null,
+      offer: meta.shipsite_offer ?? null,
+    };
+    if (event.type.startsWith("customer.subscription.deleted") || event.type === "charge.refunded") row.status = "refunded";
+    await env.DB.prepare(
+      `INSERT INTO purchases (id, account_id, email, plan, period, status, amount_usd, provider, provider_subscription, offer, started_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, datetime('now'))
+       ON CONFLICT(id) DO UPDATE SET status = excluded.status, account_id = COALESCE(excluded.account_id, purchases.account_id)`
+    ).bind(row.id, row.account_id, row.email, row.plan, row.period, row.status, row.amount_usd, row.provider, row.provider_subscription, row.offer).run();
+    return json({ received: true, plan: tier, amount_usd: amount });
+  }
+  if (!cfg.key) return json({ error: "payment_not_connected" }, 503);
+  if (p === "/api/pay/checkout") {
+    const tier = url.searchParams.get("plan");
+    if (!cfg.publicSales || !TIERS[tier]) return json({ error: "plan_not_for_sale", plan: tier }, 402);
+    const account = await currentAccount(request, env);
+    if (!account) {
+      if (wantsHtml) return Response.redirect(new URL(`/api/auth/google/start?next=${encodeURIComponent(url.pathname + url.search)}`, baseUrl(request, env)).toString(), 302);
+      return json({ error: "sign_in_required" }, 401);
+    }
+    const price = typeof cfg.prices[tier] === "string" ? cfg.prices[tier] : cfg.prices[tier]?.price;
+    if (!price) return json({ error: "price_missing", plan: tier }, 503);
+    const session = await fetch("https://api.stripe.com/v1/checkout/sessions", {
+      method: "POST", headers: stripeHeaders(cfg),
+      body: new URLSearchParams({
+        mode: "subscription", "line_items[0][price]": price, "line_items[0][quantity]": "1",
+        "customer_email": account.email, success_url: `${baseUrl(request, env)}/api/pay/return?session_id={CHECKOUT_SESSION_ID}`, cancel_url: `${baseUrl(request, env)}/pricing/`,
+        "metadata[shipsite_project_id]": env.SHIPSITE_PROJECT_ID ?? "", "metadata[shipsite_tier_id]": tier, "metadata[shipsite_account_id]": account.id,
+        "subscription_data[metadata][shipsite_project_id]": env.SHIPSITE_PROJECT_ID ?? "", "subscription_data[metadata][shipsite_tier_id]": tier, "subscription_data[metadata][shipsite_account_id]": account.id,
+      }),
+    });
+    const s = await session.json();
+    if (!s.url) return json({ error: "checkout_failed", detail: s.error?.message ?? null }, 502);
+    return Response.redirect(s.url, 302);
+  }
+  if (p === "/api/pay/return") {
+    const sessionId = url.searchParams.get("session_id");
+    const res = Response.redirect(new URL("/pricing/?paid=1", baseUrl(request, env)).toString(), 302);
+    if (sessionId) res.headers.append("Set-Cookie", `tt_order=${sessionId}; Path=/; Max-Age=31536000; HttpOnly; Secure; SameSite=Lax`);
+    return res;
+  }
+  if (p === "/api/pay/portal") {
+    const account = await currentAccount(request, env);
+    if (!account) return json({ error: "sign_in_required" }, 401);
+    const sub = await env.DB.prepare("SELECT provider_customer_id FROM purchases WHERE account_id = ? AND status = 'active' ORDER BY started_at DESC LIMIT 1").bind(account.id).first();
+    if (!sub?.provider_customer_id) return json({ error: "no_subscription" }, 404);
+    const portal = await fetch("https://api.stripe.com/v1/billing_portal/sessions", { method: "POST", headers: stripeHeaders(cfg), body: new URLSearchParams({ customer: sub.provider_customer_id, return_url: `${baseUrl(request, env)}/pricing/` }) });
+    const s = await portal.json();
+    if (!s.url) return json({ error: "portal_failed" }, 502);
+    return wantsHtml ? Response.redirect(s.url, 302) : json({ url: s.url });
+  }
+  return json({ error: "not_found" }, 404);
+}
+
+// ----- transcription (Deepgram) -----
+async function handleTranscribe(request, env, url) {
+  if (!env.DEEPGRAM_API_KEY) return json({ error: "deepgram_not_connected" }, 503);
+  const account = await currentAccount(request, env);
+  if (!account) return json({ error: "sign_in_required" }, 401);
+  const purchase = await activePurchase(env, account.id, account.email);
+  if (!purchase) return json({ error: "upgrade_required", free_cloud_minutes: 0 }, 402);
+  const m = url.pathname.match(/^\/api\/transcribe\/([^/]+)$/);
+  if (request.method === "GET" && m) {
+    const job = await env.DB.prepare("SELECT id, status, seconds, error, result, created_at FROM jobs WHERE id = ? AND account_id = ?").bind(m[1], account.id).first();
+    if (!job) return json({ error: "not_found" }, 404);
+    return json({ job_id: job.id, status: job.status, seconds: job.seconds, error: job.error, transcript: safeParse(job.result) });
+  }
+  if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
+  const idem = request.headers.get("Idempotency-Key") ?? id();
+  const existing = await env.DB.prepare("SELECT id, status, result FROM jobs WHERE account_id = ? AND idempotency_key = ?").bind(account.id, idem).first();
+  if (existing) return json({ job_id: existing.id, status: existing.status, transcript: safeParse(existing.result) });
+  const form = await request.formData().catch(() => null);
+  const file = form?.get("audio") ?? form?.get("file");
+  if (!file || typeof file === "string") return json({ error: "audio_required" }, 400);
+  const bytes = new Uint8Array(await file.arrayBuffer());
+  if (bytes.byteLength > 500 * 1024 * 1024) return json({ error: "file_too_large", max_bytes: 524288000 }, 413);
+  const jobId = id();
+  await env.DB.prepare("INSERT INTO jobs (id, account_id, idempotency_key, status, provider) VALUES (?, ?, ?, 'running', 'deepgram')").bind(jobId, account.id, idem).run();
+  const lang = form?.get("language") ?? "en";
+  const dg = await fetch(`https://api.deepgram.com/v1/listen?model=nova-3&smart_format=true&timestamps=true&punctuate=true&language=${encodeURIComponent(lang)}`, {
+    method: "POST", headers: { Authorization: `Token ${env.DEEPGRAM_API_KEY}`, "Content-Type": file.type || "application/octet-stream" }, body: bytes,
+  });
+  const out = await dg.json().catch(() => null);
+  if (!dg.ok || !out?.results) {
+    await env.DB.prepare("UPDATE jobs SET status = 'failed', error = ? WHERE id = ?").bind(out?.err_msg ?? "deepgram_failed", jobId).run();
+    return json({ error: "transcription_failed", job_id: jobId }, 502);
+  }
+  const alt = out.results.channels?.[0]?.alternatives?.[0] ?? {};
+  const transcript = { text: alt.transcript ?? "", words: alt.words ?? [], language: out.results.channels?.[0]?.detected_language ?? lang };
+  await env.DB.prepare("UPDATE jobs SET status = 'complete', seconds = ?, result = ? WHERE id = ?").bind(out.metadata?.duration ?? null, JSON.stringify(transcript), jobId).run();
+  return json({ job_id: jobId, status: "complete", seconds: out.metadata?.duration ?? null, transcript });
+}
+
+// ----- contact -----
+async function handleContact(request, env) {
+  if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
+  const ip = request.headers.get("CF-Connecting-IP") ?? "anon";
+  if (env.RATE_LIMITER) {
+    const { success } = await env.RATE_LIMITER.limit({ key: `contact:${ip}` });
+    if (!success) return json({ error: "rate_limited" }, 429);
+  }
+  const form = await request.formData().catch(() => null);
+  const email = String(form?.get("email") ?? "").trim();
+  const message = String(form?.get("message") ?? "").trim();
+  if (message.length < 5 || message.length > 5000) return json({ error: "message_invalid" }, 400);
+  if (!env.DB) return json({ error: "not_connected" }, 503);
+  await env.DB.prepare("INSERT INTO contact_messages (id, email, subject, message, page) VALUES (?, ?, ?, ?, ?)")
+    .bind(id(), email.slice(0, 200) || null, String(form?.get("subject") ?? "").slice(0, 200) || null, message, String(form?.get("page") ?? "").slice(0, 200) || null).run();
+  return json({ ok: true });
+}
+
+export async function handleApi(request, env) {
+  const url = new URL(request.url);
+  const p = url.pathname;
+  if (p.startsWith("/api/auth/")) return handleAuth(request, env, url);
+  if (p.startsWith("/api/pay/")) return handlePay(request, env, url);
+  if (p.startsWith("/api/transcribe")) return handleTranscribe(request, env, url);
+  if (p === "/api/_site/contact") return handleContact(request, env);
+  return null;
+}

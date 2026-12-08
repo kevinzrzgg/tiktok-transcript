@@ -2,8 +2,8 @@
   "version": 1,
   "runtimeId": "whisper-tiny-4.2.0-v1",
   "basePath": "/__shipsite/media/",
-  "maxInputBytes": 10485760,
-  "maxDurationSeconds": 120,
+  "maxInputBytes": 1073741824,
+  "maxDurationSeconds": 600,
   "partBytes": 16777216,
   "resources": [
     {

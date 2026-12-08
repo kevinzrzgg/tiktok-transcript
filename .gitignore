@@ -1,0 +1,9 @@
+node_modules/
+.next/
+dist/
+out/
+shots/
+.cache/
+public/rt/
+public/__shipsite/
+*.tsbuildinfo
