@@ -30,15 +30,15 @@ export type NativeRouteProps = {
   config: SiteConfig;
 };
 
-import HomePage from "./HomePage";
-import PricingPage from "./PricingPage";
-import AboutPage from "./AboutPage";
-import ContactPage from "./ContactPage";
-import PrivacyPage from "./PrivacyPage";
-import TermsPage from "./TermsPage";
-import RefundsPage from "./RefundsPage";
-import AccessibilityPage from "./AccessibilityPage";
-import MethodologyPage from "./MethodologyPage";
+import HomePage from "./HomePage.tsx";
+import PricingPage from "./PricingPage.tsx";
+import AboutPage from "./AboutPage.tsx";
+import ContactPage from "./ContactPage.tsx";
+import PrivacyPage from "./PrivacyPage.tsx";
+import TermsPage from "./TermsPage.tsx";
+import RefundsPage from "./RefundsPage.tsx";
+import AccessibilityPage from "./AccessibilityPage.tsx";
+import MethodologyPage from "./MethodologyPage.tsx";
 
 export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,

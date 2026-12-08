@@ -39,7 +39,7 @@ export default function ContactPage() {
     <div className="page contact-page">
       <div className="page-intro">
         <h1>{content.h1}</h1>
-        <p className="page-lede">{content.heroText}</p>
+        <p className="page-lede"><Prose text={content.heroText} /></p>
       </div>
       <div className="contact-grid">
         <form className="contact-form" data-shipsite-contact onSubmit={submit} noValidate>
@@ -84,4 +84,22 @@ export default function ContactPage() {
       <BackToTool>{ui.closingAction}</BackToTool>
     </div>
   );
+}
+
+
+function renderCopy(value: string) {
+  const text = String(value ?? "");
+  const chunks = text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)\s]+\))/g);
+  return chunks.map((chunk, index) => {
+    const bold = /^\*\*([^*]+)\*\*$/.exec(chunk);
+    if (bold) return <strong key={index}>{bold[1]}</strong>;
+    const link = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(chunk);
+    if (!link) return chunk;
+    const label = link[1];
+    const href = link[2];
+    if (href.startsWith("https://")) {
+      return <a key={index} href={href} data-prose-link="" rel="nofollow noopener" target="_blank">{label}</a>;
+    }
+    return <a key={index} href={href} data-prose-link="">{label}</a>;
+  });
 }

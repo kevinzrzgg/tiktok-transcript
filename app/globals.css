@@ -49,6 +49,7 @@
 }
 
 @import "./site.css";
+@import "./pages.css";
 
 /* Home sections: a section with a table is two columns; otherwise the content takes the full width. */
 .ss-section-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--spacing-group, 32px); }

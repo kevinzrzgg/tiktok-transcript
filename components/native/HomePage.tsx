@@ -1,7 +1,9 @@
 import { Fragment, type ReactNode } from "react";
 import content from "@/content/home.json";
+import config from "@/lib/site-config.json";
+import type { SiteConfig } from "@/lib/site-config";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
-import TranscriptTool from "./TranscriptTool";
+import TranscriptTool from "./TranscriptTool.tsx";
 import { uiStringsFor } from "@/lib/ui-strings";
 
 const ui = uiStringsFor("en");
@@ -68,13 +70,13 @@ export default function HomePage() {
   const sampleRows = sample?.table?.rows.slice(0, 2) ?? [];
   return (
     <>
-      <SiteHeader path="/" />
+      <SiteHeader config={config as SiteConfig} path="/" />
       <main id="main">
         <div className="tt-band">
           <div className="ss-container tt-grid">
             <section className="tt-stage">
               <h1 className="tt-h1">{content.h1}</h1>
-              <p className="tt-lede">{content.heroText}</p>
+              <p className="tt-lede">{renderCopy(content.heroText)}</p>
               <TranscriptTool ui={ui} language="en" />
             </section>
             <aside className="tt-rail" aria-label={ui.sampleTitle}>
@@ -116,7 +118,25 @@ export default function HomePage() {
           </div>
         </section>
       </main>
-      <SiteFooter />
+      <SiteFooter config={config as SiteConfig} />
     </>
   );
+}
+
+
+function renderCopy(value: string) {
+  const text = String(value ?? "");
+  const chunks = text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)\s]+\))/g);
+  return chunks.map((chunk, index) => {
+    const bold = /^\*\*([^*]+)\*\*$/.exec(chunk);
+    if (bold) return <strong key={index}>{bold[1]}</strong>;
+    const link = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(chunk);
+    if (!link) return chunk;
+    const label = link[1];
+    const href = link[2];
+    if (href.startsWith("https://")) {
+      return <a key={index} href={href} data-prose-link="" rel="nofollow noopener" target="_blank">{label}</a>;
+    }
+    return <a key={index} href={href} data-prose-link="">{label}</a>;
+  });
 }

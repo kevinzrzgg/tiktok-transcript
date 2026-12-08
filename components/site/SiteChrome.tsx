@@ -2,19 +2,19 @@
 
 import { ReactNode } from "react";
 import { usePathname } from "next/navigation";
-import config from "@/lib/site-config.json";
 import type { SiteConfig } from "@/lib/site-config";
 import { uiStringsFor, formatMessage } from "@/lib/ui-strings";
-import SiteMenu from "./SiteMenu";
+import { AccountArea } from "@/components/AccountArea";
+import SiteMenu from "./SiteMenu.tsx";
 
 type NavLink = { label: string; href: string };
 
 const ui = uiStringsFor("en");
 
-function BrandMark() {
-  return config.brandLogo ? (
+function BrandMark({ logo }: { logo?: string }) {
+  return logo ? (
     // eslint-disable-next-line @next/next/no-img-element
-    <img className="ss-brand-mark" src={config.brandLogo} alt="" width="28" height="28" />
+    <img className="ss-brand-mark" src={logo} alt="" width="28" height="28" />
   ) : (
     <svg className="ss-brand-mark" viewBox="0 0 64 64" aria-hidden="true" width="28" height="28">
       <rect x="6" y="6" width="52" height="52" rx="12" fill="#14140f" />
@@ -25,32 +25,39 @@ function BrandMark() {
   );
 }
 
-type HeaderProps = { config?: SiteConfig; currentPath?: string; path?: string };
+export type SiteHeaderProps = {
+  config: SiteConfig;
+  currentPath?: string;
+  path?: string;
+};
 
-/** Site header: brand, the nav with aria-current from the route, the phone menu. */
-export function SiteHeader({ currentPath, path }: HeaderProps) {
+/** Site header: brand, config.nav with aria-current from the route, the account, the phone menu. */
+export function SiteHeader({ config, currentPath, path }: SiteHeaderProps) {
   const pathname = usePathname();
-  const links: NavLink[] = (config as SiteConfig).nav ?? [];
+  const links: NavLink[] = config.nav ?? [];
   const here = currentPath ?? path ?? pathname ?? "/";
   const linkFor = (href: string) => (href === "/" ? here === "/" : here === href || here.startsWith(href));
   return (
     <header className="ss-header" data-chrome="site">
       <div className="ss-container ss-bar">
         <a className="ss-skip" href="#main">{ui.skipToContent}</a>
-        <a className="ss-brand" href="/"><BrandMark />{ui.brandName}</a>
+        <a className="ss-brand" href="/"><BrandMark logo={config.brandLogo ?? undefined} />{ui.brandName}</a>
         <nav className="ss-nav" aria-label="Main">
           {links.map((link) => (
             <a key={link.href} href={link.href} aria-current={linkFor(link.href) ? "page" : undefined}>{link.label}</a>
           ))}
         </nav>
+        <span className="ss-account"><AccountArea /></span>
         <SiteMenu links={links} current={here} />
       </div>
     </header>
   );
 }
 
-export function SiteFooter() {
-  const groups = (config as SiteConfig).footerGroups ?? [];
+export type SiteFooterProps = { config: SiteConfig };
+
+export function SiteFooter({ config }: SiteFooterProps) {
+  const groups = config.footerGroups ?? [];
   return (
     <footer className="ss-footer" data-chrome="site">
       <div className="ss-container">
@@ -65,7 +72,7 @@ export function SiteFooter() {
           ))}
         </div>
         <div className="ss-footer-small">
-          <span>{ui.brandName}</span>
+          <span>{config.brandName}</span>
           {config.footerNote ? <p>{config.footerNote}</p> : null}
         </div>
       </div>
@@ -73,15 +80,15 @@ export function SiteFooter() {
   );
 }
 
-export type SiteChromeProps = { path?: string; children: ReactNode };
+export type SiteChromeProps = { config: SiteConfig; path?: string; children: ReactNode };
 
 /** Header and footer around a page's main content. */
-export function SiteChrome({ path, children }: SiteChromeProps) {
+export function SiteChrome({ config, path, children }: SiteChromeProps) {
   return (
     <>
-      <SiteHeader path={path} />
+      <SiteHeader config={config} path={path} />
       {children}
-      <SiteFooter />
+      <SiteFooter config={config} />
     </>
   );
 }

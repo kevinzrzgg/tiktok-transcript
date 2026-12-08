@@ -1,6 +1,7 @@
 import content from "@/content/about.json";
 import { PageIntro, BackToTool } from "@/components/site/DocPage";
 import { Prose } from "@/components/site/Prose";
+import { uiStringsFor } from "@/lib/ui-strings";
 
 export default function AboutPage() {
   return (
@@ -15,7 +16,7 @@ export default function AboutPage() {
           </section>
         ))}
       </div>
-      <BackToTool>Transcribe a TikTok video</BackToTool>
+      <BackToTool>{uiStringsFor("en").closingAction}</BackToTool>
     </div>
   );
 }

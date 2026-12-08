@@ -27,7 +27,7 @@
         },
         {
           "title": "Upload the file",
-          "body": "Drop the saved clip on the tool at the top of this page. The first visit downloads a small speech model; every later visit starts straight away."
+          "body": "Drop the saved clip on the tool at the top of this page or tap Choose file. MP4, MOV, M4A, AAC, FLAC and WAV are read, up to 1 GB and 10 minutes long. The first visit downloads a small speech model; every later visit starts straight away."
         },
         {
           "title": "Wait for the words",
@@ -42,7 +42,7 @@
     {
       "id": "free-allowance",
       "title": "What free means here",
-      "body": "The free tool is a complete tool, not a sample of a paid one. Two things stay true every time you use it.",
+      "body": "The free tool is a complete tool, not a sample of a paid one. Three things stay true every time you use it.",
       "items": [
         {
           "title": "No daily count",
@@ -171,7 +171,7 @@
     {
       "id": "formats",
       "title": "The file you take with you",
-      "body": "One download gives you the transcript in the format your next tool reads.",
+      "body": "One download gives you the transcript in the format your next tool reads. Copy puts the whole text, times included, on your clipboard.",
       "table": {
         "caption": "Export formats and what each one is for",
         "columns": [
@@ -219,6 +219,10 @@
         {
           "title": "It can be slow on an older phone",
           "body": "Your device does the work, and a phone with little memory takes longer than a laptop. The free tool does not promise a speed."
+        },
+        {
+          "title": "Ten minutes is the limit",
+          "body": "A clip has to be under 10 minutes long and under 1 GB in size. A longer video is refused with a message, not cut off part way."
         }
       ]
     },

@@ -30,7 +30,7 @@ export default function PricingPage() {
   return (
     <div className="page pricing-page">
       <PageIntro content={content} />
-      <section className="plans-block" aria-labelledby="plans-h">
+      <section className="plans-block" id={plans?.id} aria-labelledby="plans-h">
         <h2 id="plans-h">{plans?.title ?? "Plans"}</h2>
         {plans?.body ? <p className="plans-lede"><Prose text={plans.body} /></p> : null}
         {!sellable ? <p className="plans-paused">{ui.pricingPaused}</p> : null}

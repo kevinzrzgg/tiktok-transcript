@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import type { PageContent, PageSection } from "@/lib/content";
-import { Prose, SectionBody, SectionTable } from "./Prose";
+import { Prose, SectionBody, SectionTable } from "./Prose.tsx";
 
 type AnyContent = { h1: string; heroText: string; faq?: unknown };
 
