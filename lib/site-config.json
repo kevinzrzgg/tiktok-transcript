@@ -6,753 +6,369 @@
   "language": "en",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "Tiktok Transcript - Turn a TikTok video into text, free",
-    "description": "Upload a TikTok video and get its transcript with timestamps. Free, no sign-in, and the video never leaves your device. Copy the text or export TXT, SRT and VTT.",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "Transcript Tool",
-    "role": "home",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "c0c69b6c1e1dda83c3aa9e1a7cb0e38f7019917a691a101b61145aa8111696cc",
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:f692f5910e0f07ca45d66bcf10ae19b61a85be8f684ec2488e87decad8f160aa",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-08"
-  },
-  {
-    "path": "/pricing/",
-    "contentKey": "pricing",
-    "title": "Tiktok Transcript pricing for TikTok transcription",
-    "description": "See what each Tiktok Transcript plan costs and how many cloud video minutes it holds. Free use on your device stays free; paid plans start with a first-month offer.",
-    "index": true,
-    "canonical": "/pricing/",
-    "navLabel": "Pricing",
-    "role": "pricing",
-    "routeArchetype": "pricing",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/pricing/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "68549532d6c1a9538c9ae53237089fbf0e72c81d6934a0c67f4ebedc70fedc5a",
-    "requiredStates": [
-      "plans_ready",
-      "checkout_unavailable_or_removed"
-    ],
-    "requiredActions": [
-      "inspect_plan_limits",
-      "select_plan_or_contact"
-    ],
-    "copyContractRef": "copy:171e2fe6f5785fd3b391a98f336fc938092c17157b3270cf58509a0a93b5d915",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-08"
-  },
-  {
-    "path": "/about/",
-    "contentKey": "about",
-    "title": "About Tiktok Transcript",
-    "description": "Who runs Tiktok Transcript, how its transcript tool works on your device and on a paid plan, and what it leaves out.",
-    "index": false,
-    "canonical": "/about/",
-    "navLabel": "About",
-    "role": "about",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:b2d3b96dfa3b7e0ecdbd1b84a0e6de15246e5c1f0e92eb4d8ced58d1c497920b",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-08"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "Tiktok Transcript contact: tell us what went wrong",
-    "description": "Message form for Tiktok Transcript: report a wrong transcript, ask for a feature, sort out a plan or billing, or request deletion of your data. Say what to include.",
-    "index": false,
-    "canonical": "/contact/",
-    "navLabel": "Contact",
-    "role": "contact",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "02e3dc9e8e4f1adb2ef299c301b09a894c79b8e773fb7499774cc30016bc8a4a",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:8f3c3a20487af57e7d1a5a9e3314cf6b498a37dbc86e5b94794262a97ee13354",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-08"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "Tiktok Transcript privacy policy",
-    "description": "What Tiktok Transcript stores: nothing from transcripts made on your device, the input of paid cloud minutes, your account email, payments and contact messages, and how to ask for deletion.",
-    "index": false,
-    "canonical": "/privacy/",
-    "navLabel": "Privacy Policy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:ff30aed000ab112c69b518abec86dba606b0bce7b10d63d4ecbd9fa3bdb3c7cf",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-08"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "Tiktok Transcript terms of service",
-    "description": "The rules for using Tiktok Transcript: an independent site not affiliated with TikTok, videos you have the right to use, plans that renew until cancelled, and the service given as is.",
-    "index": false,
-    "canonical": "/terms/",
-    "navLabel": "Terms",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:c7b7416125bfc3cf6560dd8ca9a507d0333996156fb9d9eba7c1ae877f98fcce",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-08"
-  },
-  {
-    "path": "/refunds/",
-    "contentKey": "refunds",
-    "title": "Tiktok Transcript refunds and cancellations",
-    "description": "How to cancel a Tiktok Transcript plan, what happens to your minutes after you cancel, when a one-time pack can be refunded, and how to report a wrong charge.",
-    "index": false,
-    "canonical": "/refunds/",
-    "navLabel": "Refunds",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:936b5bbfe4d3ca18c2320943519759fcd20202ad9f669350a2942eb6044a36ee",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-08"
-  },
-  {
-    "path": "/accessibility/",
-    "contentKey": "accessibility",
-    "title": "Tiktok Transcript accessibility statement",
-    "description": "Tiktok Transcript aims at WCAG 2.2 AA: transcripts as real text you can select and copy. What works, which limits remain, and how to report a problem.",
-    "index": false,
-    "canonical": "/accessibility/",
-    "navLabel": "Accessibility",
-    "role": "legal",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:b8c7cd70523a9a3036ddec9acf4134bbca717028682e835f9e31d401a016eb6b",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-08"
-  },
-  {
-    "path": "/methodology/",
-    "contentKey": "methodology",
-    "title": "Tiktok Transcript: how transcripts are made",
-    "description": "How Tiktok Transcript turns a video into text with timestamps: auto captions when the video has them, speech to text on your device, and a stronger cloud model with speaker labels on paid plans.",
-    "index": false,
-    "canonical": "/methodology/",
-    "navLabel": "How Transcripts Are Made",
-    "role": "legal",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/methodology/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "f382db0e2b954bc7ed6108a0e64c6984b8c2e308105a11b56d4c64d5e267d1be",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:544fff8c22713c07d09b74aa170b870ca381191e87266cc9443b101dce17907f",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-08"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Tiktok Transcript - Turn a TikTok video into text, free",
+      "description": "Upload a TikTok video and get its transcript with timestamps. Free, no sign-in, and the video never leaves your device. Copy the text or export TXT, SRT and VTT.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Transcript Tool",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "c0c69b6c1e1dda83c3aa9e1a7cb0e38f7019917a691a101b61145aa8111696cc",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:f692f5910e0f07ca45d66bcf10ae19b61a85be8f684ec2488e87decad8f160aa",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-08"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Tiktok Transcript pricing for TikTok transcription",
+      "description": "See what each Tiktok Transcript plan costs and how many cloud video minutes it holds. Free use on your device stays free; paid plans start with a first-month offer.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "68549532d6c1a9538c9ae53237089fbf0e72c81d6934a0c67f4ebedc70fedc5a",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:171e2fe6f5785fd3b391a98f336fc938092c17157b3270cf58509a0a93b5d915",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-08"
+    },
+    {
+      "path": "/about/",
+      "contentKey": "about",
+      "title": "About Tiktok Transcript",
+      "description": "Who runs Tiktok Transcript, how its transcript tool works on your device and on a paid plan, and what it leaves out.",
+      "index": false,
+      "canonical": "/about/",
+      "navLabel": "About",
+      "role": "about",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:b2d3b96dfa3b7e0ecdbd1b84a0e6de15246e5c1f0e92eb4d8ced58d1c497920b",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-08"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Tiktok Transcript contact: tell us what went wrong",
+      "description": "Message form for Tiktok Transcript: report a wrong transcript, ask for a feature, sort out a plan or billing, or request deletion of your data. Say what to include.",
+      "index": false,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "02e3dc9e8e4f1adb2ef299c301b09a894c79b8e773fb7499774cc30016bc8a4a",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:8f3c3a20487af57e7d1a5a9e3314cf6b498a37dbc86e5b94794262a97ee13354",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-08"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Tiktok Transcript privacy policy",
+      "description": "What Tiktok Transcript stores: nothing from transcripts made on your device, the input of paid cloud minutes, your account email, payments and contact messages, and how to ask for deletion.",
+      "index": false,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy Policy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:ff30aed000ab112c69b518abec86dba606b0bce7b10d63d4ecbd9fa3bdb3c7cf",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-08"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Tiktok Transcript terms of service",
+      "description": "The rules for using Tiktok Transcript: an independent site not affiliated with TikTok, videos you have the right to use, plans that renew until cancelled, and the service given as is.",
+      "index": false,
+      "canonical": "/terms/",
+      "navLabel": "Terms",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:c7b7416125bfc3cf6560dd8ca9a507d0333996156fb9d9eba7c1ae877f98fcce",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-08"
+    },
+    {
+      "path": "/refunds/",
+      "contentKey": "refunds",
+      "title": "Tiktok Transcript refunds and cancellations",
+      "description": "How to cancel a Tiktok Transcript plan, what happens to your minutes after you cancel, when a one-time pack can be refunded, and how to report a wrong charge.",
+      "index": false,
+      "canonical": "/refunds/",
+      "navLabel": "Refunds",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:936b5bbfe4d3ca18c2320943519759fcd20202ad9f669350a2942eb6044a36ee",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-08"
+    },
+    {
+      "path": "/accessibility/",
+      "contentKey": "accessibility",
+      "title": "Tiktok Transcript accessibility statement",
+      "description": "Tiktok Transcript aims at WCAG 2.2 AA: transcripts as real text you can select and copy. What works, which limits remain, and how to report a problem.",
+      "index": false,
+      "canonical": "/accessibility/",
+      "navLabel": "Accessibility",
+      "role": "legal",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:b8c7cd70523a9a3036ddec9acf4134bbca717028682e835f9e31d401a016eb6b",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-08"
+    },
+    {
+      "path": "/methodology/",
+      "contentKey": "methodology",
+      "title": "Tiktok Transcript: how transcripts are made",
+      "description": "How Tiktok Transcript turns a video into text with timestamps: auto captions when the video has them, speech to text on your device, and a stronger cloud model with speaker labels on paid plans.",
+      "index": false,
+      "canonical": "/methodology/",
+      "navLabel": "How Transcripts Are Made",
+      "role": "legal",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/methodology/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "f382db0e2b954bc7ed6108a0e64c6984b8c2e308105a11b56d4c64d5e267d1be",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:544fff8c22713c07d09b74aa170b870ca381191e87266cc9443b101dce17907f",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-08"
+    }
+  ],
   "nav": [
-  {
-    "label": "Transcript Tool",
-    "href": "/"
-  },
-  {
-    "label": "Pricing",
-    "href": "/pricing/"
-  }
-],
+    {
+      "label": "Transcript Tool",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    }
+  ],
   "navGroups": [],
   "navMore": [],
   "design": {
-  "background": "#ffcf1f",
-  "surface": "#ffffff",
-  "text": "#14140f",
-  "accent": "#14140f",
-  "font": "system-ui, sans-serif"
-},
-  "visual": {
-  "layoutArchetype": "a yellow first-screen band holding the tool at the left and",
-  "navigationModel": "logo left, links grouped after it, Sign in at the far right;",
-  "heroComposition": "headline of one or two lines and one sentence directly above",
-  "radiusFamily": "16px on cards and photos, 10px on buttons and fields, 4px on",
-  "buttonGeometry": "48px tall, 10px radius, flat fill, 2px edge; primary is soli",
-  "surfaceTreatment": "one white card on the yellow field; below it white sections",
-  "backgroundTexture": "none: a flat marker-yellow field",
-  "dataDisplay": "a time column in tabular figures beside the words, one line",
-  "iconLanguage": "single-weight ink line icons, few; the marker band is the on",
-  "sectionSequence": [
-    "how-it-works",
-    "free-allowance",
-    "privacy",
-    "read-a-script",
-    "who-its-for",
-    "accuracy",
-    "formats",
-    "limitations",
-    "paid",
-    "faq",
-    "closing"
-  ],
-  "density": "comfortable",
-  "motion": "subtle",
-  "motionMotifs": [
-    "result lines rise in one after another",
-    "the marker band rises with the first lines",
-    "one progress bar fills under stage words"
-  ],
-  "typeScale": 1.45,
-  "headingWeight": 700,
-  "headingCase": "none",
-  "contentMeasure": 85,
-  "maxWidth": 1200,
-  "colors": {
     "background": "#ffcf1f",
     "surface": "#ffffff",
     "text": "#14140f",
     "accent": "#14140f",
-    "secondary": "#4a4630",
-    "gradient": {
-      "angle": 165,
-      "from": "#e3b91d",
-      "to": "#b9971a"
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "a yellow first-screen band holding the tool at the left and",
+    "navigationModel": "logo left, links grouped after it, Sign in at the far right;",
+    "heroComposition": "headline of one or two lines and one sentence directly above",
+    "radiusFamily": "16px on cards and photos, 10px on buttons and fields, 4px on",
+    "buttonGeometry": "48px tall, 10px radius, flat fill, 2px edge; primary is soli",
+    "surfaceTreatment": "one white card on the yellow field; below it white sections",
+    "backgroundTexture": "none: a flat marker-yellow field",
+    "dataDisplay": "a time column in tabular figures beside the words, one line",
+    "iconLanguage": "single-weight ink line icons, few; the marker band is the on",
+    "sectionSequence": [
+      "how-it-works",
+      "free-allowance",
+      "privacy",
+      "read-a-script",
+      "who-its-for",
+      "accuracy",
+      "formats",
+      "limitations",
+      "paid",
+      "faq",
+      "closing"
+    ],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "result lines rise in one after another",
+      "the marker band rises with the first lines",
+      "one progress bar fills under stage words"
+    ],
+    "typeScale": 1.45,
+    "headingWeight": 700,
+    "headingCase": "none",
+    "contentMeasure": 85,
+    "maxWidth": 1200,
+    "colors": {
+      "background": "#ffcf1f",
+      "surface": "#ffffff",
+      "text": "#14140f",
+      "accent": "#14140f",
+      "secondary": "#4a4630",
+      "gradient": {
+        "angle": 165,
+        "from": "#e3b91d",
+        "to": "#b9971a"
+      },
+      "font": "'Hanken Grotesk', system-ui, sans-serif",
+      "headingFont": "'Unbounded', 'Hanken Grotesk', sans-serif"
     },
-    "font": "'Hanken Grotesk', system-ui, sans-serif",
-    "headingFont": "'Unbounded', 'Hanken Grotesk', sans-serif"
-  },
-  "variantDefaults": {
-    "hero": "headline plus one sentence only; nothing else above the tool",
-    "tool": "one white card: upload zone with Choose file, the primary un",
-    "cards": "plain titled paragraphs on white, no icon tiles",
-    "faq": "question in body-bold, answer in reading text, no boxes"
-  },
-  "aestheticDirection": "highlighter transcript",
-  "customDialect": {
-    "space": {
-      "related": 0.9,
-      "group": 1.1,
-      "section": 1.2
+    "variantDefaults": {
+      "hero": "headline plus one sentence only; nothing else above the tool",
+      "tool": "one white card: upload zone with Choose file, the primary un",
+      "cards": "plain titled paragraphs on white, no icon tiles",
+      "faq": "question in body-bold, answer in reading text, no boxes"
     },
-    "headingTracking": "-0.01em",
-    "displayFloorBoost": 1.1,
-    "textureOpacity": 0,
-    "motion": {
-      "duration": 1,
-      "distance": 1,
-      "ease": "cubic-bezier(0.3,0,0.2,1)"
-    }
-  },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "Get a TikTok transcript from any video",
-    "lede": "Upload a saved clip and read every word with timestamps, free, in your browser."
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
-  "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav"
+    "aestheticDirection": "highlighter transcript",
+    "customDialect": {
+      "space": {
+        "related": 0.9,
+        "group": 1.1,
+        "section": 1.2
       },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 7,
-            "children": [
-              {
-                "type": "hero",
-                "emphasis": "lead"
-              },
-              {
-                "type": "tool",
-                "variant": "one white card on the yellow field: upload zone with its Cho",
-                "capability": "tiktok-transcript",
-                "motion": "result lines rise 400ms one after another; the marker band r"
-              }
-            ]
-          },
-          {
-            "type": "aside",
-            "span": 5,
-            "sticky": true,
-            "children": [
-              {
-                "type": "media",
-                "variant": "small landscape photo in an ink-edged frame above the sample"
-              },
-              {
-                "type": "table",
-                "variant": "transcript sheet: time column in tabular figures, one spoken",
-                "source": "example"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 8,
-            "children": [
-              {
-                "type": "steps",
-                "source": "how-it-works"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 4,
-            "children": [
-              {
-                "type": "media"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "cards",
-        "variant": "two plain titled paragraphs on white, no icon tiles",
-        "source": "free-allowance"
-      },
-      {
-        "type": "cards",
-        "source": "privacy"
-      },
-      {
-        "type": "timeline",
-        "variant": "a script bar with three labelled stretches: hook, middle, ca",
-        "source": "read-a-script"
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 5,
-            "children": [
-              {
-                "type": "cards",
-                "source": "who-its-for"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 7,
-            "children": [
-              {
-                "type": "media"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "cards",
-        "source": "accuracy"
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 7,
-            "children": [
-              {
-                "type": "table",
-                "source": "formats",
-                "mobilePresentation": "cards"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "cards",
-        "source": "limitations"
-      },
-      {
-        "type": "prose",
-        "source": "paid"
-      },
-      {
-        "type": "faq",
-        "variant": "question in body-bold, answer in reading text, no boxes"
-      },
-      {
-        "type": "actions",
-        "variant": "one hand-back link saying Transcribe my video, anchored to t",
-        "source": "closing"
-      },
-      {
-        "type": "footer"
+      "headingTracking": "-0.01em",
+      "displayFloorBoost": 1.1,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 1,
+        "distance": 1,
+        "ease": "cubic-bezier(0.3,0,0.2,1)"
       }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/methodology/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "steps",
-          "variant": "numbered plainly at text size",
-          "source": "two-sources"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 7,
-              "children": [
-                {
-                  "type": "cards",
-                  "variant": "two plain titled paragraphs",
-                  "source": "two-places"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "cards",
-          "variant": "plain titled paragraphs",
-          "source": "reading-the-output"
-        },
-        {
-          "type": "actions",
-          "variant": "one hand-back link saying Transcribe my video, to the tool o"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Get a TikTok transcript from any video",
+      "lede": "Upload a saved clip and read every word with timestamps, free, in your browser."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
   },
-  "/pricing/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "cards",
-          "variant": "plan cards side by side on white: Free, Pro with the intro p",
-          "source": "plans"
-        },
-        {
-          "type": "table",
-          "variant": "rows grouped under small headings, the recommended column ti",
-          "source": "comparison",
-          "mobilePresentation": "cards"
-        },
-        {
-          "type": "faq",
-          "variant": "collapsed questions",
-          "source": "faq"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 7,
-              "children": [
-                {
-                  "type": "hero"
-                },
-                {
-                  "type": "prose",
-                  "source": "what-to-write"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 5,
-              "collapse": "stack",
-              "children": [
-                {
-                  "type": "alert",
-                  "variant": "info",
-                  "label": "We reply within two working days."
-                },
-                {
-                  "type": "prose",
-                  "source": "cannot-help"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/login/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 6,
-              "children": [
-                {
-                  "type": "hero"
-                },
-                {
-                  "type": "actions",
-                  "variant": "one Google sign-in card: the button and which account will b",
-                  "source": "opening"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 6,
-              "collapse": "stack",
-              "children": [
-                {
-                  "type": "cards",
-                  "variant": "plain titled paragraphs",
-                  "source": "why-sign-in"
-                },
-                {
-                  "type": "cards",
-                  "variant": "plain titled paragraphs",
-                  "source": "if-you-have-no-account"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "faq",
-          "variant": "question in body-bold, answer in reading text, no boxes",
-          "source": "faq"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/account/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 8,
-              "children": [
-                {
-                  "type": "hero"
-                },
-                {
-                  "type": "dataGrid",
-                  "variant": "plan and renewal, minutes left, receipts: a plan badge plus",
-                  "source": "what-you-find-here",
-                  "mobilePresentation": "cards"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 4,
-              "collapse": "stack",
-              "children": [
-                {
-                  "type": "cards",
-                  "variant": "plain titled paragraphs",
-                  "source": "when-minutes-run-out"
-                },
-                {
-                  "type": "cards",
-                  "variant": "plain titled paragraphs",
-                  "source": "two-paths"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "faq",
-          "variant": "question in body-bold, answer in reading text, no boxes",
-          "source": "faq"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/": {
+  "composition": {
     "root": {
       "type": "shell",
       "children": [
@@ -900,428 +516,831 @@
         }
       ]
     }
-  }
-},
-  "capabilities": [],
-  "toolSpecs": [
-  {
-    "id": "tiktok-transcript",
-    "title": "TikTok Transcript",
-    "jtbd": "Given a saved video or audio file (MP4, MOV, WebM, M4A, WAV) up to 1 GB, decode it in the browser and produce a timestamped transcript, one spoken segment per line with a start time mm:ss, shown in a result list [data-tool-output]: if the f",
-    "inputs": [
-      {
-        "id": "source",
-        "kind": "file",
-        "label": "Your TikTok video",
-        "required": true,
-        "typical": {
-          "kind": "video",
-          "profile": "a 15-60 second vertical TikTok MP4 or screen recording, 1080x1920, 2-20 MB, speech with light music"
-        }
-      }
-    ],
-    "output": {
-      "label": "Timestamped transcript",
-      "description": "A list of lines, each with a mm:ss start time and the words, the first three seconds under a marker band; Copy text, Download TXT, Download SRT, Download VTT beside it; while it works a stage line, ti"
-    },
-    "acceptance": [
-      {
-        "id": "audio-without-speech",
-        "given": {},
-        "expect": [
+  },
+  "routeCompositions": {
+    "/methodology/": {
+      "root": {
+        "type": "shell",
+        "children": [
           {
-            "kind": "contains",
-            "value": "No speech was detected"
+            "type": "nav"
           },
           {
-            "kind": "contains",
-            "value": "0:00"
-          }
-        ],
-        "files": {
-          "source": {
-            "base64": "UkVGRsEBAAFXQVZFZm10IBAAAAABAAEAAQDSwAA0sAAABAAgAZGF0YbkBAA=",
-            "mimeType": "audio/wav",
-            "name": "quarter-second-silence.wav"
-          }
-        },
-        "steps": [
-          "s2",
-          "s3",
-          "s4"
-        ]
-      },
-      {
-        "id": "unsupported-file",
-        "given": {},
-        "expect": [
+            "type": "hero"
+          },
           {
-            "kind": "contains",
-            "value": "Upload an MP4, MOV, WebM, M4A or WAV file"
+            "type": "steps",
+            "variant": "numbered plainly at text size",
+            "source": "two-sources"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "two plain titled paragraphs",
+                    "source": "two-places"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "cards",
+            "variant": "plain titled paragraphs",
+            "source": "reading-the-output"
+          },
+          {
+            "type": "actions",
+            "variant": "one hand-back link saying Transcribe my video, to the tool o"
+          },
+          {
+            "type": "footer"
           }
-        ],
-        "files": {
-          "source": {
-            "base64": "aGVsbG8gdGhlcmU=",
-            "mimeType": "text/plain",
-            "name": "notes.txt"
-          }
-        },
-        "expectedState": "error"
+        ]
       }
+    },
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "cards",
+            "variant": "plan cards side by side on white: Free, Pro with the intro p",
+            "source": "plans"
+          },
+          {
+            "type": "table",
+            "variant": "rows grouped under small headings, the recommended column ti",
+            "source": "comparison",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "faq",
+            "variant": "collapsed questions",
+            "source": "faq"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "hero"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "what-to-write"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "collapse": "stack",
+                "children": [
+                  {
+                    "type": "alert",
+                    "variant": "info",
+                    "label": "We reply within two working days."
+                  },
+                  {
+                    "type": "prose",
+                    "source": "cannot-help"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/login/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "hero"
+                  },
+                  {
+                    "type": "actions",
+                    "variant": "one Google sign-in card: the button and which account will b",
+                    "source": "opening"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 6,
+                "collapse": "stack",
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "plain titled paragraphs",
+                    "source": "why-sign-in"
+                  },
+                  {
+                    "type": "cards",
+                    "variant": "plain titled paragraphs",
+                    "source": "if-you-have-no-account"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "faq",
+            "variant": "question in body-bold, answer in reading text, no boxes",
+            "source": "faq"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/account/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 8,
+                "children": [
+                  {
+                    "type": "hero"
+                  },
+                  {
+                    "type": "dataGrid",
+                    "variant": "plan and renewal, minutes left, receipts: a plan badge plus",
+                    "source": "what-you-find-here",
+                    "mobilePresentation": "cards"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 4,
+                "collapse": "stack",
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "plain titled paragraphs",
+                    "source": "when-minutes-run-out"
+                  },
+                  {
+                    "type": "cards",
+                    "variant": "plain titled paragraphs",
+                    "source": "two-paths"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "faq",
+            "variant": "question in body-bold, answer in reading text, no boxes",
+            "source": "faq"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "hero",
+                    "emphasis": "lead"
+                  },
+                  {
+                    "type": "tool",
+                    "variant": "one white card on the yellow field: upload zone with its Cho",
+                    "capability": "tiktok-transcript",
+                    "motion": "result lines rise 400ms one after another; the marker band r"
+                  }
+                ]
+              },
+              {
+                "type": "aside",
+                "span": 5,
+                "sticky": true,
+                "children": [
+                  {
+                    "type": "media",
+                    "variant": "small landscape photo in an ink-edged frame above the sample"
+                  },
+                  {
+                    "type": "table",
+                    "variant": "transcript sheet: time column in tabular figures, one spoken",
+                    "source": "example"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 8,
+                "children": [
+                  {
+                    "type": "steps",
+                    "source": "how-it-works"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 4,
+                "children": [
+                  {
+                    "type": "media"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "cards",
+            "variant": "two plain titled paragraphs on white, no icon tiles",
+            "source": "free-allowance"
+          },
+          {
+            "type": "cards",
+            "source": "privacy"
+          },
+          {
+            "type": "timeline",
+            "variant": "a script bar with three labelled stretches: hook, middle, ca",
+            "source": "read-a-script"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "cards",
+                    "source": "who-its-for"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "media"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "cards",
+            "source": "accuracy"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "table",
+                    "source": "formats",
+                    "mobilePresentation": "cards"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "cards",
+            "source": "limitations"
+          },
+          {
+            "type": "prose",
+            "source": "paid"
+          },
+          {
+            "type": "faq",
+            "variant": "question in body-bold, answer in reading text, no boxes"
+          },
+          {
+            "type": "actions",
+            "variant": "one hand-back link saying Transcribe my video, anchored to t",
+            "source": "closing"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
+  "capabilities": [],
+  "toolSpecs": [
+    {
+      "id": "tiktok-transcript",
+      "title": "TikTok Transcript",
+      "jtbd": "Given a saved video or audio file (MP4, MOV, WebM, M4A, WAV) up to 1 GB, decode it in the browser and produce a timestamped transcript, one spoken segment per line with a start time mm:ss, shown in a result list [data-tool-output]: if the f",
+      "inputs": [
+        {
+          "id": "source",
+          "kind": "file",
+          "label": "Your TikTok video",
+          "required": true,
+          "typical": {
+            "kind": "video",
+            "profile": "a 15-60 second vertical TikTok MP4 or screen recording, 1080x1920, 2-20 MB, speech with light music"
+          }
+        }
+      ],
+      "output": {
+        "label": "Timestamped transcript",
+        "description": "A list of lines, each with a mm:ss start time and the words, the first three seconds under a marker band; Copy text, Download TXT, Download SRT, Download VTT beside it; while it works a stage line, ti"
+      },
+      "acceptance": [
+        {
+          "id": "audio-without-speech",
+          "given": {},
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "No speech was detected"
+            },
+            {
+              "kind": "contains",
+              "value": "0:00"
+            }
+          ],
+          "files": {
+            "source": {
+              "base64": "UkVGRsEBAAFXQVZFZm10IBAAAAABAAEAAQDSwAA0sAAABAAgAZGF0YbkBAA=",
+              "mimeType": "audio/wav",
+              "name": "quarter-second-silence.wav"
+            }
+          },
+          "steps": [
+            "s2",
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "id": "unsupported-file",
+          "given": {},
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Upload an MP4, MOV, WebM, M4A or WAV file"
+            }
+          ],
+          "files": {
+            "source": {
+              "base64": "aGVsbG8gdGhlcmU=",
+              "mimeType": "text/plain",
+              "name": "notes.txt"
+            }
+          },
+          "expectedState": "error"
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "The file is read and transcribed in the visitor's browser only and is never uploaded. The open speech model (whisper-tiny, MIT licence) is downloaded from a public CDN the first time a file is chosen,"
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [
+      "file-transform"
     ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "The file is read and transcribed in the visitor's browser only and is never uploaded. The open speech model (whisper-tiny, MIT licence) is downloaded from a public CDN the first time a file is chosen,"
-  }
-],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":["file-transform"],"requiresAuth":true,"requiresBilling":false},
+    "requiresAuth": true,
+    "requiresBilling": false
+  },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in"]},
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": null,
   "assetPlan": [
-  {
-    "path": "/images/hero-saved-clip.png",
-    "subject": "A hand holding a phone showing a vertical short video",
-    "purpose": "",
-    "alt": "A hand holding a phone playing a vertical short video",
-    "source": "https://images.pexels.com/photos/6587651/pexels-photo-6587651.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/person-holding-a-smartphone-on-a-selfie-stick-6587651/",
-    "license": "pexels-license",
-    "attribution": "Christian Owens via Pexels",
-    "kind": "decorative",
-    "role": "hero-subject",
-    "route": "/",
-    "sectionId": null,
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "Set small in the right rail above the sample transcript, in a 3px ink-edged 16px frame, natural colour"
-  },
-  {
-    "path": "/images/save-and-record.png",
-    "subject": "A phone screen being recorded while a video plays",
-    "purpose": "",
-    "alt": "A phone screen recording a playing video",
-    "source": "https://images.pexels.com/photos/17133308/pexels-photo-17133308.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/photo-of-a-woman-taking-pictures-of-a-sunset-with-her-smartphone-17133308/",
-    "license": "pexels-license",
-    "attribution": "Tahir Osman via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/",
-    "sectionId": "how-it-works",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "Beside the four steps, ink-edged 16px frame",
-    "caption": "A screen recording reads as well as a saved file."
-  },
-  {
-    "path": "/images/creator-studying.png",
-    "subject": "A creator filming a talking video with a phone on a tripod",
-    "purpose": "",
-    "alt": "A person filming a talking video on a phone",
-    "source": "https://images.pexels.com/photos/7669547/pexels-photo-7669547.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/woman-recording-herself-while-cooking-7669547/",
-    "license": "pexels-license",
-    "attribution": "Polina Tankilevitch via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/",
-    "sectionId": "who-its-for",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "Wide beside the four titled paragraphs, ink-edged 16px frame",
-    "caption": "The people who need the exact words, not the video."
-  },
-  {
-    "path": "/images/entities/sample-line-1.svg",
-    "subject": "00:00",
-    "purpose": "",
-    "alt": "00:00",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "sample-line-1",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/sample-line-2.svg",
-    "subject": "00:04",
-    "purpose": "",
-    "alt": "00:04",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "sample-line-2",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/sample-line-3.svg",
-    "subject": "00:19",
-    "purpose": "",
-    "alt": "00:19",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "sample-line-3",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/sample-line-4.svg",
-    "subject": "00:41",
-    "purpose": "",
-    "alt": "00:41",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "sample-line-4",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/format-txt.svg",
-    "subject": "TXT",
-    "purpose": "",
-    "alt": "TXT",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "format-txt",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/format-srt.svg",
-    "subject": "SRT",
-    "purpose": "",
-    "alt": "SRT",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "format-srt",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/format-vtt.svg",
-    "subject": "VTT",
-    "purpose": "",
-    "alt": "VTT",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "format-vtt",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/cloud-video-minutes.svg",
-    "subject": "Cloud video minutes",
-    "purpose": "",
-    "alt": "Cloud video minutes",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Cloud video minutes",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/where-the-transcript-is-made.svg",
-    "subject": "Where the transcript is made",
-    "purpose": "",
-    "alt": "Where the transcript is made",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Where the transcript is made",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/unused-minutes.svg",
-    "subject": "Unused minutes",
-    "purpose": "",
-    "alt": "Unused minutes",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Unused minutes",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/sign-in.svg",
-    "subject": "Sign-in",
-    "purpose": "",
-    "alt": "Sign-in",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Sign-in",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/renewal.svg",
-    "subject": "Renewal",
-    "purpose": "",
-    "alt": "Renewal",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Renewal",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  }
-],
+    {
+      "path": "/images/hero-saved-clip.png",
+      "subject": "A hand holding a phone showing a vertical short video",
+      "purpose": "",
+      "alt": "A hand holding a phone playing a vertical short video",
+      "source": "https://images.pexels.com/photos/6587651/pexels-photo-6587651.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/person-holding-a-smartphone-on-a-selfie-stick-6587651/",
+      "license": "pexels-license",
+      "attribution": "Christian Owens via Pexels",
+      "kind": "decorative",
+      "role": "hero-subject",
+      "route": "/",
+      "sectionId": null,
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Set small in the right rail above the sample transcript, in a 3px ink-edged 16px frame, natural colour"
+    },
+    {
+      "path": "/images/save-and-record.png",
+      "subject": "A phone screen being recorded while a video plays",
+      "purpose": "",
+      "alt": "A phone screen recording a playing video",
+      "source": "https://images.pexels.com/photos/17133308/pexels-photo-17133308.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/photo-of-a-woman-taking-pictures-of-a-sunset-with-her-smartphone-17133308/",
+      "license": "pexels-license",
+      "attribution": "Tahir Osman via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "how-it-works",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Beside the four steps, ink-edged 16px frame",
+      "caption": "A screen recording reads as well as a saved file."
+    },
+    {
+      "path": "/images/creator-studying.png",
+      "subject": "A creator filming a talking video with a phone on a tripod",
+      "purpose": "",
+      "alt": "A person filming a talking video on a phone",
+      "source": "https://images.pexels.com/photos/7669547/pexels-photo-7669547.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/woman-recording-herself-while-cooking-7669547/",
+      "license": "pexels-license",
+      "attribution": "Polina Tankilevitch via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "who-its-for",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Wide beside the four titled paragraphs, ink-edged 16px frame",
+      "caption": "The people who need the exact words, not the video."
+    },
+    {
+      "path": "/images/entities/sample-line-1.svg",
+      "subject": "00:00",
+      "purpose": "",
+      "alt": "00:00",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "sample-line-1",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/sample-line-2.svg",
+      "subject": "00:04",
+      "purpose": "",
+      "alt": "00:04",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "sample-line-2",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/sample-line-3.svg",
+      "subject": "00:19",
+      "purpose": "",
+      "alt": "00:19",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "sample-line-3",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/sample-line-4.svg",
+      "subject": "00:41",
+      "purpose": "",
+      "alt": "00:41",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "sample-line-4",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/format-txt.svg",
+      "subject": "TXT",
+      "purpose": "",
+      "alt": "TXT",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "format-txt",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/format-srt.svg",
+      "subject": "SRT",
+      "purpose": "",
+      "alt": "SRT",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "format-srt",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/format-vtt.svg",
+      "subject": "VTT",
+      "purpose": "",
+      "alt": "VTT",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "format-vtt",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cloud-video-minutes.svg",
+      "subject": "Cloud video minutes",
+      "purpose": "",
+      "alt": "Cloud video minutes",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Cloud video minutes",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/where-the-transcript-is-made.svg",
+      "subject": "Where the transcript is made",
+      "purpose": "",
+      "alt": "Where the transcript is made",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Where the transcript is made",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/unused-minutes.svg",
+      "subject": "Unused minutes",
+      "purpose": "",
+      "alt": "Unused minutes",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Unused minutes",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/sign-in.svg",
+      "subject": "Sign-in",
+      "purpose": "",
+      "alt": "Sign-in",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Sign-in",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/renewal.svg",
+      "subject": "Renewal",
+      "purpose": "",
+      "alt": "Renewal",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Renewal",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
   "recipeCss": ":root{--background:#ffcf1f;--surface:#ffffff;--text:#14140f;--muted:#4a4630;--accent:#14140f;--on-accent:#ffcf1f;--danger:#9b1c1c;--radius-card:16px;--radius-control:10px;--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-6:24px;--space-8:32px;--space-12:48px;--space-16:64px;--container:1200px;--fs-display:44px;--fs-title:24px;--fs-sub:18px;--fs-body:17px;--fs-small:14px;--lh-body:1.6;--dur:0.4s}\nhtml{background:var(--surface)}\nbody{margin:0;font:var(--fs-body)/var(--lh-body) 'Hanken Grotesk',system-ui,sans-serif;color:var(--text);background:var(--surface)}\nh1,h2,h3{font-family:'Unbounded','Hanken Grotesk',sans-serif;font-weight:700;line-height:1.1;text-wrap:balance;margin:0 0 var(--space-3)}\np,li,figcaption{text-wrap:pretty}\n.band{background:var(--background);color:var(--text)}\n.container{max-width:var(--container);margin:0 auto;padding:0 var(--space-6)}\n.card{background:var(--surface);border-radius:var(--radius-card);padding:var(--space-8)}\n.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 var(--space-6);border-radius:var(--radius-control);border:2px solid var(--accent);font:600 var(--fs-body)/1 'Hanken Grotesk',sans-serif;cursor:pointer;background:var(--surface);color:var(--text);text-decoration:none}\n.btn:hover{background:#14140f;color:#ffcf1f}\n.btn:active{background:#2a2a20;border-color:#2a2a20}\n.btn:focus-visible{outline:3px solid var(--accent);outline-offset:3px}\n.btn-primary{background:var(--accent);color:var(--on-accent)}\n.btn-primary:hover{background:#2a2a20;border-color:#2a2a20;color:#fff}\n.btn[aria-disabled=true],.btn:disabled{background:#e9e4d2;border-color:#e9e4d2;color:#4a4630;cursor:not-allowed}\ninput,select,textarea{border:2px solid var(--accent);border-radius:var(--radius-control);padding:12px;font:inherit;color:var(--text);background:var(--surface)}\ninput:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}\ninput.invalid,textarea.invalid{border-color:var(--danger)}\n.drop{border:2px dashed var(--accent);border-radius:var(--radius-card);padding:var(--space-8);text-align:center;background:var(--surface)}\n.drop.dragover{border-style:solid;border-width:3px;background:#fff8d6}\n.drop.invalid{border-color:var(--danger);background:#fff1f1}\n.time{font-variant-numeric:tabular-nums;color:var(--muted);min-width:3.2em}\n.mark{background:var(--background);border-radius:4px;padding:0 4px}\n.progress{height:8px;background:#e9e4d2;border-radius:4px;overflow:hidden}\n.progress>span{display:block;height:100%;background:var(--accent);width:var(--p,0%);transition:width .3s}\n@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}\n.line{animation:rise .4s ease both}\n@media (prefers-reduced-motion:reduce){.line,.progress>span{animation:none;transition:none}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "tiktok-transcript"
+    "executableCapabilityIds": [
+      "tiktok-transcript"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700&display=swap"
   ],
-  "authE2E": false,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700&display=swap"],
   "ogImage": "/images/hero-saved-clip.png",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "Product",
-    "links": [
-      {
-        "label": "Transcript Tool",
-        "href": "/"
-      },
-      {
-        "label": "Pricing",
-        "href": "/pricing/"
-      }
-    ]
-  },
-  {
-    "title": "How it works",
-    "links": [
-      {
-        "label": "About",
-        "href": "/about/"
-      },
-      {
-        "label": "How Transcripts Are Made",
-        "href": "/methodology/"
-      },
-      {
-        "label": "Contact",
-        "href": "/contact/"
-      }
-    ]
-  },
-  {
-    "title": "Legal",
-    "links": [
-      {
-        "label": "Privacy Policy",
-        "href": "/privacy/"
-      },
-      {
-        "label": "Terms",
-        "href": "/terms/"
-      },
-      {
-        "label": "Refunds",
-        "href": "/refunds/"
-      },
-      {
-        "label": "Accessibility",
-        "href": "/accessibility/"
-      }
+    {
+      "title": "Product",
+      "links": [
+        {
+          "label": "Transcript Tool",
+          "href": "/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        }
+      ]
+    },
+    {
+      "title": "How it works",
+      "links": [
+        {
+          "label": "About",
+          "href": "/about/"
+        },
+        {
+          "label": "How Transcripts Are Made",
+          "href": "/methodology/"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "Legal",
+      "links": [
+        {
+          "label": "Privacy Policy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms",
+          "href": "/terms/"
+        },
+        {
+          "label": "Refunds",
+          "href": "/refunds/"
+        },
+        {
+          "label": "Accessibility",
+          "href": "/accessibility/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "Tiktok Transcript is an independent site, not affiliated with TikTok. Transcripts of casual speech are not letter-perfect: check quotes against the video. Contact: support@tiktoktranscript.com",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in"
     ]
   }
-],
-  "footerNote": "Tiktok Transcript is an independent site, not affiliated with TikTok. Transcripts of casual speech are not letter-perfect: check quotes against the video. Contact: support@tiktoktranscript.com"
 }

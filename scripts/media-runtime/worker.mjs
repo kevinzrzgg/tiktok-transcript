@@ -45,9 +45,9 @@ self.onmessage=async ({data})=>{
   const speech=await speechEvidence(data.audio);
   if(!speech.detected){self.postMessage({id:data.id,ok:false,error:'No speech detected',speech,durationMs:performance.now()-start});return;}
   self.postMessage({id:data.id,type:'progress',phase:'transcribing'});
-  const result=await transcriber(data.audio,{language:'english',task:'transcribe',return_timestamps:true,chunk_length_s:30,stride_length_s:5,max_new_tokens:256});
+  const result=await transcriber(data.audio,{language:'english',task:'transcribe',return_timestamps:true,chunk_length_s:30,stride_length_s:5,max_new_tokens:440,repetition_penalty:1.15,no_repeat_ngram_size:4});
   partialTranscript=result.text;
   const highlights=buildTranscriptHighlights(result,data.audio.length/16000);
-  self.postMessage({id:data.id,ok:true,result,highlights,chunks:highlights.chunks.map(c=>({timestamp:[c.start,c.end],text:c.text})),speech,durationMs:performance.now()-start});
+  self.postMessage({id:data.id,ok:true,result,highlights,chunks:result.chunks.map(c=>({timestamp:[c.timestamp],text:c.text})),speech,durationMs:performance.now()-start});
  }catch(error){self.postMessage({id:data.id,ok:false,error:String(error?.message??error),partialTranscript,durationMs:performance.now()-start});}
 };

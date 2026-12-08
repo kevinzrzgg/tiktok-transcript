@@ -5,8 +5,8 @@
   "heroText": "You can cancel a Tiktok Transcript plan at any time. This page says what cancelling keeps, what is not refunded, and how to report a charge that should not have happened.",
   "ctas": [
     {
-      "label": "Go to your account to cancel",
-      "href": "/account/",
+      "label": "Ask us to cancel your plan",
+      "href": "/contact/",
       "primary": true
     }
   ],
