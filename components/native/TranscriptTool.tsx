@@ -100,7 +100,8 @@ export default function TranscriptTool({ ui, language = "en" }: { ui: Transcript
     setStatus("idle"); setLines([]); setCancelNote(false); setElapsed(0); setProgress(0); setCopied(false);
     audioRef.current?.pause();
     if (picked.size > MAX_BYTES || !picked.size) { setFile(null); setError(ui.errorEmpty); return; }
-    if (!VALID.test(picked.name)) { setFile(null); setError(ui.errorBadFile); return; }
+    // A file the tool cannot read is a refused run, not an empty form: the state says so and stays pressable.
+    if (!VALID.test(picked.name)) { setFile(null); setError(ui.errorBadFile); setStatus("error"); return; }
     setError(null); setFile(picked);
   }, [ui.toolFormats]);
 
@@ -108,7 +109,7 @@ export default function TranscriptTool({ ui, language = "en" }: { ui: Transcript
   const onDrop = (event: DragEvent<HTMLDivElement>) => { event.preventDefault(); setDragging(false); accept(event.dataTransfer.files?.[0]); };
 
   async function run() {
-    if (!file) { setError(ui.toolStartWaiting); inputRef.current?.focus(); inputRef.current?.click(); return; }
+    if (!file) { if (!error) { setError(ui.toolStartWaiting); inputRef.current?.focus(); } return; }
     const engine = transcriber.current!;
     const controller = new AbortController();
     abortRef.current = controller;
@@ -203,7 +204,7 @@ export default function TranscriptTool({ ui, language = "en" }: { ui: Transcript
             <button type="button" className="tt-btn tt-btn-quiet" onClick={cancel}>{ui.toolCancel}</button>
           </div>
         ) : (
-          <button type="submit" className="tt-btn tt-btn-primary" data-jtbd-action="transcribe" data-tool-primary aria-disabled={!ready} onClick={() => { if (!ready) { setError(ui.toolStartWaiting); } }}>{status === "success" ? ui.toolAgain : file ? ui.toolStart : ui.toolStartWaiting}</button>
+          <button type="submit" className="tt-btn tt-btn-primary" data-jtbd-action="transcribe" data-tool-primary aria-disabled={!ready && !error} onClick={() => { if (!ready && !error) { setError(ui.toolStartWaiting); setStatus("error"); } }}>{status === "success" ? ui.toolAgain : file ? ui.toolStart : ui.toolStartWaiting}</button>
         )}
       </form>
 
