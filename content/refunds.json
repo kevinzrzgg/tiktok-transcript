@@ -1,0 +1,58 @@
+{
+  "title": "Tiktok Transcript refunds and cancellations",
+  "description": "How to cancel a Tiktok Transcript plan, what happens to your minutes after you cancel, when a one-time pack can be refunded, and how to report a wrong charge.",
+  "h1": "Refunds and cancellations",
+  "heroText": "You can cancel a Tiktok Transcript plan at any time. This page says what cancelling keeps, what is not refunded, and how to report a charge that should not have happened.",
+  "ctas": [
+    {
+      "label": "Go to your account to cancel",
+      "href": "/account/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "cancelling",
+      "title": "Cancelling",
+      "body": "Cancelling stops the next charge. It does not switch you to a cheaper plan automatically.",
+      "items": [
+        {
+          "title": "Monthly and yearly plans",
+          "body": "After you cancel, the plan's minutes stay available until the end of the period you already paid for. It then ends and nothing more is charged."
+        },
+        {
+          "title": "The first-month offer",
+          "body": "It applies to the first month only. Cancelling during that month means no further charge at all."
+        },
+        {
+          "title": "Minutes used up",
+          "body": "Minutes that reset each month are not carried over. The one-time pack is different: its minutes never expire, so cancelling is not needed to keep them."
+        },
+        {
+          "title": "Changing plan",
+          "body": "To move between plans, cancel the current one and buy the other. See the [pricing page](/pricing/) for what each holds."
+        }
+      ]
+    },
+    {
+      "id": "refunds",
+      "title": "Refunds",
+      "body": "Charges stand for periods and minutes already delivered. Two cases are refunded after review: a duplicate or mistaken charge, and a paid period in which the cloud transcript did not work at all. Report either through the [contact form](/contact/) with the plan name, the date of the charge and what happened."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Refunds and cancellations",
+    "author": {
+      "@type": "Organization",
+      "name": "Tiktok Transcript",
+      "url": "https://site.example/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Tiktok Transcript",
+      "url": "https://site.example/"
+    }
+  }
+}

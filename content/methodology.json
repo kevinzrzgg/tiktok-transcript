@@ -1,0 +1,65 @@
+{
+  "title": "Tiktok Transcript: how transcripts are made",
+  "description": "How Tiktok Transcript turns a video into text with timestamps: auto captions when the video has them, speech to text on your device, and a stronger cloud model with speaker labels on paid plans.",
+  "h1": "How transcripts are made",
+  "heroText": "A TikTok transcript here is made one of two ways, and the video decides which: its own auto captions when they exist, or speech to text made from the audio. A paid plan uses a stronger cloud model for a faster, cleaner result.",
+  "ctas": [
+    {
+      "label": "Get a transcript now",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "two-sources",
+      "title": "Two sources of text",
+      "body": "Video to text starts with whichever of these the video offers.",
+      "items": [
+        {
+          "title": "Auto captions",
+          "body": "When a video already carries a caption track, the tool reads its text and timing directly. Nothing is guessed, so the words are as the creator or TikTok wrote them."
+        },
+        {
+          "title": "Speech to text",
+          "body": "Without a caption track, the audio is converted to text and each stretch of speech gets its timestamps. The result reads as a plain paragraph with time marks, or as SRT, VTT and TXT."
+        }
+      ]
+    },
+    {
+      "id": "two-places",
+      "title": "Two places it runs",
+      "body": "They differ in speed and accuracy.",
+      "items": [
+        {
+          "title": "Free: on your device",
+          "body": "The speech model runs in your browser and that file is never uploaded. It needs a recent desktop browser such as Chrome or Edge, and a long video takes as long as your device needs."
+        },
+        {
+          "title": "Paid: a stronger cloud model",
+          "body": "Each cloud video minute sends your video's audio to the site's server, where a stronger model returns the text faster and more cleanly, and labels who is speaking when voices differ. This is what [plans](/pricing/) buy."
+        }
+      ]
+    },
+    {
+      "id": "reading-the-output",
+      "title": "Reading the output",
+      "body": "Every transcript carries timestamps in hours, minutes, seconds and fractions, matched to the video. Speaker labels appear only from the paid cloud model. Music, shouting and overlapping speech are where mistakes concentrate, so check names and numbers. Limits are listed in full on the [free tool's page](/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "How transcripts are made",
+    "author": {
+      "@type": "Organization",
+      "name": "Tiktok Transcript",
+      "url": "https://site.example/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Tiktok Transcript",
+      "url": "https://site.example/"
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "title": "Tiktok Transcript contact: tell us what went wrong",
+  "description": "Message form for Tiktok Transcript: report a wrong transcript, ask for a feature, sort out a plan or billing, or request deletion of your data. Say what to include.",
+  "h1": "Contact Tiktok Transcript",
+  "heroText": "Use the form on this page to write to the person who runs Tiktok Transcript. Say which kind of message it is and include the details listed below, so it can be answered without a back-and-forth.",
+  "ctas": [
+    {
+      "label": "Open the free transcript tool",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What to include",
+      "body": "One message, one topic. These are the four kinds that come in most.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Paste the video link, say what was transcribed wrongly (wrong words, missing speaker, broken timestamps) and what you expected. Say whether it ran on your device or in the cloud."
+        },
+        {
+          "title": "A missing feature",
+          "body": "Name the job you wanted done, such as another export format or a longer video, and how often you need it."
+        },
+        {
+          "title": "A plan or billing question",
+          "body": "Include the plan name, the date of the charge and the last four digits of the card if it is about a payment. For cancellations, see the [refunds page](/refunds/) first."
+        },
+        {
+          "title": "A privacy or deletion request",
+          "body": "Give the email on your account and say what should be deleted. What is stored is listed in the [privacy policy](/privacy/)."
+        }
+      ]
+    },
+    {
+      "id": "cannot-help",
+      "title": "What this site cannot help with",
+      "body": "Some requests belong elsewhere and will not be answered here.",
+      "items": [
+        {
+          "title": "TikTok account problems",
+          "body": "Login, banned accounts, removed videos and copyright claims go to TikTok support. This site is independent and has no access to TikTok accounts."
+        },
+        {
+          "title": "Recovering a deleted video",
+          "body": "If a video has been removed from TikTok, its link no longer works here. Paste a link to a video that is still public."
+        },
+        {
+          "title": "Permission to reuse a transcript",
+          "body": "The words in a video belong to its creator. Ask them before republishing."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Contact Tiktok Transcript",
+    "author": {
+      "@type": "Organization",
+      "name": "Tiktok Transcript",
+      "url": "https://site.example/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Tiktok Transcript",
+      "url": "https://site.example/"
+    }
+  }
+}

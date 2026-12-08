@@ -1,0 +1,82 @@
+{
+  "title": "About Tiktok Transcript",
+  "description": "Who runs Tiktok Transcript, how its transcript tool works on your device and on a paid plan, and what it leaves out.",
+  "h1": "About Tiktok Transcript",
+  "heroText": "Tiktok Transcript is a small web tool for creators and marketers who want the words of a short video as text they can copy. It is run by one independent owner and is not affiliated with TikTok.",
+  "ctas": [
+    {
+      "label": "Transcribe a video",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-results-are-made",
+      "title": "How a result is made",
+      "body": "The tool listens to the sound track of a file you upload and writes down what is said, with the time of each line. Where the work runs decides how fast it is and what it costs you.",
+      "items": [
+        {
+          "title": "What it reads",
+          "body": "A video file saved on your device, such as an MP4. No TikTok link is accepted, and nothing is fetched from TikTok's servers."
+        },
+        {
+          "title": "Where the free work runs",
+          "body": "On your own computer or phone, in the browser. The file never leaves your device and this site never stores it."
+        },
+        {
+          "title": "Where the paid work runs",
+          "body": "On a cloud service, for accounts with cloud video minutes. It returns text faster and can name the speakers, and the file is sent to the site's server to do that."
+        },
+        {
+          "title": "What you get back",
+          "body": "A full transcript with timestamps, ready to copy or to save as a text or caption file."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "Limits that follow from that",
+      "body": "Because your device does the free work, the device sets the pace. A phone with little memory is slower than a laptop, and the first visit downloads the speech model before anything can start.",
+      "items": [
+        {
+          "title": "A recent browser is needed",
+          "body": "Use an up-to-date browser on a phone or computer. Very old browsers cannot run the speech model at all."
+        },
+        {
+          "title": "Clear speech comes out best",
+          "body": "Music under the voice, strong accents and two people talking at once cause most of the wrong words."
+        }
+      ]
+    },
+    {
+      "id": "what-it-leaves-out",
+      "title": "What it does not do",
+      "body": "Some neighbouring jobs were left out on purpose, so that the one task stays quick.",
+      "items": [
+        {
+          "title": "No link pasting",
+          "body": "The tool starts from a file you already have. It does not fetch videos from TikTok, because the platform does not give third-party tools permission to do that."
+        }
+      ]
+    },
+    {
+      "id": "who-runs-it",
+      "title": "Who runs it",
+      "body": "Tiktok Transcript is an independent site run by its owner, with no company or team behind it. Questions, a wrong result or a plan problem go through the [contact page](/contact/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "About Tiktok Transcript",
+    "description": "Who runs Tiktok Transcript, how its transcript tool works on your device and on a paid plan, and what it leaves out.",
+    "publisher": {
+      "@id": "https://site.example/#organization"
+    },
+    "mainEntityOfPage": "https://site.example/about/",
+    "about": {
+      "@id": "https://site.example/#tool"
+    }
+  }
+}

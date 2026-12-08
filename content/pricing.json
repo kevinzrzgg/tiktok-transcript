@@ -1,0 +1,187 @@
+{
+  "title": "Tiktok Transcript pricing for TikTok transcription",
+  "description": "See what each Tiktok Transcript plan costs and how many cloud video minutes it holds. Free use on your device stays free; paid plans start with a first-month offer.",
+  "h1": "Tiktok Transcript pricing",
+  "heroText": "These plans are for people who transcribe TikTok videos often and want the faster, cleaner result of a stronger cloud model. Using the tool on your own device stays free.",
+  "ctas": [
+    {
+      "label": "Use the free tool",
+      "href": "/",
+      "primary": false
+    },
+    {
+      "label": "Start Pro at $1.20",
+      "href": "/pricing/",
+      "primary": true,
+      "action": "checkout",
+      "product": "pro",
+      "provider": "stripe"
+    },
+    {
+      "label": "Get Pro yearly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "pro-yearly",
+      "provider": "stripe"
+    },
+    {
+      "label": "Start Studio",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "studio",
+      "provider": "stripe"
+    },
+    {
+      "label": "Get Studio yearly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "studio-yearly",
+      "provider": "stripe"
+    },
+    {
+      "label": "Buy 100 minutes",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "minutes-100",
+      "provider": "stripe"
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans",
+      "body": "Each paid plan buys cloud video minutes. Secure checkout, cancel anytime.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "$0. Transcription runs on your own device and that file is never uploaded. No sign-in, no count, no cloud minutes."
+        },
+        {
+          "title": "Pro",
+          "body": "$1.20 for your first month, for new customers only, then $9 a month. Cancel anytime. 200 cloud video minutes a month."
+        },
+        {
+          "title": "Pro (yearly)",
+          "body": "$7.50 a month, save 17%. Billed $90 yearly. 200 cloud video minutes a month."
+        },
+        {
+          "title": "Studio",
+          "body": "$19 a month. 600 cloud video minutes a month."
+        },
+        {
+          "title": "Studio (yearly)",
+          "body": "$15.83 a month, save 17%. Billed $190 yearly. 600 cloud video minutes a month."
+        },
+        {
+          "title": "100 minutes",
+          "body": "$2.90 once. 100 cloud video minutes that never expire."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "What separates the plans",
+      "body": "The rows below are the only differences between the plans.",
+      "table": {
+        "caption": "Plan differences",
+        "columns": [
+          "Free",
+          "Pro",
+          "Studio",
+          "100 minutes"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Cloud video minutes",
+              "None",
+              "200 a month",
+              "600 a month"
+            ]
+          },
+          {
+            "cells": [
+              "Where the transcript is made",
+              "Your device",
+              "Site's server",
+              "Site's server"
+            ]
+          },
+          {
+            "cells": [
+              "Unused minutes",
+              "Nothing to keep",
+              "Reset each month",
+              "Reset each month"
+            ]
+          },
+          {
+            "cells": [
+              "Sign-in",
+              "Not needed",
+              "Comes with buying",
+              "Comes with buying"
+            ]
+          },
+          {
+            "cells": [
+              "Renewal",
+              "None",
+              "Monthly or yearly",
+              "Monthly or yearly"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "Billing, cancelling and refunds, answered as the terms state them."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How does the first-month offer work?",
+      "answer": "New customers pay the intro price for the first month of Pro. From the second month the plan renews at its regular price until you cancel. Yearly plans and the 100-minute pack have no intro price."
+    },
+    {
+      "question": "How do I cancel?",
+      "answer": "Cancel from your account page at any time. Cancelling stops the next charge, and you keep your plan's minutes until the end of the period you already paid for. The steps are on the [refunds and cancellations page](/refunds/)."
+    },
+    {
+      "question": "Can I get a refund?",
+      "answer": "Charges stand for minutes already delivered. If a charge was made in error or a paid transcript was never delivered, [write to us](/contact/) and it will be reviewed."
+    },
+    {
+      "question": "What happens when my minutes run out?",
+      "answer": "An honest message tells you this month's allowance is used. You can wait for it to reset, move up to Studio, or keep going for free on your device with the [free tool](/)."
+    },
+    {
+      "question": "Why do cloud minutes cost money?",
+      "answer": "On a paid plan your video's audio goes to a stronger model that returns a faster, cleaner transcript with timestamps than your own device can make. Both ways are explained in [how transcripts are made](/methodology/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Tiktok Transcript",
+        "item": "https://site.example/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Pricing",
+        "item": "https://site.example/pricing/"
+      }
+    ]
+  }
+}

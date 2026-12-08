@@ -1,0 +1,66 @@
+{
+  "title": "Tiktok Transcript privacy policy",
+  "description": "What Tiktok Transcript stores: nothing from transcripts made on your device, the input of paid cloud minutes, your account email, payments and contact messages, and how to ask for deletion.",
+  "h1": "Tiktok Transcript privacy policy",
+  "heroText": "This page says what Tiktok Transcript collects, why, and how to ask for it to be deleted. Tiktok Transcript is an independent site run by its owner, with no company or team behind it.",
+  "ctas": [
+    {
+      "label": "Use the free transcript tool",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-is-stored",
+      "title": "What is stored, and when",
+      "body": "The two ways of making a transcript send different things.",
+      "items": [
+        {
+          "title": "Free use on your device",
+          "body": "The video's audio and the transcript are processed in your browser and that file is never uploaded. No transcript, link or account is stored by this site."
+        },
+        {
+          "title": "Paid cloud minutes",
+          "body": "Each cloud video minute sends your video's audio to the site's server and on to the speech-to-text provider that turns it into text. This is needed to make the paid transcript."
+        },
+        {
+          "title": "Your account",
+          "body": "Buying a plan creates an account with your email address. It identifies your plan and minutes."
+        },
+        {
+          "title": "Payments",
+          "body": "Card details go to the payment processor and never touch this site. The site keeps a record of the order."
+        },
+        {
+          "title": "Messages",
+          "body": "What you write through the [contact form](/contact/) is kept by the site so it can be read and answered."
+        },
+        {
+          "title": "Cookies and usage data",
+          "body": "Which cookies the site sets is listed on the [cookies page](/cookies/)."
+        }
+      ]
+    },
+    {
+      "id": "your-rights",
+      "title": "Your rights",
+      "body": "Ask for a copy of your data or for it to be deleted through the contact form, with the email on your account. Deleting an account ends its plan, and the rules for paid periods are on the [refunds page](/refunds/). The rules for using the site are in the [terms of service](/terms/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Tiktok Transcript privacy policy",
+    "author": {
+      "@type": "Organization",
+      "name": "Tiktok Transcript",
+      "url": "https://site.example/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Tiktok Transcript",
+      "url": "https://site.example/"
+    }
+  }
+}

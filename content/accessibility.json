@@ -1,0 +1,54 @@
+{
+  "title": "Tiktok Transcript accessibility statement",
+  "description": "Tiktok Transcript aims at WCAG 2.2 AA: transcripts as real text you can select and copy. What works, which limits remain, and how to report a problem.",
+  "h1": "Accessibility statement",
+  "heroText": "Tiktok Transcript aims to meet the WCAG 2.2 AA standard. This page says what that means here, what is still limited, and how to report a problem.",
+  "ctas": [
+    {
+      "label": "Report an accessibility problem",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-works",
+      "title": "What works today",
+      "body": "The tool's output is its main accessibility feature.",
+      "items": [
+        {
+          "title": "Real text",
+          "body": "A transcript is selectable text you can copy, read with a screen reader or enlarge, with timestamps for jumping to a moment in the video."
+        },
+        {
+          "title": "Keyboard and contrast",
+          "body": "The form, buttons and links are built to be reached by keyboard, and text is set in colours meant to meet the standard's contrast ratios."
+        },
+        {
+          "title": "No autoplay",
+          "body": "Nothing on the site plays sound or moves on its own."
+        }
+      ]
+    },
+    {
+      "id": "known-limits",
+      "title": "Known limits",
+      "body": "Some limits follow from where the tool runs. The free tool needs a recent desktop browser such as Chrome or Edge, so it does not run on a phone. Speaker labels are the only part of a transcript that is not plain text. If something blocks you, say which page and what you were trying to do on the [contact page](/contact/), or start again with the [free tool](/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Accessibility statement",
+    "author": {
+      "@type": "Organization",
+      "name": "Tiktok Transcript",
+      "url": "https://site.example/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Tiktok Transcript",
+      "url": "https://site.example/"
+    }
+  }
+}

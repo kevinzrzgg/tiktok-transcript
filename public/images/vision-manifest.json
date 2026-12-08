@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-08T19:18:51.484Z",
+  "assets": {
+    "/images/creator-studying.png": {
+      "path": "/images/creator-studying.png",
+      "width": 978,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#ebedea",
+        "#95999a",
+        "#5c6567",
+        "#76766c",
+        "#696a65"
+      ],
+      "contentDescription": "A white smartphone on a small tripod on a kitchen counter, with a blurred woman preparing food in a bowl in the background.",
+      "subjectTags": [
+        "smartphone",
+        "tripod",
+        "kitchen",
+        "cooking",
+        "woman",
+        "creator"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 86,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-08T19:18:51.484Z",
+      "sourceEtag": "ef2d5c535ae81f9c8b7fa42ef1f9268c"
+    },
+    "/images/hero-saved-clip.png": {
+      "path": "/images/hero-saved-clip.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#c6c6c8",
+        "#d7d7d7",
+        "#b9b9b8",
+        "#888983",
+        "#e8e8e8"
+      ],
+      "contentDescription": "A hand holds a black handheld grip with two phones mounted back-to-back against a blurred white brick wall; the screens are not visible.",
+      "subjectTags": [
+        "hand",
+        "phone",
+        "gimbal grip",
+        "brick wall",
+        "mobile video"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-08T19:18:51.484Z",
+      "sourceEtag": "990d4ed4f3fadd7f825c2ab84e4bd886"
+    },
+    "/images/save-and-record.png": {
+      "path": "/images/save-and-record.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#263339",
+        "#2a2a2a",
+        "#dae4dd",
+        "#cadad7",
+        "#f2f0e7"
+      ],
+      "contentDescription": "Two hands hold a smartphone displaying a camera app recording a waterfront sunset scene, with a red recording timer visible.",
+      "subjectTags": [
+        "hands",
+        "smartphone",
+        "camera app",
+        "recording",
+        "sunset",
+        "waterfront"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-08T19:18:51.484Z",
+      "sourceEtag": "14bb6fcc384d12006316c6676096c0b6"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-08T19:18:51.484Z"
+  }
+}

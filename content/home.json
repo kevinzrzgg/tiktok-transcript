@@ -1,0 +1,351 @@
+{
+  "title": "Tiktok Transcript - Turn a TikTok video into text, free",
+  "description": "Upload a TikTok video and get its transcript with timestamps. Free, no sign-in, and the video never leaves your device. Copy the text or export TXT, SRT and VTT.",
+  "h1": "Get a TikTok transcript from any video",
+  "heroText": "Upload a TikTok video and read every word it says, with timestamps, as a transcript you can copy. It is free and there is no sign-in: the video is turned into text in your browser, on your own device.",
+  "ctas": [
+    {
+      "label": "Transcribe my video",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See plans and prices",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "You bring the video file and the tool does the speech to text work. Four steps stand between a clip and text you can search.",
+      "steps": [
+        {
+          "title": "Save the video",
+          "body": "In the TikTok app, tap Share and use Save video if the creator allows downloads. Where that option is missing, record your screen while the clip plays; speech reads just as well from a screen recording."
+        },
+        {
+          "title": "Upload the file",
+          "body": "Drop the saved clip on the tool at the top of this page. The first visit downloads a small speech model; every later visit starts straight away."
+        },
+        {
+          "title": "Wait for the words",
+          "body": "Your device listens to the sound track and writes down each sentence with the time it starts. A message tells you when the text is ready to read."
+        },
+        {
+          "title": "Read and export",
+          "body": "Each line carries its time, so a quote is easy to find again. Copy one line or the whole text, or download it in the format your next program reads."
+        }
+      ]
+    },
+    {
+      "id": "free-allowance",
+      "title": "What free means here",
+      "body": "The free tool is a complete tool, not a sample of a paid one. Two things stay true every time you use it.",
+      "items": [
+        {
+          "title": "No daily count",
+          "body": "Transcribe as many videos as you like, today and tomorrow. Nothing runs out, because your own device does the work."
+        },
+        {
+          "title": "No account",
+          "body": "Sign-in only arrives with a paid plan, because minutes that are bought have to belong to somebody. Until then nothing is asked of you."
+        }
+      ]
+    },
+    {
+      "id": "privacy",
+      "title": "Where your video goes",
+      "body": "It matters what happens to a video you hand to a website, so here is the plain answer.",
+      "items": [
+        {
+          "title": "Free use: nothing is uploaded",
+          "body": "The clip is read by your own browser and never sent over the internet. Close the tab and it is gone; this site holds no copy of it."
+        },
+        {
+          "title": "Paid use: sent to the site's server",
+          "body": "Cloud video minutes need the file to travel: each paid minute sends your input to the site's server for a stronger cloud model to read. The [privacy policy](/privacy/) says what is kept and for how long."
+        }
+      ]
+    },
+    {
+      "id": "read-a-script",
+      "title": "Read a short script in three parts",
+      "body": "A 45-second talking video nearly always has the same shape. With the words on screen you can label each part in a minute instead of replaying the clip.",
+      "items": [
+        {
+          "title": "The hook",
+          "body": "The first sentence, usually under three seconds in. Note it word for word: it is the line that stopped people from scrolling."
+        },
+        {
+          "title": "The middle",
+          "body": "The promise is backed up here, with a story, a demonstration or a list of steps. Timestamps show how long the creator spends before the point lands."
+        },
+        {
+          "title": "The call to action",
+          "body": "The closing line asks for a follow, a comment or a click. Seeing how early it arrives tells you how hard the video sells."
+        }
+      ]
+    },
+    {
+      "id": "example",
+      "title": "What a transcript looks like",
+      "body": "These sample lines show the shape of the result: a time, then the words, one segment to a line.",
+      "table": {
+        "caption": "Illustrative lines from a sample talking clip",
+        "columns": [
+          "Time",
+          "Spoken text"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "00:00",
+              "Nobody tells you this about growing an account"
+            ],
+            "recordKey": "sample-line-1"
+          },
+          {
+            "cells": [
+              "00:04",
+              "I posted every day for a month and here is what happened"
+            ],
+            "recordKey": "sample-line-2"
+          },
+          {
+            "cells": [
+              "00:19",
+              "The third thing made the biggest difference"
+            ],
+            "recordKey": "sample-line-3"
+          },
+          {
+            "cells": [
+              "00:41",
+              "Follow for part two, it is coming this week"
+            ],
+            "recordKey": "sample-line-4"
+          }
+        ]
+      }
+    },
+    {
+      "id": "who-its-for",
+      "title": "Who uses it",
+      "body": "The people who get the most from a transcript are the ones who need the exact words, not the video. That is also [who it was built for](/about/).",
+      "items": [
+        {
+          "title": "Creators studying hits",
+          "body": "Break a viral clip into hook, body and close so you can borrow its structure for your own script."
+        },
+        {
+          "title": "Marketers quoting an ad",
+          "body": "Pull the exact wording a competitor uses, then paste it into a doc or a brief without mistyping it."
+        },
+        {
+          "title": "Writers turning video into posts",
+          "body": "A spoken minute holds enough material for a caption, a thread or a blog introduction once you have it as text."
+        },
+        {
+          "title": "Anyone who reads faster than they watch",
+          "body": "Skim a two-minute clip in ten seconds and jump back to the one line that matters."
+        }
+      ]
+    },
+    {
+      "id": "accuracy",
+      "title": "How accurate the words are",
+      "body": "No transcript of casual speech is letter-perfect, and a tool is worth trusting when it says where it slips.",
+      "items": [
+        {
+          "title": "What trips it up",
+          "body": "Heavy background music, strong accents and two people talking at once produce most of the wrong words. Clear speech with little music comes out cleanest."
+        },
+        {
+          "title": "How the text is made",
+          "body": "Both the free model on your device and the stronger cloud model behind paid minutes are described on the [methodology page](/methodology/)."
+        }
+      ]
+    },
+    {
+      "id": "formats",
+      "title": "The file you take with you",
+      "body": "One download gives you the transcript in the format your next tool reads.",
+      "table": {
+        "caption": "Export formats and what each one is for",
+        "columns": [
+          "Format",
+          "What it is",
+          "Use it for"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "TXT",
+              "Plain text, one line per spoken segment with its time",
+              "Notes, quotes, and pasting into a document or a chat"
+            ],
+            "recordKey": "format-txt"
+          },
+          {
+            "cells": [
+              "SRT",
+              "Timed lines in the caption format most editors accept",
+              "Adding the words to a video in an editing program"
+            ],
+            "recordKey": "format-srt"
+          },
+          {
+            "cells": [
+              "VTT",
+              "Timed lines in the format web video players use",
+              "Showing captions on a web page"
+            ],
+            "recordKey": "format-vtt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "limitations",
+      "title": "What it can't do",
+      "body": "The free tool has edges that are better known before you start than after.",
+      "items": [
+        {
+          "title": "It starts from a file, not a link",
+          "body": "The tool does not fetch videos from TikTok. It can only read a clip you have already saved to your device, so a link on its own is not enough."
+        },
+        {
+          "title": "It can be slow on an older phone",
+          "body": "Your device does the work, and a phone with little memory takes longer than a laptop. The free tool does not promise a speed."
+        }
+      ]
+    },
+    {
+      "id": "paid",
+      "title": "When a paid plan is worth it",
+      "body": "A paid plan sells cloud video minutes, where the text comes back faster and longer videos are accepted. Prices and allowances are on the [pricing page](/pricing/)."
+    },
+    {
+      "id": "closing",
+      "title": "Get your transcript now",
+      "body": "Save the video, drop it here, and read the words instead of watching the clip."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What do I do with a TikTok short link?",
+      "answer": "Open the short link in the TikTok app first. It only redirects to the video, so there is no need to copy link text here: save the video from the app, then upload the file to the tool above."
+    },
+    {
+      "question": "Is this different from TikTok's auto captions?",
+      "answer": "Yes. Auto captions show inside the app, on videos where the creator has them on, and are hard to copy. A transcript is plain text you can search, quote and paste anywhere, made from the file whether or not captions exist."
+    },
+    {
+      "question": "Can I paste the result into ChatGPT?",
+      "answer": "Yes. Copy the transcript and drop it into ChatGPT or any other AI assistant to get a summary, a rewrite in your voice, or a list of the ideas in the video. Read the output against the original: an assistant can add words the speaker never said."
+    },
+    {
+      "question": "Can I transcribe a private video?",
+      "answer": "Only from the file itself. A private video cannot be reached through TikTok by anyone but its creator, so this site cannot take it from a link. If the file is on your device, upload it as you would any other clip."
+    },
+    {
+      "question": "Is it legal to transcribe someone else's video?",
+      "answer": "Reading and quoting a public video is ordinary commentary and research. Reusing long passages word for word, or reusing the words commercially, is your responsibility and depends on the creator's rights. TikTok's own [terms](https://www.tiktok.com/legal/terms-of-service) govern what may be taken from its platform."
+    },
+    {
+      "question": "A line comes out wrong: who do I tell?",
+      "answer": "Write through the [contact page](/contact/) with the video's length, the words you expected and the line the tool produced. That is enough to reproduce the problem and find out what caused it."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://site.example/#website",
+        "url": "https://site.example/",
+        "name": "Tiktok Transcript",
+        "publisher": {
+          "@id": "https://site.example/#organization"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://site.example/#organization",
+        "name": "Tiktok Transcript",
+        "url": "https://site.example/"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://site.example/#tool",
+        "name": "Tiktok Transcript",
+        "url": "https://site.example/",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web browser",
+        "description": "Upload a TikTok video and get its transcript with timestamps. Copy the text or export TXT, SRT and VTT.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "name": "Free use on your own device"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://site.example/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What do I do with a TikTok short link?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Open the short link in the TikTok app first. It only redirects to the video, so there is no need to copy link text here: save the video from the app, then upload the file to the tool above."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is this different from TikTok's auto captions?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Auto captions show inside the app, on videos where the creator has them on, and are hard to copy. A transcript is plain text you can search, quote and paste anywhere, made from the file whether or not captions exist."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I paste the result into ChatGPT?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Copy the transcript and drop it into ChatGPT or any other AI assistant to get a summary, a rewrite in your voice, or a list of the ideas in the video. Read the output against the original: an assistant can add words the speaker never said."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I transcribe a private video?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Only from the file itself. A private video cannot be reached through TikTok by anyone but its creator, so this site cannot take it from a link. If the file is on your device, upload it as you would any other clip."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is it legal to transcribe someone else's video?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Reading and quoting a public video is ordinary commentary and research. Reusing long passages word for word, or reusing the words commercially, is your responsibility and depends on the creator's rights. TikTok's own terms govern what may be taken from its platform."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "A line comes out wrong: who do I tell?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Write through the contact page with the video's length, the words you expected and the line the tool produced. That is enough to reproduce the problem and find out what caused it."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "title": "Sign In | Tiktok Transcript",
+  "description": "Sign in to Tiktok Transcript to reach your account, your paid plan and its cloud minutes.",
+  "h1": "Sign in to Tiktok Transcript",
+  "heroText": "Sign in with Google to open your account. The free tool on the home page needs no sign-in: it works on your own device, and a [TikTok transcript](/) is there whenever you want one.",
+  "ctas": [
+    {
+      "label": "Transcribe a video without signing in",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "why-sign-in",
+      "title": "Why sign in",
+      "body": "Signing in matters once you have a paid plan.",
+      "items": [
+        {
+          "title": "Your cloud minutes",
+          "body": "Each cloud video minute sends your video to the site's server, where a stronger cloud model transcribes it with speakers labelled. Your plan's minutes are waiting in your account."
+        },
+        {
+          "title": "Your plans and receipts",
+          "body": "Your current plan, its renewal date and past payments are kept in your account."
+        },
+        {
+          "title": "Switch devices",
+          "body": "Your minutes and receipts show on any device once you sign in with the same Google account."
+        }
+      ]
+    },
+    {
+      "id": "if-you-have-no-account",
+      "title": "If you have no account",
+      "body": "There is nothing to register for ahead of time.",
+      "items": [
+        {
+          "title": "Just want a transcript",
+          "body": "Paste a video link on the home page. The free result is made on your own device and that file is never uploaded."
+        },
+        {
+          "title": "Want a private video",
+          "body": "Only its owner can open a private video. Ask them for access, then copy link and paste it as usual."
+        },
+        {
+          "title": "Want cloud minutes",
+          "body": "Pick a plan on the pricing page. Sign-in comes with buying, so you get your account at checkout."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "I can't sign in. What should I check?",
+      "answer": "Use the same Google account you bought your plan with. If a purchase does not show under that account, write through the [contact page](/contact/) with the plan's name and the date you paid."
+    },
+    {
+      "question": "Do I need an account for the free tool?",
+      "answer": "No. It works on your home-page visit without signing in. An account appears only when you buy a plan."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Sign in",
+    "url": "https://site.example/login/"
+  }
+}

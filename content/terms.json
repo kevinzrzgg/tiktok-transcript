@@ -1,0 +1,66 @@
+{
+  "title": "Tiktok Transcript terms of service",
+  "description": "The rules for using Tiktok Transcript: an independent site not affiliated with TikTok, videos you have the right to use, plans that renew until cancelled, and the service given as is.",
+  "h1": "Tiktok Transcript terms of service",
+  "heroText": "By using Tiktok Transcript you agree to these terms. Tiktok Transcript is an independent site run by its owner, with no company or team behind it. It is not affiliated with, sponsored or endorsed by TikTok, and it does not provide access to TikTok.",
+  "ctas": [
+    {
+      "label": "Read how transcripts are made",
+      "href": "/methodology/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "using-the-site",
+      "title": "Using the site",
+      "body": "You may turn any video into text for reading, study and your own work.",
+      "items": [
+        {
+          "title": "Your videos",
+          "body": "Only transcribe videos you have the right to use, and ask the creator before republishing their words. You are responsible for how you use a transcript."
+        },
+        {
+          "title": "What the tool does not do",
+          "body": "It produces text. It does not download videos, remove watermarks or get around a private or deleted video."
+        },
+        {
+          "title": "Free use",
+          "body": "The free tool runs on your device with no sign-in and no count, and can change as browsers change."
+        },
+        {
+          "title": "Paid plans",
+          "body": "A paid plan gives cloud video minutes for a set period. It renews until you cancel, and cancelling keeps your minutes to the end of the paid period. See [refunds and cancellations](/refunds/)."
+        },
+        {
+          "title": "Your account",
+          "body": "Keep your sign-in to yourself. Prices can change for new periods, and you will be told before a renewal at a new price."
+        },
+        {
+          "title": "As is",
+          "body": "Speech recognition makes mistakes, so check a transcript before you rely on it. The service is provided as is, to the extent the law allows."
+        }
+      ]
+    },
+    {
+      "id": "legal",
+      "title": "Legal",
+      "body": "These terms can change, and the date at the top shows the latest version. Questions about them go through the [contact form](/contact/). How your data is handled is in the [privacy policy](/privacy/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Tiktok Transcript terms of service",
+    "author": {
+      "@type": "Organization",
+      "name": "Tiktok Transcript",
+      "url": "https://site.example/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Tiktok Transcript",
+      "url": "https://site.example/"
+    }
+  }
+}

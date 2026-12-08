@@ -1,0 +1,84 @@
+{
+  "title": "Your Account | Tiktok Transcript",
+  "description": "See your Tiktok Transcript plan, the cloud minutes left this month and what your account holds.",
+  "h1": "Your Tiktok Transcript account",
+  "heroText": "This page shows your plan, the cloud minutes you have left this month and your payment history. Nothing here is needed for the free tool: that works on your own device with no account.",
+  "ctas": [
+    {
+      "label": "Get cloud minutes",
+      "href": "/pricing/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-you-find-here",
+      "title": "What you find here",
+      "body": "",
+      "items": [
+        {
+          "title": "Plan and renewal",
+          "body": "Your plan's name and when it renews. A monthly or yearly plan can be cancelled anytime and keeps its minutes to the end of the period paid for."
+        },
+        {
+          "title": "Cloud minutes left",
+          "body": "Plan minutes reset each month. One-time minutes never expire."
+        },
+        {
+          "title": "Receipts",
+          "body": "Each payment with its date and amount, for your own records."
+        }
+      ]
+    },
+    {
+      "id": "when-minutes-run-out",
+      "title": "When minutes run out",
+      "body": "An honest message tells you this month's allowance is used.",
+      "items": [
+        {
+          "title": "Wait for the reset",
+          "body": "Your plan's minutes come back with the next billing cycle."
+        },
+        {
+          "title": "Move up a plan",
+          "body": "A larger plan brings more cloud minutes each month; the prices are on the [pricing page](/pricing/)."
+        },
+        {
+          "title": "Use the free path",
+          "body": "The device path on the home page has no count. [Make a transcript](/) there at no cost."
+        }
+      ]
+    },
+    {
+      "id": "two-paths",
+      "title": "Free path and cloud path",
+      "body": "What each path does with your video decides what touches your account.",
+      "items": [
+        {
+          "title": "Free results",
+          "body": "Made on your own device. The file never reaches the site, so it is not in this account."
+        },
+        {
+          "title": "Cloud results",
+          "body": "On the cloud path each video minute goes to the site's server and comes back as text in TXT, SRT or VTT: a caption file, or text for a ChatGPT summary. How each is made is on the [methodology page](/methodology/)."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "How do I update my payment method or cancel?",
+      "answer": "Open the billing link on this page. Cancelling stops the next renewal; your minutes stay until the end of the period you paid for. Refund terms are on the [refunds page](/refunds/)."
+    },
+    {
+      "question": "Can I delete my account and its transcripts?",
+      "answer": "Yes. Write through the contact page and ask for deletion; the [privacy page](/privacy/) says what is removed."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Your account",
+    "url": "https://site.example/account/"
+  }
+}
