@@ -1,6 +1,6 @@
 // The site's event beacon (owner-accounts.md, "Events" and "The selling funnel").
 // One script, served as a same-origin hashed file (scripts/emit-static-assets.mjs) and linked in every
-// page's server-rendered head by PageRenderer, so it ships with the HTML and passes script-src 'self'.
+// built page's head by scripts/link-event-beacon.mjs, so it ships with the HTML and passes script-src 'self'.
 // Nothing here keeps anything in the browser
 // (the site measures in the "aggregate" mode): no cookie, no storage.
 
