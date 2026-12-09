@@ -1,6 +1,7 @@
 // The site's event beacon (owner-accounts.md, "Events" and "The selling funnel").
-// One inline script, server-rendered into every page's head by PageRenderer, so it ships with the HTML;
-// generate-csp-manifest.mjs hashes it for the page's script-src. Nothing here keeps anything in the browser
+// One script, served as a same-origin hashed file (scripts/emit-static-assets.mjs) and linked in every
+// page's server-rendered head by PageRenderer, so it ships with the HTML and passes script-src 'self'.
+// Nothing here keeps anything in the browser
 // (the site measures in the "aggregate" mode): no cookie, no storage.
 
 /** "production" on the production build, "preview" on any other. */
@@ -129,10 +130,10 @@ const TASK_OBSERVER = `(function () {
 })();`;
 
 /**
- * The inline script. track(name, props) reports to window.__shipsiteEvents and POSTs to /api/_site/events
+ * The beacon script. track(name, props) reports to window.__shipsiteEvents and POSTs to /api/_site/events
  * (navigator.sendBeacon with a JSON Blob; fetch keepalive otherwise). The selling funnel's delegate and the
  * task observer are installed here, and the page_view goes out as the page loads.
- * The string is baked at build time; keep it free of backslashes and backticks so it stays one inline script.
+ * The string is baked at build time; keep it one plain string (emit-static-assets.mjs hashes it).
  */
 export const EVENT_BEACON_SCRIPT = `(function () {
   var environment = "${EVENT_ENVIRONMENT}";

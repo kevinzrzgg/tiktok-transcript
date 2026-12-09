@@ -1,7 +1,7 @@
 import type { Route, SiteConfig, SiteLocale } from "../lib/site-config";
 import { absoluteSiteUrl, hreflangAlternates, isPreviewDeployment, localeNav, localeNavGroups, localeNavMore, normalizeRoutePath, ogLocaleFor } from "../lib/site-config";
 import type { PageContent } from "../lib/content";
-import { recipeStyles } from "./native/recipe-styles";
+import { recipeStyles } from "./native/recipe-styles.ts";
 import { staticAssetHref } from "../lib/static-assets";
 import { mergeJsonLdGraph } from "../lib/json-ld-graph";
 import { shareCard } from "../lib/share-card";
@@ -10,7 +10,7 @@ import { EVENT_BEACON_SCRIPT } from "../lib/analytics";
 // default), so a static export can resolve it at build time. The native
 // authoring agent registers its route components there; this platform file
 // stays pinned and only reads the map.
-import { nativeRoutes } from "./native/registry";
+import { nativeRoutes } from "./native/registry.tsx";
 
 
 function isPlaceholderHost(host: string): boolean {
@@ -374,6 +374,7 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
   const pageGraph = mergeJsonLdGraph(ownSchema, [faqSchema, organizationSchema, websiteSchema, breadcrumbSchema]
     .filter(Boolean)
     .map((schema) => rewritePlaceholderJsonLd(schema, origin)));
+  const eventBeaconHref = staticAssetHref(EVENT_BEACON_SCRIPT);
   return (
     <html lang={pageLanguage}>
       <head>
@@ -381,9 +382,10 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
             (generateMetadata, same fallback chain as pageTitle/pageDescription);
             emitting them here too doubled every one of them (2026-10-10). */}
         <meta name="shipsite-version" content={deployedVersionId} />
-        {/* The event beacon (lib/analytics.ts): server-rendered on every page, hashed into the CSP
-            script-src manifest by the postbuild. page_view goes out as the page loads. */}
-        <script id="shipsite-events" dangerouslySetInnerHTML={{ __html: EVENT_BEACON_SCRIPT }} />
+        {/* The event beacon (lib/analytics.ts): a same-origin file under 'self' in script-src,
+            written by scripts/emit-static-assets.mjs and linked in the server-rendered head of
+            every page, so it ships with the HTML. page_view goes out as the page loads. */}
+        {eventBeaconHref ? <script id="shipsite-events" src={eventBeaconHref} /> : null}
         {isHome && typeof config.googleSiteVerification === "string" && /^[A-Za-z0-9_-]{8,200}$/.test(config.googleSiteVerification)
           ? <meta name="google-site-verification" content={config.googleSiteVerification} />
           : null}

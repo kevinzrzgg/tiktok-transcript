@@ -16,6 +16,7 @@
 // a rebuild of the same tree touches nothing.
 import { mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
+import { pathToFileURL } from "node:url";
 import process from "node:process";
 
 export const STATIC_DIR = join("public", "__shipsite", "static");
@@ -109,6 +110,14 @@ export async function collectStaticAssets(root = ".") {
   const assets = [];
   const recipeStyles = exportedStringLiteral(await readText(join(root, "components", "native", "recipe-styles.ts")), "recipeStyles");
   if (recipeStyles && !hasRelativeCssUrl(recipeStyles)) assets.push(["recipe", "css", recipeStyles]);
+  // The event beacon (lib/analytics.ts): Node 22 strips the types itself, so the
+  // exact string the pages render is the string hashed and written here.
+  try {
+    const { EVENT_BEACON_SCRIPT } = await import(pathToFileURL(join(process.cwd(), root, "lib", "analytics.ts")).href);
+    if (typeof EVENT_BEACON_SCRIPT === "string" && EVENT_BEACON_SCRIPT.length > 100) assets.push(["beacon", "js", EVENT_BEACON_SCRIPT]);
+  } catch {
+    // Left out: the page then links nothing (never an unhashed script).
+  }
   return assets;
 }
 
