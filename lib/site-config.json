@@ -1355,12 +1355,14 @@
     }
   ],
   "footerNote": "Tiktok Transcript is an independent site, not affiliated with TikTok. Transcripts of casual speech are not letter-perfect: check quotes against the video. Contact: support@tiktoktranscript.com",
+  "contactEmail": "hello@tiktok-transcript.com",
   "freeFirstLaunch": {
     "reason": "accounts_missing",
     "deferred": [
       "google_sign_in"
     ]
   },
+  "attribution": false,
   "analyticsTags": {
     "ga4": "G-WLQLPJ1Y9W",
     "plausible": {
