@@ -34,7 +34,20 @@ export function readEvent(payload, mode) {
   return { name, path, props: propsText, sid };
 }
 
-/** Stores the event. env.DB is the site's D1; without one nothing can be kept and the beacon is answered 503. */
+const CREATE_TABLE = `-- The site's event collection (owner-accounts.md, "Events"): one row per event the page's beacon posts.
+CREATE TABLE IF NOT EXISTS shipsite_events (
+  id TEXT PRIMARY KEY,
+  name TEXT,
+  path TEXT,
+  props TEXT,
+  occurred_at TEXT NOT NULL,
+  sid TEXT,
+  visitor TEXT
+);
+CREATE INDEX IF NOT EXISTS shipsite_events_occurred_at ON shipsite_events (occurred_at);
+CREATE INDEX IF NOT EXISTS shipsite_events_visitor_time ON shipsite_events (visitor, occurred_at)`;
+
+/** Stores the event. env.DB is the site's D1; a database without the table gets it created; a store that fails is logged, never shown to the visitor as an error. */
 export async function handleEvents(request, env) {
   if (request.method !== "POST") return json(405, { error: "method_not_allowed" });
   let payload;
@@ -48,24 +61,36 @@ export async function handleEvents(request, env) {
   const mode = env.SHIPSITE_ANALYTICS_MODE === "session" ? "session" : "aggregate";
   const event = readEvent(payload, mode);
   if (!event) return json(400, { error: "bad_event" });
-  if (!env.DB) return json(503, { error: "events_unavailable" });
   const visitor = (request.headers.get("x-shipsite-qa-visit") || request.headers.get("cf-connecting-ip") || "").slice(0, 80);
-  try {
-    if (visitor) {
-      const since = new Date(Date.now() - RATE_WINDOW_MS).toISOString();
-      const count = await env.DB.prepare("SELECT COUNT(*) AS n FROM shipsite_events WHERE visitor = ?1 AND occurred_at >= ?2").bind(visitor, since).first("n");
-      if (Number(count) >= RATE_MAX) return json(429, { error: "rate_limited" });
+  if (env.DB) {
+    try {
+      if (visitor) {
+        const since = new Date(Date.now() - RATE_WINDOW_MS).toISOString();
+        const count = await env.DB.prepare("SELECT COUNT(*) AS n FROM shipsite_events WHERE visitor = ?1 AND occurred_at >= ?2").bind(visitor, since).first("n");
+        if (Number(count) >= RATE_MAX) return json(429, { error: "rate_limited" });
+      }
+      const id = "evt_" + hex(16);
+      const occurredAt = new Date().toISOString();
+      const insert = () => env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid, visitor) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)")
+        .bind(id, event.name, event.path, event.props, occurredAt, event.sid, visitor).run();
+      try {
+        await insert();
+      } catch (e) {
+        // A database missing the table (a fresh one, migrations not yet applied): create it, then keep the event.
+        await env.DB.prepare(CREATE_TABLE).run();
+        await insert();
+      }
+      if (Math.random() < 0.02) {
+        const cutoff = new Date(Date.now() - 90 * 24 * 60 * 60 * 1000).toISOString();
+        await env.DB.prepare("DELETE FROM shipsite_events WHERE occurred_at < ?1").bind(cutoff).run();
+      }
+    } catch (e) {
+      // The beacon is fire-and-forget: a store that cannot keep this event must never
+      // turn into an error the page's visitor sees. Log it and let the page go on.
+      console.error("shipsite events: not stored", e?.message || e);
     }
-    const id = "evt_" + hex(16);
-    const occurredAt = new Date().toISOString();
-    await env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid, visitor) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)")
-      .bind(id, event.name, event.path, event.props, occurredAt, event.sid, visitor).run();
-    if (Math.random() < 0.02) {
-      const cutoff = new Date(Date.now() - 90 * 24 * 60 * 60 * 1000).toISOString();
-      await env.DB.prepare("DELETE FROM shipsite_events WHERE occurred_at < ?1").bind(cutoff).run();
-    }
-  } catch (e) {
-    return json(503, { error: "events_unavailable" });
+  } else {
+    console.error("shipsite events: no database binding, event not stored");
   }
   return new Response(null, { status: 204, headers: { "Cache-Control": "no-store" } });
 }
