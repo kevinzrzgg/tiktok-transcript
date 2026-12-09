@@ -83,7 +83,7 @@ export function SectionTable({ table }: { table: NonNullable<PageSection["table"
         <tbody>
           {table.rows.map((r, i) => (
             <tr key={i}>
-              {(Array.isArray(r) ? r : (r.cells ?? Object.values(r))).map((c, j) => (j === 0 ? <th scope="row" key={j}>{String(c)}</th> : <td key={j}>{String(c)}</td>))}
+              {(Array.isArray(r) ? r : (r.cells ?? Object.values(r))).map((c, j) => (j === 0 ? <th scope="row" key={j}>{String(c)}</th> : <td key={j} data-label={String(cols[j] ?? "")}>{String(c)}</td>))}
             </tr>
           ))}
         </tbody>

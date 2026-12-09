@@ -1,11 +1,11 @@
 /* Inner pages: the document pages, pricing and the contact form. */
 .page { max-width: 1200px; margin: 0 auto; padding: 40px 24px 0; box-sizing: border-box; }
 .page h1 { font: 600 clamp(30px, 4vw, 44px)/1.12 var(--font-display); letter-spacing: -.01em; margin: 0 0 14px; max-width: 20ch; }
-.page-lede { font-size: 20px; line-height: 1.5; max-width: 64ch; margin: 0; color: var(--muted); }
+.page-lede { font-size: 20px; line-height: 1.5; max-width: 64ch; margin: 0; color: var(--color-muted); }
 .page-intro { margin-bottom: 48px; }
 .page h2 { font: 600 28px/1.2 var(--font-display); margin: 0 0 14px; }
 .page h3 { font-size: 20px; margin: 28px 0 8px; }
-.page a { color: var(--text); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.page a { color: var(--color-foreground); text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .page p { margin: 0 0 14px; }
 .page p, .page li { line-height: 1.6; }
 .page p a:hover { background: var(--background); }
@@ -14,8 +14,8 @@
 .doc-grid { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 48px; align-items: start; }
 .doc-index { position: sticky; top: 16px; font-size: 15px; }
 .doc-index ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; border-left: 3px solid var(--line); }
-.doc-index a { display: block; padding: 8px 12px; text-decoration: none; color: var(--muted); }
-.doc-index a:hover { color: var(--text); background: var(--surface-alt); }
+.doc-index a { display: block; padding: 8px 12px; text-decoration: none; color: var(--color-muted); }
+.doc-index a:hover { color: var(--color-foreground); background: var(--surface-alt); }
 .doc-body { max-width: 78ch; }
 .doc-section { padding: 32px 0; }
 .doc-section + .doc-section { border-top: 0; }
@@ -24,7 +24,7 @@
 .doc-list dt { font-weight: 600; margin-bottom: 4px; }
 .doc-list dd { margin: 0; }
 .doc-bullets, .doc-steps { margin: 0 0 8px; padding-left: 22px; display: grid; gap: 8px; }
-.doc-steps li::marker { font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+.doc-steps li::marker { font-weight: 600; color: var(--color-muted); font-variant-numeric: tabular-nums; }
 .about-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 48px; }
 .about-grid .doc-section { padding: 24px 0; }
 
@@ -32,7 +32,7 @@
 .faq-item { border-bottom: 1px solid var(--line); }
 .faq-item summary { font-weight: 600; cursor: pointer; padding: 16px 0; min-height: 44px; box-sizing: border-box; list-style-position: inside; }
 .faq-item summary:hover { text-decoration: underline; }
-.faq-item p { margin: 0 0 16px; color: var(--muted); }
+.faq-item p { margin: 0 0 16px; color: var(--color-muted); }
 .page-close { background: var(--surface-alt); border-radius: var(--radius); padding: 32px; display: grid; gap: 16px; justify-items: start; margin: 24px 0 64px; text-align: left; }
 
 /* one button style site-wide (home uses .tt-btn-primary, .ss-btn-primary) */
@@ -49,24 +49,40 @@
 .plan-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 24px 0; }
 .plan-card { background: var(--surface-alt); border-radius: var(--radius); padding: 24px; display: grid; gap: 8px; align-content: start; }
 .plan-card h3 { margin: 0; font-size: 22px; }
-.plan-card p { margin: 0; color: var(--muted); }
+.plan-card p { margin: 0; color: var(--color-muted); }
 .plan-paused, .plans-paused { font-weight: 600; margin: 0; }
+/* content tables: rule lines, padding and row shading; on phones each row stacks term above values */
+.doc-table-wrap { overflow-x: auto; margin: 16px 0 24px; }
+.doc-table { width: 100%; border-collapse: collapse; font-size: 16px; font-variant-numeric: tabular-nums; }
+.doc-table th, .doc-table td { padding: 12px 16px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--color-line); }
+.doc-table thead th { font-weight: 600; background: var(--surface-alt); border-bottom-width: 2px; }
+.doc-table tbody th { font-weight: 600; }
+.doc-table tbody tr:nth-child(even) { background: var(--surface-alt); }
+@media (max-width: 700px) {
+  .doc-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .doc-table, .doc-table tbody { display: block; }
+  .doc-table tbody tr { display: block; padding: 12px 0; border-bottom: 1px solid var(--color-line); background: none; }
+  .doc-table tbody tr:nth-child(even) { background: none; }
+  .doc-table th, .doc-table td { display: block; border: 0; padding: 4px 0; }
+  .doc-table tbody td { padding-left: 16px; }
+  .doc-table tbody td::before { content: attr(data-label) ": "; color: var(--color-muted); }
+}
 .plan-grid-yearly .plan-card { background: var(--surface); }
 
 /* methodology: the two paths drawn in code */
 .method-lead { margin-bottom: 24px; }
 .method-lead-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px; align-items: center; }
 .method-lead-grid > div { max-width: 60ch; }
-.method-paths { width: 100%; height: auto; color: var(--text); }
+.method-paths { width: 100%; height: auto; color: var(--color-foreground); }
 
 /* contact */
 .contact-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px; align-items: start; margin-bottom: 24px; }
 .contact-form { background: var(--surface-alt); border-radius: var(--radius); padding: 24px; display: grid; gap: 8px; }
 .contact-form label { font-weight: 600; margin-top: 8px; }
-.contact-form input, .contact-form textarea { font: inherit; color: var(--text); background: #fff; border: 2px solid #8a8463; border-radius: var(--radius-btn); padding: 10px 12px; width: 100%; box-sizing: border-box; }
+.contact-form input, .contact-form textarea { font: inherit; color: var(--color-foreground); background: #fff; border: 2px solid #8a8463; border-radius: var(--radius-btn); padding: 10px 12px; width: 100%; box-sizing: border-box; }
 .contact-form textarea { resize: vertical; min-height: 160px; }
-.contact-form input:hover, .contact-form textarea:hover { border-color: var(--text); }
-.contact-form input:focus-visible, .contact-form textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-color: var(--text); }
+.contact-form input:hover, .contact-form textarea:hover { border-color: var(--color-foreground); }
+.contact-form input:focus-visible, .contact-form textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-color: var(--color-foreground); }
 .contact-form .btn { margin-top: 16px; justify-self: start; min-width: 160px; }
 .contact-status { margin: 4px 0 0; min-height: 24px; font-weight: 600; }
 .contact-status[data-state="error"] { color: var(--bad); }

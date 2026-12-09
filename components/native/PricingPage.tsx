@@ -23,7 +23,7 @@ export default function PricingPage() {
         <p>
           <Prose text={t.body} />
         </p>
-        {!/free/i.test(t.title) && !sellable ? <p className="plan-paused">{ui.pricingPaused}</p> : null}
+        {!/free/i.test(t.title) && !sellable ? <p className="plan-paused">{ui.planComingSoon}</p> : null}
       </article>
     );
   };
