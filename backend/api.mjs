@@ -1,4 +1,5 @@
 // The site's own API routes, imported by worker.mjs. Every route answers
+import { handleEvents } from "./events.mjs";
 // honestly when the owner has not connected its service yet.
 const json = (body, status = 200, headers = {}) =>
   new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", ...headers } });
@@ -252,6 +253,7 @@ async function handleTranscribe(request, env, url) {
 
 // ----- contact -----
 async function handleContact(request, env) {
+  // Events go to backend/events.mjs; this handler is the Studio contact form's.
   if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
   const ip = request.headers.get("CF-Connecting-IP") ?? "anon";
   if (env.RATE_LIMITER) {
@@ -295,6 +297,7 @@ export async function handleApi(request, env) {
   if (p.startsWith("/api/auth/")) return handleAuth(request, env, url);
   if (p.startsWith("/api/pay/")) return handlePay(request, env, url);
   if (p.startsWith("/api/transcribe")) return handleTranscribe(request, env, url);
+  if (p === "/api/_site/events") return handleEvents(request, env);
   if (p === "/api/_site/contact") return handleContact(request, env);
   return null;
 }

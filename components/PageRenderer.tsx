@@ -5,6 +5,7 @@ import { recipeStyles } from "./native/recipe-styles";
 import { staticAssetHref } from "../lib/static-assets";
 import { mergeJsonLdGraph } from "../lib/json-ld-graph";
 import { shareCard } from "../lib/share-card";
+import { EVENT_BEACON_SCRIPT } from "../lib/analytics";
 // Static import by construction: the registry template always ships (empty by
 // default), so a static export can resolve it at build time. The native
 // authoring agent registers its route components there; this platform file
@@ -380,6 +381,9 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
             (generateMetadata, same fallback chain as pageTitle/pageDescription);
             emitting them here too doubled every one of them (2026-10-10). */}
         <meta name="shipsite-version" content={deployedVersionId} />
+        {/* The event beacon (lib/analytics.ts): server-rendered on every page, hashed into the CSP
+            script-src manifest by the postbuild. page_view goes out as the page loads. */}
+        <script id="shipsite-events" dangerouslySetInnerHTML={{ __html: EVENT_BEACON_SCRIPT }} />
         {isHome && typeof config.googleSiteVerification === "string" && /^[A-Za-z0-9_-]{8,200}$/.test(config.googleSiteVerification)
           ? <meta name="google-site-verification" content={config.googleSiteVerification} />
           : null}

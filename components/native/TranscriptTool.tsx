@@ -242,9 +242,9 @@ export default function TranscriptTool({ ui, language = "en" }: { ui: Transcript
           <div className="tt-actions">
             <button type="button" className="tt-btn tt-btn-quiet" onClick={copy} disabled={!hasSpeech}>{copied ? ui.toolCopied : ui.toolCopy}</button>
             {hasSpeech && (<>
-              <button type="button" className="tt-btn tt-btn-quiet" onClick={() => download(`${base}.txt`, toTxt(lines), "text/plain")}>{ui.toolDownloadTxt}</button>
-              <button type="button" className="tt-btn tt-btn-quiet" onClick={() => download(`${base}.srt`, toSrt(lines), "application/x-subrip")}>{ui.toolDownloadSrt}</button>
-              <button type="button" className="tt-btn tt-btn-quiet" onClick={() => download(`${base}.vtt`, toVtt(lines), "text/vtt")}>{ui.toolDownloadVtt}</button>
+              <button type="button" className="tt-btn tt-btn-quiet" onClick={() => download(`${base}.txt`, toTxt(lines), "text/plain")} data-shipsite-export="txt">{ui.toolDownloadTxt}</button>
+              <button type="button" className="tt-btn tt-btn-quiet" onClick={() => download(`${base}.srt`, toSrt(lines), "application/x-subrip")} data-shipsite-export="srt">{ui.toolDownloadSrt}</button>
+              <button type="button" className="tt-btn tt-btn-quiet" onClick={() => download(`${base}.vtt`, toVtt(lines), "text/vtt")} data-shipsite-export="vtt">{ui.toolDownloadVtt}</button>
             </>)}
           </div>
         </div>
