@@ -38,7 +38,7 @@
 /* one button style site-wide (home uses .tt-btn-primary, .ss-btn-primary) */
 .btn { font: 600 17px var(--font-text); border-radius: var(--radius-btn); min-height: 48px; padding: 10px 24px; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; cursor: pointer; border: 2px solid var(--accent); transition: transform .1s, background .15s; }
 .page .btn-primary { background: var(--accent); color: var(--on-accent); }
-.page .btn-primary:hover { background: #33321f; }
+.page .btn-primary:hover, .page a.btn-primary:hover { background: #33321f; color: var(--on-accent); }
 .page .btn-primary:active { transform: translateY(2px); }
 .btn:disabled { background: #eeeacd; color: #6b6650; border-color: #8a8463; cursor: not-allowed; }
 .btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
