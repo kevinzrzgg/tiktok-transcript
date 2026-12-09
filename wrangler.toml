@@ -63,7 +63,7 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
-NEXT_PUBLIC_SITE_URL = "https://prj-f12daeaa-d3b-tiktok-transcri.shipsite-preview.dev"
+NEXT_PUBLIC_SITE_URL = "https://tiktok-transcript.com"
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_f12daeaa-d3b"
 SHIPSITE_ANALYTICS_MODE = "aggregate"
