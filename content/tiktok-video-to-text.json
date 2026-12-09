@@ -1,0 +1,76 @@
+{
+  "title": "TikTok video to text: get plain text with timestamps",
+  "description": "Turn a saved TikTok video into plain text with timestamps. Free, no sign-in, runs in your browser, export TXT, SRT or VTT.",
+  "h1": "Turn a TikTok video into text",
+  "heroText": "Drop a saved TikTok video here (MP4, MOV or WebM) and get its speech back as plain text with timestamps. Free, no sign-in, and the video never leaves your device.",
+  "ctas": [
+    {
+      "label": "Transcribe a video",
+      "href": "/tiktok-video-to-text/#tool",
+      "primary": true
+    },
+    {
+      "label": "How it works",
+      "href": "/tiktok-video-to-text/#how-it-works"
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "Video to text tool",
+      "body": "The tool below is preset for TikTok videos: choose the file you saved from the app and the speech model turns it into timestamped text right here. A sample run of a short clip shows what you get — each line of speech with its start time, ready to read, copy or export."
+    },
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "There is no link-pasting here and no downloading of videos: TikTok's own app does the saving, and this site does the reading. First, save the video from TikTok to your device the way the app allows. Then upload that file to the tool on this page. The speech model runs entirely in your browser, so your video is never uploaded to any server — the audio is processed on your own device and the text appears below the upload as soon as the run finishes. From there you read it on screen, search for a phrase, or copy the whole thing. No account is created and nothing is stored."
+    },
+    {
+      "id": "limits",
+      "title": "Limits, stated plainly",
+      "body": "Each video can be up to 10 minutes long and up to 1 GB in size. The same device-side speech model runs on every free run, so results are consistent from one video to the next. What the free run does not promise is speed: a longer video takes longer to process, and the progress indicator shows where your run stands while the page stays usable. If a file is too long or too large, the tool tells you so and how to fix it."
+    },
+    {
+      "id": "export",
+      "title": "Export or copy the text",
+      "body": "The finished text is yours to take in the format your next step needs.",
+      "items": [
+        {
+          "title": "TXT",
+          "body": "Plain text with timestamps, for reading, quoting or searching offline."
+        },
+        {
+          "title": "SRT and VTT",
+          "body": "Caption formats that editors and video players read directly, if you want the timings attached to a player."
+        },
+        {
+          "title": "Copy for an AI assistant",
+          "body": "One copy button puts the whole timestamped text on your clipboard, ready to paste into an AI assistant for a summary or analysis."
+        }
+      ]
+    },
+    {
+      "id": "transcript-difference",
+      "title": "How this differs from a transcript view",
+      "body": "This page and the [TikTok transcript page](/) run the same tool and return the same output. The difference is only in who it is written for: a transcript view is for people who want to read a video. TikTok video to text is for people who want the words out of the video as plain text — to search, quote, export as SRT or VTT, or feed to another tool. If that is your goal, you are on the right page; nothing differs in the result itself."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does the text come with timestamps?",
+      "answer": "Yes. Every line of the output carries its start time from the video, on screen and in every export format."
+    },
+    {
+      "question": "What is the difference between SRT and VTT?",
+      "answer": "Both are caption files that pair each line of text with a start and end time. SRT is the older, more widely supported format; VTT is the web standard used by browsers and HTML5 players. Export whichever your editor or player asks for."
+    },
+    {
+      "question": "How accurate is the speech to text?",
+      "answer": "The free run uses a device-side speech model that handles clear English speech well; heavy background music or overlapping voices can reduce accuracy. How transcripts are made, including the measured method, is explained on the [methodology page](/methodology/)."
+    },
+    {
+      "question": "Can I paste a TikTok link instead of uploading a file?",
+      "answer": "No. This tool does not accept links or download videos from TikTok. Save the video from the app to your device first, then upload the file here — the honest path, and it works today."
+    }
+  ]
+}

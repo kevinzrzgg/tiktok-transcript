@@ -39,6 +39,7 @@ import TermsPage from "./TermsPage.tsx";
 import RefundsPage from "./RefundsPage.tsx";
 import AccessibilityPage from "./AccessibilityPage.tsx";
 import MethodologyPage from "./MethodologyPage.tsx";
+import TikTokVideoToTextPage from "./TikTokVideoToTextPage.tsx";
 
 export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
@@ -50,4 +51,5 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/refunds/": RefundsPage,
   "/accessibility/": AccessibilityPage,
   "/methodology/": MethodologyPage,
+  "/tiktok-video-to-text/": TikTokVideoToTextPage,
 };

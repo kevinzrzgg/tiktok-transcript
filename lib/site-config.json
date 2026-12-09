@@ -268,6 +268,17 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-08"
+    },
+    {
+      "path": "/tiktok-video-to-text/",
+      "contentKey": "tiktok-video-to-text",
+      "role": "tool_variant",
+      "title": "TikTok video to text: get plain text with timestamps",
+      "description": "Turn a saved TikTok video into plain text with timestamps. Free, no sign-in, runs in your browser, export TXT, SRT or VTT.",
+      "index": true,
+      "navLabel": "Video to text",
+      "lastModified": "2026-12-09",
+      "canonical": "/tiktok-video-to-text/"
     }
   ],
   "nav": [
@@ -278,6 +289,10 @@
     {
       "label": "Pricing",
       "href": "/pricing/"
+    },
+    {
+      "label": "Video to text",
+      "href": "/tiktok-video-to-text/"
     }
   ],
   "navGroups": [],
@@ -1293,6 +1308,10 @@
         {
           "label": "Pricing",
           "href": "/pricing/"
+        },
+        {
+          "label": "Video to text",
+          "href": "/tiktok-video-to-text/"
         }
       ]
     },
