@@ -27,7 +27,7 @@
       "title": "How to transcribe a TikTok"
     },
     {
-      "body": "There is no account to make and no counter to watch. Every run uses the same model and the same limits: a video up to 10 minutes long and 1 GB in size, with the transcript, the key passages and all three downloads included.",
+      "body": "There is no account to make and no counter to watch. Every run uses the same model and the same limits, with the transcript, the key passages and all three downloads included.",
       "id": "free-allowance",
       "title": "Free with no sign-up"
     },
@@ -37,7 +37,7 @@
       "title": "Your video stays on your device"
     },
     {
-      "body": "Each line carries its start time, so you can jump back to the moment in the video or drop the file into an editor as captions. The key passages list the sentences that carry most of the video's content, which is the fastest way to decide whether a 5-minute TikTok is worth watching in full.",
+      "body": "Each line carries its start time, so you can jump back to the moment in the video or drop the file into an editor as captions. The key passages list the sentences that carry most of the video's content, which is the fastest way to decide whether a 5-minute TikTok is worth watching in full. You can copy the text or download it as TXT, SRT or VTT; [which format to take](/tiktok-video-to-text/#export) is explained there.",
       "id": "read-a-script",
       "title": "Read it instead of watching"
     },
@@ -84,80 +84,22 @@
       "title": "What a transcript looks like"
     },
     {
-      "body": "Most people arrive with a video they have already seen once and need as text: to quote, to caption, to search or to translate.",
-      "id": "who-its-for",
-      "items": [
-        "Students and researchers quoting a creator's argument without rewatching it",
-        "Editors and social teams who need captions, a script or a translation source",
-        "Writers saving an interview or explainer as searchable text",
-        "Viewers who read faster than a video talks, or who watch without sound"
-      ],
-      "title": "Who uses it"
-    },
-    {
-      "body": "The speech model is Whisper tiny, the smallest open model from the Whisper family, running at full precision in your browser. On clear speech it gets most words right; the errors it makes are near-sounding words and lost punctuation, not invented sentences.",
-      "id": "accuracy",
-      "items": [
-        "Clear voice-over and talking-head speech: usually a word or two wrong per minute",
-        "Heavy music, shouting or several people at once: expect more errors, sometimes a dropped line",
-        "Names, slang and brand words are the most often miswritten; check them against the video",
-        "English is the language it is set to; other languages come out poorly"
-      ],
+      "body": "The speech model is Whisper tiny, the smallest open model from the Whisper family, running at full precision in your browser. On clear speech it gets most words right; the errors it makes are near-sounding words and lost punctuation, not invented sentences. Heavy music or several voices at once bring more errors, and names and slang are the most often miswritten. What to expect from each kind of speech is in [how transcripts are made](/methodology/).",
       "title": "How accurate the words are"
-    },
-    {
-      "body": "TXT is the plain words, one line per caption segment with its time. SRT and VTT carry the same segments with start and end times in the two caption formats every editor and player reads. All three are plain text and open in anything.",
-      "id": "formats",
-      "table": {
-        "caption": "Export formats and what each one is for",
-        "columns": [
-          "Format",
-          "What it is",
-          "Use it for"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "TXT",
-              "Plain text, one line per spoken segment with its time",
-              "Notes, quotes, and pasting into a document or a chat"
-            ],
-            "recordKey": "format-txt"
-          },
-          {
-            "cells": [
-              "SRT",
-              "Timed lines in the caption format most editors accept",
-              "Adding the words to a video in an editing program"
-            ],
-            "recordKey": "format-srt"
-          },
-          {
-            "cells": [
-              "VTT",
-              "Timed lines in the format web video players use",
-              "Showing captions on a web page"
-            ],
-            "recordKey": "format-vtt"
-          }
-        ]
-      },
-      "title": "The file you take with you"
     },
     {
       "body": "A free, in-browser tool has edges. These are the ones you will meet.",
       "id": "limitations",
       "items": [
-        "It cannot open a TikTok link: save the video from the TikTok app (Share, then Save video) and choose the file",
+        "It cannot open a TikTok link: it takes the saved video file, as in step one above",
         "It does not tell speakers apart or label who said what",
         "It does not translate: the transcript is in the language spoken",
-        "Videos over 10 minutes or 1 GB are refused with a message, not cut",
         "Music-only sections come out as nothing or as a few wrong words"
       ],
       "title": "What it can't do"
     },
     {
-      "body": "The free tool is everything on this page. A paid plan adds longer files, more accurate models and cloud processing when your own device is slow; plans are not on sale at the moment. See the [pricing page](/pricing/) for what each plan holds. For one saved clip you only need [TikTok video to text](/tiktok-video-to-text/).",
+      "body": "The free tool is everything on this page, and plans are not on sale at the moment. Longer files, more accurate models and cloud processing when your own device is slow are what a plan adds; the [pricing page](/pricing/) says what each one holds. For one saved clip you only need [TikTok video to text](/tiktok-video-to-text/).",
       "id": "paid",
       "title": "When a paid plan is worth it"
     },
@@ -169,7 +111,7 @@
   ],
   "faq": [
     {
-      "answer": "Yes. Every run is free and there is no sign-up, no watermark and no daily count. Each video can be up to 10 minutes long and 1 GB in size.",
+      "answer": "Yes. Every run is free and there is no sign-up, no watermark and no daily count.",
       "question": "Is Tiktok Transcript free?"
     },
     {
@@ -177,11 +119,7 @@
       "question": "Do I need to upload my video to a server?"
     },
     {
-      "answer": "Not yet. Save the video from the TikTok app (Share, then Save video) and choose the saved file here.",
-      "question": "Can I paste a TikTok link?"
-    },
-    {
-      "answer": "MP4, MOV, M4V, WebM, MKV, AVI, MP3, WAV, M4A, AAC, FLAC and OGG, up to 10 minutes and 1 GB.",
+      "answer": "MP4, MOV, M4V, WebM, MKV, AVI, MP3, WAV, M4A, AAC, FLAC and OGG.",
       "question": "What file types can I use?"
     },
     {
@@ -193,20 +131,12 @@
       "question": "Which languages does it support?"
     },
     {
-      "answer": "On clear talking-head speech most words are right. Names, slang and heavy background music cause errors, so check anything you plan to quote.",
-      "question": "How accurate is the transcript?"
-    },
-    {
       "answer": "Yes, as TXT, SRT or VTT. SRT and VTT keep the timings for captions; TXT is the plain lines with their start times.",
       "question": "Can I download the transcript?"
     },
     {
       "answer": "Yes. It runs in the browser on Android and iPhone, though a long video takes longer there than on a laptop.",
       "question": "Does it work on a phone?"
-    },
-    {
-      "answer": "No. Nothing is uploaded, and the transcript disappears when you close or reload the page unless you download it.",
-      "question": "Are my videos stored?"
     }
   ],
   "schema": {
