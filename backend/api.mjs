@@ -1,5 +1,5 @@
 // The site's own API routes, imported by worker.mjs. Every route answers
-import { handleEvents } from "./events.mjs";
+import { handleEvents, handleResultsCount } from "./events.mjs";
 // honestly when the owner has not connected its service yet.
 const json = (body, status = 200, headers = {}) =>
   new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", ...headers } });
@@ -298,6 +298,7 @@ export async function handleApi(request, env) {
   if (p.startsWith("/api/pay/")) return handlePay(request, env, url);
   if (p.startsWith("/api/transcribe")) return handleTranscribe(request, env, url);
   if (p === "/api/_site/events") return handleEvents(request, env);
+  if (p === "/api/_site/results-count") return handleResultsCount(request, env);
   if (p === "/api/_site/contact") return handleContact(request, env);
   return null;
 }

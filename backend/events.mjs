@@ -94,3 +94,17 @@ export async function handleEvents(request, env) {
   }
   return new Response(null, { status: 204, headers: { "Cache-Control": "no-store" } });
 }
+
+/** The last 7 days' real results: rows of the "result" event the task observer posts when a transcript finishes. No database (or a failed read) answers null, which the page shows as "No results counted yet", never a number. */
+export async function handleResultsCount(request, env) {
+  if (request.method !== "GET") return json(405, { error: "method_not_allowed" });
+  if (!env.DB) return new Response(JSON.stringify({ last7Days: null }), { headers: { "content-type": "application/json" } });
+  try {
+    const since = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
+    const row = await env.DB.prepare("SELECT COUNT(*) AS n FROM shipsite_events WHERE name = 'result' AND occurred_at >= ?1").bind(since).first("n");
+    return new Response(JSON.stringify({ last7Days: Number(row) || 0 }), { headers: { "content-type": "application/json", "Cache-Control": "public, max-age=300" } });
+  } catch (e) {
+    console.warn(`results-count-unavailable: ${e?.message ?? e}`);
+    return new Response(JSON.stringify({ last7Days: null }), { headers: { "content-type": "application/json" } });
+  }
+}

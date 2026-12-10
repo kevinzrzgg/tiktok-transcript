@@ -99,3 +99,5 @@
   .contact-form { padding: 16px; }
   .page-close { padding: 20px 16px; }
 }
+.offer-notes { display: grid; gap: 8px; margin: 16px 0 24px; }
+.offer-note { margin: 0; max-width: 76ch; font-size: 15px; color: var(--color-muted); }

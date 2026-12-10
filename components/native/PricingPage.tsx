@@ -3,6 +3,7 @@ import config from "@/lib/site-config.json";
 import { Prose } from "@/components/site/Prose";
 import { PageIntro, DocBody, FaqList, BackToTool } from "@/components/site/DocPage";
 import { uiStringsFor } from "@/lib/ui-strings";
+import { OfferNote } from "@/components/OfferNote";
 
 const ui = uiStringsFor("en");
 
@@ -41,6 +42,7 @@ export default function PricingPage() {
         <div className="plan-grid plan-grid-yearly">
           {yearly.map(card)}
         </div>
+        <OfferNote />
       </section>
       <DocBody sections={rest} />
       {content.faq?.length ? <FaqList faq={content.faq} /> : null}

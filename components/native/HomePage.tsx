@@ -1,3 +1,4 @@
+import { OfferNote } from "@/components/OfferNote";
 import { Fragment, type ReactNode } from "react";
 import content from "@/content/home.json";
 import config from "@/lib/site-config.json";
@@ -46,6 +47,7 @@ function SectionBlock({ section, index }: { section: Section; index: number }) {
             ))}</ul>
           ) : null}
         </div>
+        {section.id === "paid" ? <OfferNote /> : null}
         {section.table ? (
           <div className="ss-table-wrap">
             <table className="ss-table">
