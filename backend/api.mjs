@@ -62,7 +62,10 @@ async function handleAuth(request, env, url) {
   if (!googleReady(env)) return json({ error: "google_auth_not_configured" }, 409);
   if (p === "/api/auth/google/start") {
     if (request.headers.get("Accept")?.includes("text/html")) {
+      // A state and a nonce tie the callback to this browser and to this one
+      // request; both come back on the cookie and must match.
       const state = id();
+      const nonce = id();
       const redirect = new URL("https://accounts.google.com/o/oauth2/v2/auth");
       redirect.search = new URLSearchParams({
         client_id: env.GOOGLE_CLIENT_ID,
@@ -70,21 +73,28 @@ async function handleAuth(request, env, url) {
         response_type: "code",
         scope: "openid email profile",
         state,
+        nonce,
         prompt: "select_account",
         login_hint: url.searchParams.get("hint") ?? "",
       }).toString();
       const next = url.searchParams.get("next") ?? "/";
-      const res = Response.redirect(redirect.toString(), 302);
-      res.headers.append("Set-Cookie", `tt_oauth=${state}.${encodeURIComponent(next)}; Path=/; Max-Age=600; HttpOnly; Secure; SameSite=Lax`);
-      return res;
+      // A redirect built by hand: Response.redirect() hands back a Response
+      // whose headers are immutable, so the cookie could never be set and the
+      // route threw on production (2026-12-10).
+      return new Response(null, {
+        status: 302,
+        headers: { Location: redirect.toString(), "Cache-Control": "no-store", "Set-Cookie": `tt_oauth=${state}.${nonce}.${encodeURIComponent(next)}; Path=/; Max-Age=600; HttpOnly; Secure; SameSite=Lax` },
+      });
     }
     return json({ error: "google_auth_not_configured" }, 409);
   }
   // callback
   const code = url.searchParams.get("code");
   const saved = /(?:^|;\s*)tt_oauth=([^;]+)/.exec(request.headers.get("Cookie") ?? "")?.[1];
-  const [state, next] = (saved ? decodeURIComponent(saved).split(".") : []);
-  if (!code || url.searchParams.get("state") !== state) return json({ error: "bad_state" }, 400);
+  // "<state>.<nonce>.<url-encoded next>": state and nonce never hold a dot.
+  const match = saved ? /^([^.]+)\.([^.]+)\.(.*)$/.exec(saved) : null;
+  const [state, nonce, next] = match ? [match[1], match[2], decodeURIComponent(match[3])] : [];
+  if (!code || !state || url.searchParams.get("state") !== state) return json({ error: "bad_state" }, 400);
   const tokenRes = await fetch("https://oauth2.googleapis.com/token", {
     method: "POST",
     headers: { "Content-Type": "application/x-www-form-urlencoded" },
@@ -93,6 +103,16 @@ async function handleAuth(request, env, url) {
   const tokens = await tokenRes.json();
   if (!tokens.id_token) return json({ error: "google_token_failed" }, 502);
   const claims = JSON.parse(atob(tokens.id_token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")));
+  // The id_token is read from Google's own token endpoint over TLS; its claims
+  // are checked before an account is opened on them.
+  const now = Math.floor(Date.now() / 1000);
+  if (
+    claims.iss !== "https://accounts.google.com/o/oauth2/v2/auth" && claims.iss !== "accounts.google.com"
+  ) return json({ error: "google_bad_issuer" }, 502);
+  if (claims.aud !== env.GOOGLE_CLIENT_ID) return json({ error: "google_bad_audience" }, 502);
+  if (typeof claims.exp !== "number" || claims.exp < now) return json({ error: "google_token_expired" }, 502);
+  if (claims.nonce !== nonce) return json({ error: "bad_nonce" }, 400);
+  if (typeof claims.sub !== "string" || !claims.sub || typeof claims.email !== "string" || !claims.email.includes("@")) return json({ error: "google_no_email" }, 502);
   const token = id();
   await env.DB.batch([
     env.DB.prepare("INSERT INTO accounts (id, email, google_sub) VALUES (?, ?, ?) ON CONFLICT(google_sub) DO UPDATE SET email = excluded.email")
@@ -101,10 +121,16 @@ async function handleAuth(request, env, url) {
       .bind(await hashToken(token), claims.sub),
     env.DB.prepare("UPDATE purchases SET account_id = ? WHERE email = ? AND account_id IS NULL").bind(claims.sub, claims.email),
   ]);
-  const res = Response.redirect(new URL(next, baseUrl(request, env)).toString(), 302);
-  res.headers.append("Set-Cookie", `${cookieName}=${token}; Path=/; Max-Age=2592000; HttpOnly; Secure; SameSite=Lax`);
-  res.headers.append("Set-Cookie", "tt_oauth=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax");
-  return res;
+  // Only a path on this site is followed after sign-in, never another host.
+  const dest = new URL(next.startsWith("/") && !next.startsWith("//") ? next : "/", baseUrl(request, env));
+  return new Response(null, {
+    status: 302,
+    headers: {
+      Location: dest.toString(),
+      "Cache-Control": "no-store",
+      "Set-Cookie": `${cookieName}=${token}; Path=/; Max-Age=2592000; HttpOnly; Secure; SameSite=Lax`,
+    },
+  });
 }
 
 // ----- payments (Stripe) -----
@@ -118,7 +144,19 @@ const safeParse = (s) => { try { return s ? JSON.parse(s) : null; } catch { retu
 const TIERS = {
   pro: { name: "Pro", amount: 9, period: "month", minutes: 200 },
   studio: { name: "Studio", amount: 19, period: "month", minutes: 600 },
+  "pro-annual": { name: "Pro (yearly)", amount: 90, period: "year", minutes: 200 },
+  "studio-annual": { name: "Studio (yearly)", amount: 190, period: "year", minutes: 600 },
+  // One-time pack: no renewal, its minutes never expire.
+  "pack-100": { name: "100 minutes", amount: 2.9, period: "once", minutes: 100, one_time: true },
 };
+// The intro offer: a first-time customer's first billing period at a lower price. The
+// coupon (one period, amount off the full price) is applied only to an account that has
+// never paid, so a buyer who cancels does not get it again.
+const INTRO = { pro: { amount: 1.2, label: "$1.20 for your first month, for new customers only" } };
+async function hasEverPaid(env, accountId) {
+  const row = await env.DB.prepare("SELECT id FROM purchases WHERE account_id = ? AND status != 'incomplete' LIMIT 1").bind(accountId).first();
+  return Boolean(row);
+}
 function stripeHeaders(cfg) {
   return { Authorization: `Bearer ${cfg.key}`, "Content-Type": "application/x-www-form-urlencoded" };
 }
@@ -127,7 +165,12 @@ async function handlePay(request, env, url) {
   const p = url.pathname;
   const wantsHtml = request.headers.get("Accept")?.includes("text/html");
   if (p === "/api/pay/plan") {
-    return json({ plans: Object.entries(TIERS).map(([id, t]) => ({ id, ...t })), free: { minutes: 10 }, mode: cfg.mode, public_sales: cfg.publicSales, offers: [] });
+    const prices = cfg.prices;
+    return json({
+      plans: Object.entries(TIERS).map(([id, t]) => ({ id, ...t, intro: INTRO[id]?.amount ?? null })),
+      free: { minutes: 10 }, mode: cfg.mode, public_sales: cfg.publicSales,
+      offers: Object.keys(INTRO).filter((id) => prices[id]).map((id) => ({ tier: id, ...INTRO[id] })),
+    });
   }
   if (p === "/api/pay/status") {
     return json({ keysBound: Boolean(cfg.key), mode: cfg.key ? (/^r?k_live_/.test(cfg.key) ? "live" : "test") : cfg.mode, project: env.SHIPSITE_PROJECT_ID ?? null, products: Object.fromEntries(Object.entries(cfg.prices).map(([tier, v]) => [tier, typeof v === "string" ? v : v?.price ?? v?.product])) });
@@ -178,16 +221,31 @@ async function handlePay(request, env, url) {
       if (wantsHtml) return Response.redirect(new URL(`/api/auth/google/start?next=${encodeURIComponent(url.pathname + url.search)}`, baseUrl(request, env)).toString(), 302);
       return json({ error: "sign_in_required" }, 401);
     }
-    const price = typeof cfg.prices[tier] === "string" ? cfg.prices[tier] : cfg.prices[tier]?.price;
+    const entry = cfg.prices[tier];
+    const price = typeof entry === "string" ? entry : entry?.price;
+    const introCoupon = typeof entry === "object" ? entry?.intro_coupon : null;
     if (!price) return json({ error: "price_missing", plan: tier }, 503);
+    const tierDef = TIERS[tier];
+    const oneTime = Boolean(tierDef.one_time);
+    const firstTime = !oneTime && Boolean(INTRO[tier]) && Boolean(introCoupon) && !(await hasEverPaid(env, account.id));
+    const form = {
+      mode: oneTime ? "payment" : "subscription", "line_items[0][price]": price, "line_items[0][quantity]": "1",
+      customer_email: account.email, success_url: `${baseUrl(request, env)}/api/pay/return?session_id={CHECKOUT_SESSION_ID}`, cancel_url: `${baseUrl(request, env)}/pricing/`,
+      "metadata[shipsite_project_id]": env.SHIPSITE_PROJECT_ID ?? "", "metadata[shipsite_tier_id]": tier, "metadata[shipsite_account_id]": account.id,
+      "metadata[shipsite_period]": tierDef.period, "metadata[shipsite_offer]": firstTime ? INTRO[tier].label : "",
+    };
+    if (oneTime) {
+      form["payment_intent_data[metadata][shipsite_tier_id]"] = tier;
+    } else {
+      form["subscription_data[metadata][shipsite_project_id]"] = env.SHIPSITE_PROJECT_ID ?? "";
+      form["subscription_data[metadata][shipsite_tier_id]"] = tier;
+      form["subscription_data[metadata][shipsite_account_id]"] = account.id;
+      form["subscription_data[metadata][shipsite_period]"] = tierDef.period;
+    }
+    if (firstTime) form["discounts[0][coupon]"] = introCoupon;
     const session = await fetch("https://api.stripe.com/v1/checkout/sessions", {
       method: "POST", headers: stripeHeaders(cfg),
-      body: new URLSearchParams({
-        mode: "subscription", "line_items[0][price]": price, "line_items[0][quantity]": "1",
-        "customer_email": account.email, success_url: `${baseUrl(request, env)}/api/pay/return?session_id={CHECKOUT_SESSION_ID}`, cancel_url: `${baseUrl(request, env)}/pricing/`,
-        "metadata[shipsite_project_id]": env.SHIPSITE_PROJECT_ID ?? "", "metadata[shipsite_tier_id]": tier, "metadata[shipsite_account_id]": account.id,
-        "subscription_data[metadata][shipsite_project_id]": env.SHIPSITE_PROJECT_ID ?? "", "subscription_data[metadata][shipsite_tier_id]": tier, "subscription_data[metadata][shipsite_account_id]": account.id,
-      }),
+      body: new URLSearchParams(form),
     });
     const s = await session.json();
     if (!s.url) return json({ error: "checkout_failed", detail: s.error?.message ?? null }, 502);

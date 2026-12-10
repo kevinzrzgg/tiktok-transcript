@@ -73,6 +73,10 @@ const primary = {
   pricingFree: "Free",
   pricingPaused: "Paid plans are not open for purchase right now. The free tool on this site keeps working.",
   planComingSoon: "Coming soon",
+  planChoose: "Choose",
+  planChoosePack: "Buy 100 minutes",
+  planFree: "Start free",
+  planPopular: "Most popular",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;

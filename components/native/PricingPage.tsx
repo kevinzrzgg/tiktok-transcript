@@ -16,15 +16,27 @@ export default function PricingPage() {
   const yearly = tiers.filter((t) => /yearly/i.test(t.title));
   const rest = content.sections.filter((s) => s.id !== "plans");
   const sellable = config.publicSalesAllowed !== false;
+  // Tier ids are the pricing contract's; the Worker charges the price bound to each.
+  const tierIds: Record<string, string> = { Pro: "pro", "Pro (yearly)": "pro-annual", Studio: "studio", "Studio (yearly)": "studio-annual", "100 minutes": "pack-100" };
   const card = (t: { title: string; body: string }) => {
-    const id = t.title.toLowerCase().replace(/[^a-z]+/g, "-");
+    const isFree = /free/i.test(t.title);
+    const tier = tierIds[t.title];
     return (
-      <article className="plan-card" key={t.title} data-plan={t.title}>
+      <article className={"plan-card" + (tier === "pro" ? " plan-card-popular" : "")} key={t.title} data-plan={t.title}>
+        {tier === "pro" ? <p className="plan-popular">{ui.planPopular}</p> : null}
         <h3>{t.title}</h3>
         <p>
           <Prose text={t.body} />
         </p>
-        {!/free/i.test(t.title) && !sellable ? <p className="plan-paused">{ui.planComingSoon}</p> : null}
+        {isFree ? (
+          <a className="plan-cta" href="/">{ui.planFree}</a>
+        ) : !sellable || !tier ? (
+          <p className="plan-paused">{ui.planComingSoon}</p>
+        ) : (
+          <a className="plan-cta" data-shipsite-checkout href={`/api/pay/checkout?plan=${tier}`}>
+            {tier === "pack-100" ? ui.planChoosePack : `${ui.planChoose} ${t.title.replace(/ \(yearly\)/, "")}`}
+          </a>
+        )}
       </article>
     );
   };

@@ -2,11 +2,12 @@
 
 import { useState } from "react";
 import { uiStringsFor } from "@/lib/ui-strings";
+import { AccountArea } from "@/components/AccountArea";
 
 const ui = uiStringsFor("en");
 
 /** The phone menu: one button opening one drawer with the nav links. */
-export default function SiteMenu({ links, current, account }: { links: { label: string; href: string }[]; current: string; account?: boolean }) {
+export default function SiteMenu({ links, current }: { links: { label: string; href: string }[]; current: string }) {
   const [open, setOpen] = useState(false);
   return (
     <div className="ss-menu">
@@ -26,6 +27,7 @@ export default function SiteMenu({ links, current, account }: { links: { label: 
               <a key={link.href} href={link.href} aria-current={link.href === current || (link.href !== "/" && current.startsWith(link.href)) ? "page" : undefined}>{link.label}</a>
             ))}
           </nav>
+          <AccountArea layout="list" />
         </div>
       ) : null}
     </div>

@@ -1011,9 +1011,9 @@
       "file-transform"
     ],
     "requiresAuth": true,
-    "requiresBilling": false
+    "requiresBilling": true
   },
-  "publicSalesAllowed": false,
+  "publicSalesAllowed": true,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1376,12 +1376,6 @@
   "footerNote": "Tiktok Transcript is an independent site, not affiliated with TikTok. Transcripts of casual speech are not letter-perfect: check quotes against the video. Contact: support@tiktoktranscript.com",
   "contactEmail": "hello@tiktok-transcript.com",
   "attribution": false,
-  "freeFirstLaunch": {
-    "reason": "accounts_missing",
-    "deferred": [
-      "google_sign_in"
-    ]
-  },
   "analyticsTags": {
     "ga4": "G-WLQLPJ1Y9W",
     "clarity": "zqfp056sxw",
