@@ -4,42 +4,88 @@ import { Prose } from "@/components/site/Prose";
 import { PageIntro, DocBody, FaqList, BackToTool } from "@/components/site/DocPage";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { OfferNote } from "@/components/OfferNote";
+import PlanSizes, { type PlanSizeRow } from "@/components/native/PlanSizes";
 
 const ui = uiStringsFor("en");
+const fill = (t: string, values: Record<string, string>) =>
+  t.replace(/\{(\w+)\}/g, (_, k: string) => values[k] ?? "");
 
-// Tier cards from the plans section: Free beside Pro and Studio, yearly under each.
+// Tier cards from the plans section: Free beside Pro, Studio and the pack;
+// each paid column lists its sizes as rows and keeps one buy button.
 export default function PricingPage() {
   const plans = content.sections.find((s) => s.id === "plans");
   const tiers = plans?.items ?? [];
   const free = tiers.filter((t) => /free/i.test(t.title));
-  const monthly = tiers.filter((t) => !/free|yearly/i.test(t.title));
-  const yearly = tiers.filter((t) => /yearly/i.test(t.title));
   const rest = content.sections.filter((s) => s.id !== "plans");
   const sellable = config.publicSalesAllowed !== false;
-  // Tier ids are the pricing contract's; the Worker charges the price bound to each.
-  const tierIds: Record<string, string> = { Pro: "pro", "Pro (yearly)": "pro-annual", Studio: "studio", "Studio (yearly)": "studio-annual", "100 minutes": "pack-100" };
-  const card = (t: { title: string; body: string }) => {
-    const isFree = /free/i.test(t.title);
-    const tier = tierIds[t.title];
-    return (
-      <article className={"plan-card" + (tier === "pro" ? " plan-card-popular" : "")} key={t.title} data-plan={t.title}>
-        {tier === "pro" ? <p className="plan-popular">{ui.planPopular}</p> : null}
-        <h3>{t.title}</h3>
-        <p>
-          <Prose text={t.body} />
-        </p>
-        {isFree ? (
-          <a className="plan-cta" href="/">{ui.planFree}</a>
-        ) : !sellable || !tier ? (
-          <p className="plan-paused">{ui.planComingSoon}</p>
-        ) : (
-          <a className="plan-cta" data-shipsite-checkout href={`/api/pay/checkout?plan=${tier}`}>
-            {tier === "pack-100" ? ui.planChoosePack : `${ui.planChoose} ${t.title.replace(/ \(yearly\)/, "")}`}
-          </a>
-        )}
-      </article>
-    );
-  };
+  const bodyFor = (title: string) => tiers.find((t) => t.title === title)?.body;
+  const minutes = (n: number) =>
+    fill(ui.planMinutesMonth, { minutes: String(n) });
+  const perMinute = (price: string) => fill(ui.planPerMinute, { price });
+
+  // Column data: each row's note is the frozen plan copy it describes.
+  const columns: { title: string; buy: string; popular?: boolean; rows: PlanSizeRow[] }[] = [
+    {
+      title: "Pro",
+      buy: `${ui.planChoose} Pro`,
+      popular: true,
+      rows: [
+        {
+          tier: "pro",
+          label: ui.planMonthly,
+          minutes: minutes(200),
+          price: "$9 a month",
+          perMinute: perMinute("$0.045"),
+          note: bodyFor("Pro"),
+        },
+        {
+          tier: "pro-annual",
+          label: ui.planYearly,
+          minutes: minutes(200),
+          price: "$7.50 a month, billed $90 a year",
+          perMinute: perMinute("$0.0375"),
+          note: bodyFor("Pro (yearly)"),
+        },
+      ],
+    },
+    {
+      title: "Studio",
+      buy: `${ui.planChoose} Studio`,
+      rows: [
+        {
+          tier: "studio",
+          label: ui.planMonthly,
+          minutes: minutes(600),
+          price: "$19 a month",
+          perMinute: perMinute("$0.032"),
+          note: bodyFor("Studio"),
+        },
+        {
+          tier: "studio-annual",
+          label: ui.planYearly,
+          minutes: minutes(600),
+          price: "$15.83 a month, billed $190 a year",
+          perMinute: perMinute("$0.026"),
+          note: bodyFor("Studio (yearly)"),
+        },
+      ],
+    },
+    {
+      title: "100 minutes",
+      buy: ui.planChoosePack,
+      rows: [
+        {
+          tier: "pack-100",
+          label: ui.planOnce,
+          minutes: fill(ui.planMinutesOnce, { minutes: "100" }),
+          price: "$2.90 once",
+          perMinute: perMinute("$0.029"),
+          note: bodyFor("100 minutes"),
+        },
+      ],
+    },
+  ];
+
   return (
     <div className="page pricing-page">
       <PageIntro content={content} />
@@ -47,12 +93,30 @@ export default function PricingPage() {
         <h2 id="plans-h">{plans?.title ?? "Plans"}</h2>
         {plans?.body ? <p className="plans-lede"><Prose text={plans.body} /></p> : null}
         {!sellable ? <p className="plans-paused">{ui.pricingPaused}</p> : null}
-        <div className="plan-grid">
-          {free.map(card)}
-          {monthly.map(card)}
-        </div>
-        <div className="plan-grid plan-grid-yearly">
-          {yearly.map(card)}
+        <div className="plan-grid plan-grid-paid">
+          {free.map((t) => (
+            <article className="plan-card" key={t.title} data-plan={t.title}>
+              <h3>{t.title}</h3>
+              <p>
+                <Prose text={t.body} />
+              </p>
+              <a className="plan-cta" href="/">{ui.planFree}</a>
+            </article>
+          ))}
+          {sellable
+            ? columns.map((c) => (
+                <article className={"plan-card" + (c.popular ? " plan-card-popular" : "")} key={c.title} data-plan={c.title}>
+                  {c.popular ? <p className="plan-popular">{ui.planPopular}</p> : null}
+                  <h3>{c.title}</h3>
+                  <PlanSizes rows={c.rows} buyLabel={c.buy} groupLabel={`${c.title} sizes`} name={`plan-size-${c.title}`.replace(/\s+/g, "-").toLowerCase()} />
+                </article>
+              ))
+            : columns.map((c) => (
+                <article className="plan-card" key={c.title} data-plan={c.title}>
+                  <h3>{c.title}</h3>
+                  <p className="plan-paused">{ui.planComingSoon}</p>
+                </article>
+              ))}
         </div>
         <OfferNote />
         <p className="manage-note">
@@ -61,7 +125,7 @@ export default function PricingPage() {
       </section>
       <DocBody sections={rest} />
       {content.faq?.length ? <FaqList faq={content.faq} /> : null}
-      <BackToTool>{ui.closingAction}</BackToTool>
+      <BackToTool href="/#tool">{ui.closingAction}</BackToTool>
     </div>
   );
 }

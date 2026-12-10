@@ -1,0 +1,62 @@
+"use client";
+
+import { useState } from "react";
+
+/** One size a tier is sold in: its tier id, the label a visitor picks by,
+ * the minutes, the price and the price a video minute. */
+export type PlanSizeRow = {
+  tier: string;
+  label: string;
+  minutes: string;
+  price: string;
+  perMinute: string;
+  note?: string;
+};
+
+/** A column's sizes as a vertical list of radios, with one buy button that
+ * follows the row the visitor picked. */
+export default function PlanSizes({
+  rows,
+  buyLabel,
+  groupLabel,
+  name,
+}: {
+  rows: PlanSizeRow[];
+  buyLabel: string;
+  groupLabel: string;
+  name: string;
+}) {
+  const [selected, setSelected] = useState(rows[0]?.tier ?? "");
+  return (
+    <div className="plan-sizes">
+      <ul className="plan-size-list" role="radiogroup" aria-label={groupLabel}>
+        {rows.map((r) => (
+          <li key={r.tier} className="plan-size-item">
+            <label className={"plan-size-row" + (selected === r.tier ? " plan-size-selected" : "")}>
+              <input
+                type="radio"
+                name={name}
+                value={r.tier}
+                checked={selected === r.tier}
+                onChange={() => setSelected(r.tier)}
+                data-shipsite-plan-option
+                data-product={r.tier}
+              />
+              <span className="plan-size-main">
+                <strong>{r.label}</strong>
+                <span>{r.minutes}</span>
+                <span>
+                  {r.price} · {r.perMinute}
+                </span>
+              </span>
+              {r.note ? <span className="plan-size-note">{r.note}</span> : null}
+            </label>
+          </li>
+        ))}
+      </ul>
+      <a className="plan-cta" data-shipsite-checkout href={`/api/pay/checkout?plan=${selected}`}>
+        {buyLabel}
+      </a>
+    </div>
+  );
+}

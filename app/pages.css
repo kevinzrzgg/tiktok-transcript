@@ -108,3 +108,12 @@
 }
 .offer-notes { display: grid; gap: 8px; margin: 16px 0 24px; }
 .offer-note { margin: 0; max-width: 76ch; font-size: 15px; color: var(--color-muted); }
+
+/* pricing: per-plan size rows (one selected row, one buy button per column) */
+.plan-sizes { display: flex; flex-direction: column; gap: var(--space-3, 12px); }
+.plan-size-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.plan-size-row { display: grid; grid-template-columns: auto 1fr; gap: 6px 10px; align-items: start; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
+.plan-size-row.is-selected { border-color: var(--accent); background: var(--surface-alt); }
+.plan-size-main { display: flex; flex-direction: column; gap: 2px; }
+.plan-size-note { grid-column: 2; font-size: 0.875rem; color: #5a5538; }
+.page-close-line { margin: 0 0 12px; }

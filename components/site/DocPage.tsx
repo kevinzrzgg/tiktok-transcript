@@ -61,10 +61,11 @@ export function FaqList({ faq }: { faq: { question: string; answer: string }[] }
   );
 }
 
-export function BackToTool({ children }: { children: ReactNode }) {
+export function BackToTool({ children, line, href = "#tool" }: { children: ReactNode; line?: ReactNode; href?: string }) {
   return (
     <section className="page-close">
-      <a className="btn btn-primary" href="#transcribe">
+      {line ? <p className="page-close-line">{line}</p> : null}
+      <a className="btn btn-primary" href={href}>
         {children}
       </a>
     </section>
