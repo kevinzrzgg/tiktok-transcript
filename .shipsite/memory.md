@@ -17,6 +17,7 @@ _(none yet)_
 _(none yet)_
 
 ## Open issues
+- 2026-12-10 · QA keeps finding: commerce:site-payment-redirect: the site's checkout went to chromewebdata (chrome-error://chromewebdata/), which is not a payment provider's hosted checkout: GET /api/pay/checkout must send the buyer to — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_ca0a8fd9-b05-infra-qa)
 - 2026-12-10 · /api/pay/status answered mode "test" on production with a live key bound because the mode regex was /^r?k_live_/, which no Stripe key matches; fixed to /^(sk|rk)_live_/. Live keys, prices, coupon and webhook were already — why: Repeated secret puts changed nothing on 2026-12-10; the defect was in backend/api.mjs, not in the secrets. (from run_a74afc90-f02)
 - 2026-12-10 · Live payments on production: PAYMENT_SECRET_KEY (live key), PAYMENT_PROVIDER and PAYMENT_WEBHOOK_SECRET are on the production Worker, 5 live prices and one live webhook exist, yet https://tiktok-transcript.com/api/pay/st — why: Repeated secret puts reported success with no new deployment; status unchanged, so the domain is probably not serving the Worker version carrying the live key, or the live key is not what the Worker reads. Next step: find which script/version tiktok-transcript (from run_581a50d9-7d4)
 

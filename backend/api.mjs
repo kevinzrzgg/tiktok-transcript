@@ -50,7 +50,10 @@ function googleReady(env) {
   return Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET);
 }
 function baseUrl(request, env) {
-  return env.NEXT_PUBLIC_SITE_URL || new URL(request.url).origin;
+  // The host the visitor is on is always reachable by that visitor. A configured
+  // site URL may be a host the visitor cannot resolve (e.g. an internal preview
+  // host), which strands the browser on chrome-error://chromewebdata.
+  return new URL(request.url).origin;
 }
 
 async function handleAuth(request, env, url) {
