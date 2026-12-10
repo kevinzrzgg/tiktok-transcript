@@ -1,0 +1,129 @@
+{
+  "title": "How to Get a TikTok Transcript: Step-by-Step (Free)",
+  "description": "Get a transcript from any TikTok video: save the video, upload it to the free tool, get timestamped text you can copy or export as TXT, SRT or VTT.",
+  "h1": "How to get a TikTok transcript",
+  "heroText": "The fastest way is to save the TikTok video to your device, then upload the file to the free tool on the home page. It transcribes the video entirely in your own browser, with no account needed, and hands you timestamped text you can copy or export.",
+  "ctas": [
+    {
+      "label": "Open the free tool",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "TikTok video to text",
+      "href": "/tiktok-video-to-text/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "steps",
+      "title": "Step by step: save, upload, transcribe",
+      "body": "Four steps take you from a video in your feed to a transcript in your hand. Nothing is installed and nothing is uploaded to a server on the free path.",
+      "items": [
+        {
+          "title": "1. Save the video to your device",
+          "body": "In the TikTok app, open the video, tap the share arrow and choose Save video. On the web, the same option sits in the share menu on the video's page. The file lands in your camera roll or downloads folder. If the creator has disabled saving, see the other routes below."
+        },
+        {
+          "title": "2. Upload the file to the tool",
+          "body": "Open the free tool on the home page, drop the saved file onto the upload area or tap to pick it from your device. No account is needed, and on the free tier the file never leaves your device: transcription runs in the browser itself."
+        },
+        {
+          "title": "3. Wait for the progress bar",
+          "body": "The free tier runs an on-device model, so the wait depends on your device and the video's length. The progress bar shows how far along it is and the page stays usable while it works."
+        },
+        {
+          "title": "4. Copy or export the transcript",
+          "body": "When the bar finishes, the timestamped text appears on screen. Copy it straight from the page, use the copy-for-AI button, or export it as a file — the formats are covered below."
+        }
+      ]
+    },
+    {
+      "id": "why-upload",
+      "title": "Why upload instead of pasting a link",
+      "body": "Link-based transcript tools ask you to tap Share in the TikTok app, choose Copy link (sometimes shown as a short link), and paste it into their site. Their servers then fetch the video from TikTok's servers — which only works for public videos, and which is exactly what TikTok's terms restrict third parties from doing. The upload route here is different: it works from your own saved copy of the video, so there is nothing to fetch and nothing to get blocked. If your starting point is a local file, the [TikTok video to text](/tiktok-video-to-text/) page walks through that flow directly."
+    },
+    {
+      "id": "no-captions",
+      "title": "The other ways and their limits",
+      "body": "Before upload tools, people got TikTok text by three other routes. Each has a hard limit.",
+      "items": [
+        {
+          "title": "TikTok's built-in auto captions",
+          "body": "These only appear on videos whose creator turned captions on, and when they do appear they cannot be exported or copied cleanly. For a video with captions off, there is nothing to read."
+        },
+        {
+          "title": "Typing it out by hand",
+          "body": "Playing the video and typing what you hear works on anything, but it is slow: a minute of speech takes several minutes to transcribe, and rewinding to catch a phrase doubles it."
+        },
+        {
+          "title": "Pasting a link into a third-party tool",
+          "body": "This fails on private videos, and even on public ones it depends on the tool's servers being able to reach TikTok — a route the platform does not authorize. Uploading your own saved copy has no such dependency."
+        }
+      ]
+    },
+    {
+      "id": "formats",
+      "title": "What you get: formats and copy buttons",
+      "body": "The transcript arrives with timestamps on every line. A copy button puts the plain text on your clipboard, and a copy-for-AI button formats the text so you can paste it straight into an assistant such as ChatGPT and ask questions about it. For files, three exports are available: TXT for the plain text, SRT for subtitle use, and VTT for web captions. If your source is a video file on your computer or phone rather than one you just saved from the app, the [TikTok video to text](/tiktok-video-to-text/) page covers that flow."
+    },
+    {
+      "id": "uses",
+      "title": "What the transcript is used for",
+      "body": "A timestamped transcript turns a video into material you can work with.",
+      "items": [
+        {
+          "title": "Repurposing scripts",
+          "body": "Take the spoken structure of a video and rewrite it for your own post or script."
+        },
+        {
+          "title": "Studying viral videos",
+          "body": "Read the hook, the pacing and the call to action line by line instead of scrubbing through the video."
+        },
+        {
+          "title": "Subtitles",
+          "body": "The SRT and VTT exports drop straight into subtitle workflows."
+        },
+        {
+          "title": "SEO notes",
+          "body": "Scan the spoken keywords and phrases for your own content planning."
+        },
+        {
+          "title": "Translation",
+          "body": "Clean text is far easier to run through a translator than speech."
+        }
+      ]
+    },
+    {
+      "id": "about",
+      "title": "About the tool on this site",
+      "body": "Tiktok Transcript is a web tool that turns a saved TikTok video into timestamped text in one screen. On the free tier, transcription runs entirely on your own device with an on-device model, so the video never leaves it and no sign-in is needed. Cloud transcription is the paid option: it sends the audio to a stronger model for faster, more accurate results on longer videos. Plan details are on the [pricing page](/pricing/)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I transcribe a private TikTok video?",
+      "answer": "No, and no tool can reach it via a link either, since private videos are not fetchable from outside your account. If you can view and save the video on your own device, you can upload that file instead."
+    },
+    {
+      "question": "Do I need an account?",
+      "answer": "No, not for free use. You can upload and transcribe on your device without signing in; an account only comes with a paid plan."
+    },
+    {
+      "question": "Which languages are supported?",
+      "answer": "The tool has a language selector, so you pick the language of the video's speech before transcribing. English content is what the tool is built and tuned for."
+    },
+    {
+      "question": "Is it legal to transcribe someone else's video?",
+      "answer": "For personal reference — studying a script, quoting a line, making notes — it is fine. The video and its content stay the creator's, so do not republish their footage or pass their words off as yours."
+    },
+    {
+      "question": "Does the tool store my video?",
+      "answer": "No. On the free tier the video never leaves your device, so there is nothing to store. The site does not keep visitor uploads."
+    },
+    {
+      "question": "Why not just use TikTok's own captions?",
+      "answer": "They only exist on videos where the creator turned them on, and they cannot be exported. A transcript from the tool is complete, timestamped and exportable as TXT, SRT or VTT."
+    }
+  ]
+}

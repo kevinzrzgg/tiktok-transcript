@@ -279,6 +279,17 @@
       "navLabel": "Video to text",
       "lastModified": "2026-12-09",
       "canonical": "/tiktok-video-to-text/"
+    },
+    {
+      "path": "/how-to-get-tiktok-transcript/",
+      "contentKey": "how-to-get-tiktok-transcript",
+      "role": "guide",
+      "title": "How to Get a TikTok Transcript: Step-by-Step (Free)",
+      "description": "Get a transcript from any TikTok video: save the video, upload it to the free tool, get timestamped text you can copy or export as TXT, SRT or VTT.",
+      "index": true,
+      "navLabel": "How to get a transcript",
+      "lastModified": "2026-12-10",
+      "canonical": "/how-to-get-tiktok-transcript/"
     }
   ],
   "nav": [
@@ -293,6 +304,10 @@
     {
       "label": "Video to text",
       "href": "/tiktok-video-to-text/"
+    },
+    {
+      "label": "How to get a transcript",
+      "href": "/how-to-get-tiktok-transcript/"
     }
   ],
   "navGroups": [],
@@ -1312,6 +1327,10 @@
         {
           "label": "Video to text",
           "href": "/tiktok-video-to-text/"
+        },
+        {
+          "label": "How to get a transcript",
+          "href": "/how-to-get-tiktok-transcript/"
         }
       ]
     },

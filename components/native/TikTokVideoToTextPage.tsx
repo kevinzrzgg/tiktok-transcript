@@ -10,7 +10,7 @@ import { uiStringsFor } from "@/lib/ui-strings";
 const ui = uiStringsFor("en");
 
 // Neighbours the reader needs next: labels come from the routes' own nav copy.
-const related = ["/", "/pricing/", "/methodology/"]
+const related = ["/", "/how-to-get-tiktok-transcript/", "/pricing/", "/methodology/"]
   .map((href) => ({ href, route: (config as SiteConfig).routes.find((r) => r.path === href) }))
   .filter((r) => r.route);
 

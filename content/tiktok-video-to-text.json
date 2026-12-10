@@ -23,7 +23,7 @@
     {
       "id": "how-it-works",
       "title": "How it works",
-      "body": "There is no link-pasting here and no downloading of videos: TikTok's own app does the saving, and this site does the reading. First, save the video from TikTok to your device the way the app allows. Then upload that file to the tool on this page. The speech model runs entirely in your browser, so your video is never uploaded to any server — the audio is processed on your own device and the text appears below the upload as soon as the run finishes. From there you read it on screen, search for a phrase, or copy the whole thing. No account is created and nothing is stored."
+      "body": "There is no link-pasting here and no downloading of videos: TikTok's own app does the saving, and this site does the reading. First, save the video from TikTok to your device the way the app allows. Then upload that file to the tool on this page. The speech model runs entirely in your browser, so your video is never uploaded to any server — the audio is processed on your own device and the text appears below the upload as soon as the run finishes. From there you read it on screen, search for a phrase, or copy the whole thing. No account is created and nothing is stored. New to saving a clip from the app? The [guide to getting a TikTok transcript](/how-to-get-tiktok-transcript/) walks through each step."
     },
     {
       "id": "limits",
