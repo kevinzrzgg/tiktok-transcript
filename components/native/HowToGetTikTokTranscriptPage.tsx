@@ -2,7 +2,10 @@ import content from "@/content/how-to-get-tiktok-transcript.json";
 import config from "@/lib/site-config.json";
 import type { SiteConfig } from "@/lib/site-config";
 import type { PageContent, PageSection } from "@/lib/content";
-import { PageIntro, DocBody, FaqList } from "@/components/site/DocPage";
+import { PageIntro, DocBody, FaqList, BackToTool } from "@/components/site/DocPage";
+import { uiStringsFor } from "@/lib/ui-strings";
+
+const ui = uiStringsFor("en");
 
 // Neighbours the reader needs next: labels come from the routes' own nav copy.
 const related = ["/", "/tiktok-video-to-text/", "/methodology/"]
@@ -18,6 +21,7 @@ export default function HowToGetTikTokTranscriptPage({ content: c }: { content?:
       <PageIntro content={page} />
       <DocBody sections={sections} />
       {page.faq?.length ? <FaqList faq={page.faq} /> : null}
+      <BackToTool line={ui.closingLineHome}>{ui.closingAction}</BackToTool>
       <nav className="ss-container" aria-label="Related pages">
         <ul className="tt-export">
           {related.map(({ href, route: r }) => (

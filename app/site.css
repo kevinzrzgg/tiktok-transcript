@@ -74,7 +74,7 @@ h1, h2 { text-wrap: balance; }
 .tt-btn-primary:hover { background: #33321f; }
 .tt-btn-primary:active { transform: translateY(2px); }
 .tt-btn:focus-visible, .tt-choose:focus-visible, .tt-play:focus-visible, .tt-time:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-.tt-btn-primary[aria-disabled="true"] { background: #cfc9a6; color: #5a5538; cursor: not-allowed; }
+.tt-btn-primary[aria-disabled="true"] { background: var(--accent); color: #a08c1e; cursor: not-allowed; }
 .tt-btn-quiet { background: var(--surface); color: var(--text); border: 2px solid var(--accent); }
 .tt-btn-quiet:hover { background: #f1eddc; }
 .tt-btn-quiet:active { transform: translateY(2px); }

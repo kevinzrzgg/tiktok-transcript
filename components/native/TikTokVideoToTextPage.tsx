@@ -2,7 +2,7 @@ import content from "@/content/tiktok-video-to-text.json";
 import config from "@/lib/site-config.json";
 import type { SiteConfig } from "@/lib/site-config";
 import type { PageContent } from "@/lib/content";
-import { PageIntro, DocBody, FaqList } from "@/components/site/DocPage";
+import { PageIntro, DocBody, FaqList, BackToTool } from "@/components/site/DocPage";
 import { SectionBody } from "@/components/site/Prose";
 import TranscriptTool from "./TranscriptTool.tsx";
 import { uiStringsFor } from "@/lib/ui-strings";
@@ -35,6 +35,7 @@ export default function TikTokVideoToTextPage({ content: c }: { content?: PageCo
       ) : null}
       <DocBody sections={rest} />
       {page.faq?.length ? <FaqList faq={page.faq} /> : null}
+      <BackToTool line={ui.closingLineOwn}>{ui.closingAction}</BackToTool>
       <nav className="ss-container" aria-label="Related pages">
         <ul className="tt-export">
           {related.map(({ href, route: r }) => (

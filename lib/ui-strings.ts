@@ -77,6 +77,14 @@ const primary = {
   planChoosePack: "Buy 100 minutes",
   planFree: "Start free",
   planPopular: "Most popular",
+  planMonthly: "Monthly",
+  planYearly: "Yearly",
+  planOnce: "One-time",
+  planMinutesMonth: "{minutes} cloud video minutes a month",
+  planMinutesOnce: "{minutes} cloud video minutes that never expire",
+  planPerMinute: "{price} a video minute",
+  closingLineOwn: "The tool above reads a saved clip on your own device: drop the file in and the words come back as text you can copy.",
+  closingLineHome: "The tool on the home page reads a saved clip on your own device: drop the file in and the words come back as text you can copy.",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;
