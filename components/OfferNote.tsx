@@ -9,7 +9,7 @@
 import { useEffect, useState } from "react";
 
 const REFUND_TEXT =
-  "Cancel any time: cancelling stops the next charge and keeps your minutes to the end of the period you paid for. Minutes already delivered are not refunded. A duplicate or mistaken charge, and a paid period in which the cloud transcript did not work at all, are refunded after review.";
+  "Minutes already delivered are not refunded. A duplicate or mistaken charge, and a paid period in which the cloud transcript did not work at all, are refunded after review.";
 
 const NONE = "No results counted yet";
 
