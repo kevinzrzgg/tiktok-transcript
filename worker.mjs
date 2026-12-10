@@ -4,7 +4,7 @@ import { handleApi } from "./backend/api.mjs";
 //                            enforced header still carries base-uri,
 //                            object-src, frame-src, frame-ancestors and
 //                            form-action on every response.
-//   "enforce"             -> script-src joins the enforced header, by an
+//    https://checkout.stripe.com"enforce"             -> script-src joins the enforced header, by an
 //                            explicit per-site decision.
 // The default used to be Content-Security-Policy-Report-Only with no report
 // endpoint: it enforced nothing, reported nowhere, and every browser logged a
