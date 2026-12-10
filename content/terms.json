@@ -30,7 +30,7 @@
         },
         {
           "title": "Paid plans",
-          "body": "A paid plan gives cloud video minutes for a set period. It renews until you cancel, and cancelling keeps your minutes to the end of the paid period. See [refunds and cancellations](/refunds/)."
+          "body": "A paid plan gives cloud video minutes for a set period. It renews until you cancel. To cancel, use the \"Manage or cancel your subscription\" link on the pricing page or in your account menu: it opens the billing portal on Stripe, where you cancel the subscription; cancelling keeps your minutes to the end of the paid period. See [refunds and cancellations](/refunds/)."
         },
         {
           "title": "Your account",

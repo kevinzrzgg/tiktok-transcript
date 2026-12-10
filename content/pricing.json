@@ -136,7 +136,7 @@
     },
     {
       "question": "How do I cancel?",
-      "answer": "Cancel from your account page at any time. Cancelling stops the next charge, and you keep your plan's minutes until the end of the period you already paid for. The steps are on the [refunds and cancellations page](/refunds/)."
+      "answer": "Open the billing portal: the \"Manage or cancel your subscription\" link on this page (also in your account menu) takes you to Stripe, where you cancel in two clicks. Cancelling stops the next charge, and you keep your plan's minutes until the end of the period you already paid for. The steps are on the [refunds and cancellations page](/refunds/)."
     },
     {
       "question": "Can I get a refund?",

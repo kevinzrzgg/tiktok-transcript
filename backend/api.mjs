@@ -18,7 +18,7 @@ function readCookie(request) {
 export async function currentAccount(request, env) {
   if (!env.DB || !readCookie(request)) return null;
   const row = await env.DB.prepare(
-    `SELECT a.id, a.email FROM sessions s JOIN accounts a ON a.id = s.account_id WHERE s.token_hash = ? AND s.expires_at > datetime('now')`
+    `SELECT a.id, a.email, a.provider_customer_id FROM sessions s JOIN accounts a ON a.id = s.account_id WHERE s.token_hash = ? AND s.expires_at > datetime('now')`
   ).bind(await hashToken(readCookie(request))).first();
   return row ?? null;
 }
@@ -52,7 +52,7 @@ async function handleAuth(request, env, url) {
     const account = await currentAccount(request, env);
     if (!account) return json({ signed_in: false, plan: "free" }, 401);
     const purchase = await activePurchase(env, account.id, account.email);
-    return json({ signed_in: true, email: account.email, plan: purchase?.plan ?? "free", period: purchase?.period ?? null });
+    return json({ signed_in: true, email: account.email, plan: purchase?.plan ?? "free", period: purchase?.period ?? null, subscription: Boolean(purchase && purchase.period !== "once") });
   }
   if (p === "/api/auth/logout") {
     const token = readCookie(request);
@@ -188,7 +188,31 @@ async function handlePay(request, env, url) {
     if (expect !== v1) return json({ error: "bad_signature" }, 400);
     const event = JSON.parse(raw);
     const obj = event.data?.object ?? {};
-    const meta = obj.metadata ?? obj.subscription_metadata ?? {};
+    const meta = { ...(obj?.metadata ?? {}) };
+    // A subscription's own events (renewed, cancelled at period end, deleted) carry its
+    // customer: the account is tied to that customer so the billing portal can open on it.
+    if (typeof obj.customer === "string" && meta.shipsite_account_id) {
+      await env.DB.prepare("UPDATE accounts SET provider_customer_id = ? WHERE id = ? AND provider_customer_id IS NULL").bind(obj.customer, meta.shipsite_account_id).run();
+    }
+    const subEvents = ["customer.subscription.created", "customer.subscription.updated", "customer.subscription.deleted"];
+    if (subEvents.includes(event.type)) {
+      const subTier = meta.shipsite_tier_id ?? Object.keys(cfg.prices).find((k) => JSON.stringify(obj.items?.data ?? []).includes(typeof cfg.prices[k] === "string" ? cfg.prices[k] : cfg.prices[k]?.price));
+      if (!subTier) return json({ received: true, unattributed: true });
+      const subStatus = obj.status === "canceled" ? "canceled" : ["active", "trialing", "past_due", "unpaid"].includes(obj.status) ? "active" : "active";
+      const endsAt = obj.cancel_at_period_end && obj.current_period_end ? new Date(obj.current_period_end * 1000).toISOString() : null;
+      if (subStatus === "canceled") {
+        await env.DB.prepare("UPDATE purchases SET status = 'canceled' WHERE provider_subscription = ?").bind(obj.id).run();
+        return json({ received: true, plan: subTier, status: "canceled" });
+      }
+      await env.DB.prepare(
+        `INSERT INTO purchases (id, account_id, email, plan, period, status, amount_usd, provider, provider_subscription, offer, started_at, ends_at)
+         VALUES (?, ?, ?, ?, ?, 'active', NULL, 'stripe', ?, NULL, datetime('now'), ?)
+         ON CONFLICT(id) DO UPDATE SET status = 'active', ends_at = excluded.ends_at`
+      ).bind(obj.id, meta.shipsite_account_id ?? null, null, subTier, meta.shipsite_period ?? "month", obj.id, endsAt).run();
+      const renewed = await env.DB.prepare("UPDATE purchases SET status = 'active', ends_at = ? WHERE provider_subscription = ? AND status != 'refunded'").bind(endsAt, obj.id).run();
+      void renewed;
+      return json({ received: true, plan: subTier });
+    }
     const tier = meta.shipsite_tier_id ?? Object.keys(cfg.prices).find((k) => JSON.stringify(obj).includes(typeof cfg.prices[k] === "string" ? cfg.prices[k] : cfg.prices[k]?.price));
     if (!tier) return json({ received: true, unattributed: true });
     const status = obj.status ?? "complete";
@@ -223,14 +247,27 @@ async function handlePay(request, env, url) {
     }
     const entry = cfg.prices[tier];
     const price = typeof entry === "string" ? entry : entry?.price;
-    const introCoupon = typeof entry === "object" ? entry?.intro_coupon : null;
     if (!price) return json({ error: "price_missing", plan: tier }, 503);
+    // The buyer gets a Stripe customer once, kept on the account: the subscription is
+    // attached to it and the billing portal (manage, cancel) opens on it.
+    let customer = account.provider_customer_id;
+    if (!customer) {
+      const c = await fetch("https://api.stripe.com/v1/customers", {
+        method: "POST", headers: stripeHeaders(cfg),
+        body: new URLSearchParams({ email: account.email, "metadata[shipsite_project_id]": env.SHIPSITE_PROJECT_ID ?? "", "metadata[shipsite_account_id]": account.id }),
+      });
+      const cj = await c.json();
+      if (!cj.id) return json({ error: "checkout_failed", detail: cj.error?.message ?? "customer_failed" }, 502);
+      customer = cj.id;
+      await env.DB.prepare("UPDATE accounts SET provider_customer_id = ? WHERE id = ?").bind(customer, account.id).run();
+    }
+    const introCoupon = typeof entry === "object" ? entry?.intro_coupon : null;
     const tierDef = TIERS[tier];
     const oneTime = Boolean(tierDef.one_time);
     const firstTime = !oneTime && Boolean(INTRO[tier]) && Boolean(introCoupon) && !(await hasEverPaid(env, account.id));
     const form = {
       mode: oneTime ? "payment" : "subscription", "line_items[0][price]": price, "line_items[0][quantity]": "1",
-      customer_email: account.email, success_url: `${baseUrl(request, env)}/api/pay/return?session_id={CHECKOUT_SESSION_ID}`, cancel_url: `${baseUrl(request, env)}/pricing/`,
+      customer, customer_email: account.email, success_url: `${baseUrl(request, env)}/api/pay/return?session_id={CHECKOUT_SESSION_ID}`, cancel_url: `${baseUrl(request, env)}/pricing/`,
       "metadata[shipsite_project_id]": env.SHIPSITE_PROJECT_ID ?? "", "metadata[shipsite_tier_id]": tier, "metadata[shipsite_account_id]": account.id,
       "metadata[shipsite_period]": tierDef.period, "metadata[shipsite_offer]": firstTime ? INTRO[tier].label : "",
     };
@@ -259,13 +296,21 @@ async function handlePay(request, env, url) {
   }
   if (p === "/api/pay/portal") {
     const account = await currentAccount(request, env);
-    if (!account) return json({ error: "sign_in_required" }, 401);
-    const sub = await env.DB.prepare("SELECT provider_customer_id FROM purchases WHERE account_id = ? AND status = 'active' ORDER BY started_at DESC LIMIT 1").bind(account.id).first();
-    if (!sub?.provider_customer_id) return json({ error: "no_subscription" }, 404);
-    const portal = await fetch("https://api.stripe.com/v1/billing_portal/sessions", { method: "POST", headers: stripeHeaders(cfg), body: new URLSearchParams({ customer: sub.provider_customer_id, return_url: `${baseUrl(request, env)}/pricing/` }) });
+    if (!account) {
+      if (wantsHtml) return Response.redirect(new URL(`/api/auth/google/start?next=${encodeURIComponent("/api/pay/portal")}`, baseUrl(request, env)).toString(), 302);
+      return json({ error: "sign_in_required" }, 401);
+    }
+    const subRow = await env.DB.prepare("SELECT provider_customer FROM purchases WHERE account_id = ? AND provider_customer IS NOT NULL ORDER BY started_at DESC LIMIT 1").bind(account.id).first().catch(() => null);
+    const customer = account.provider_customer_id ?? subRow?.provider_customer ?? null;
+    if (!customer) {
+      // Nobody to open the portal for: a browser goes back to the pricing page, which says so.
+      if (wantsHtml) return Response.redirect(new URL("/pricing/?no_subscription=1", baseUrl(request, env)).toString(), 302);
+      return json({ error: "no_subscription" }, 404);
+    }
+    const portal = await fetch("https://api.stripe.com/v1/billing_portal/sessions", { method: "POST", headers: stripeHeaders(cfg), body: new URLSearchParams({ customer, return_url: `${baseUrl(request, env)}/pricing/` }) });
     const s = await portal.json();
     if (!s.url) return json({ error: "portal_failed" }, 502);
-    return wantsHtml ? Response.redirect(s.url, 302) : json({ url: s.url });
+    return wantsHtml ? Response.redirect(s.url, 302) : json({ url: s.url, provider: "stripe" });
   }
   return json({ error: "not_found" }, 404);
 }

@@ -55,6 +55,9 @@ export default function PricingPage() {
           {yearly.map(card)}
         </div>
         <OfferNote />
+        <p className="manage-note">
+          Already subscribed? <a data-shipsite-billing-portal href="/api/pay/portal">Manage or cancel your subscription</a> (also in your account menu).
+        </p>
       </section>
       <DocBody sections={rest} />
       {content.faq?.length ? <FaqList faq={content.faq} /> : null}

@@ -64,3 +64,6 @@
   .ss-section-main .ss-cards-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 560px) { .ss-section-main .ss-cards-3 { grid-template-columns: minmax(0, 1fr); } }
+
+.manage-note { margin: 12px 0 0; font-size: 15px; }
+.manage-note a { font-weight: 600; text-decoration: underline; }
