@@ -173,7 +173,7 @@ async function handlePay(request, env, url) {
     });
   }
   if (p === "/api/pay/status") {
-    return json({ keysBound: Boolean(cfg.key), mode: cfg.key ? (/^r?k_live_/.test(cfg.key) ? "live" : "test") : cfg.mode, project: env.SHIPSITE_PROJECT_ID ?? null, products: Object.fromEntries(Object.entries(cfg.prices).map(([tier, v]) => [tier, typeof v === "string" ? v : v?.price ?? v?.product])) });
+    return json({ keysBound: Boolean(cfg.key), mode: cfg.key ? (/^(sk|rk)_live_/.test(cfg.key) ? "live" : "test") : cfg.mode, project: env.SHIPSITE_PROJECT_ID ?? null, products: Object.fromEntries(Object.entries(cfg.prices).map(([tier, v]) => [tier, typeof v === "string" ? v : v?.price ?? v?.product])) });
   }
   if (p === "/api/pay/webhook") {
     if (!cfg.key && !env.PAYMENT_WEBHOOK_SECRET) return json({ error: "payment_not_connected" }, 503);

@@ -17,7 +17,8 @@ _(none yet)_
 _(none yet)_
 
 ## Open issues
-_(none yet)_
+- 2026-12-10 · /api/pay/status answered mode "test" on production with a live key bound because the mode regex was /^r?k_live_/, which no Stripe key matches; fixed to /^(sk|rk)_live_/. Live keys, prices, coupon and webhook were already — why: Repeated secret puts changed nothing on 2026-12-10; the defect was in backend/api.mjs, not in the secrets. (from run_a74afc90-f02)
+- 2026-12-10 · Live payments on production: PAYMENT_SECRET_KEY (live key), PAYMENT_PROVIDER and PAYMENT_WEBHOOK_SECRET are on the production Worker, 5 live prices and one live webhook exist, yet https://tiktok-transcript.com/api/pay/st — why: Repeated secret puts reported success with no new deployment; status unchanged, so the domain is probably not serving the Worker version carrying the live key, or the live key is not what the Worker reads. Next step: find which script/version tiktok-transcript (from run_581a50d9-7d4)
 
 ## Lessons
 - 2026-12-08 · check_design 报 file-transform 要求未满足时，真实原因是绑定缺 title 且 outputs 只有 text；补上 title 并加 file 输出即过。带文件输入的验收用例必须有真实字节，idle 用例不能带文件。 — why: 本站连续四轮被同一条 finding 挡住，直到改这两处才通过。 (from run_d37764d3-fa2-design)
