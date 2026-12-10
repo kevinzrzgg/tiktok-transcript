@@ -4,6 +4,16 @@ import { handleEvents, handleResultsCount } from "./events.mjs";
 const json = (body, status = 200, headers = {}) =>
   new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", ...headers } });
 const id = () => crypto.randomUUID();
+// A small on-site page for a flow the owner has not connected yet (billing, Google
+// sign-in): a browser following a link must never land on bare JSON it cannot read.
+const friendlyPage = (request, env, title, message, backHref) => {
+  const base = baseUrl({ url: "https://x/" }, env);
+  const back = new URL(backHref, base).toString();
+  return new Response(
+    `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title}</title><style>body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:#faf9f7;color:#1a1a1a;display:grid;place-items:center;min-height:100vh}main{max-width:32rem;padding:2rem;text-align:center}h1{font-size:1.4rem;margin:0 0 .75rem}p{margin:0 0 1.5rem;line-height:1.6;color:#444}a{color:#1a1a1a;font-weight:600}</style></head><body><main><h1>${title}</h1><p>${message}</p><a href="${back}">Back to the site</a></main></body></html>`,
+    { status: 200, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } }
+  );
+};
 
 // ----- accounts and sessions -----
 async function hashToken(t) {
@@ -59,7 +69,19 @@ async function handleAuth(request, env, url) {
     if (token && env.DB) await env.DB.prepare("DELETE FROM sessions WHERE token_hash = ?").bind(await hashToken(token)).run();
     return new Response(null, { status: 204, headers: { "Set-Cookie": `${cookieName}=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax` } });
   }
-  if (!googleReady(env)) return json({ error: "google_auth_not_configured" }, 409);
+  // Graceful landing for the sign-in flow when Google is not connected yet or the
+  // callback failed (owner request: never Google's raw error page).
+  if (p === "/api/auth/google/error") {
+    return friendlyPage(request, env, "Sign-in is not open yet", "We are finishing the Google sign-in connection. The free tool still works without an account.", "/");
+  }
+  if (!googleReady(env)) {
+    // A browser pressing Sign in while the Google connection is not finished gets
+    // the friendly on-site page, never bare JSON; API callers keep the JSON error.
+    if (request.headers.get("Accept")?.includes("text/html")) {
+      return friendlyPage(request, env, "Sign-in is not open yet", "We are finishing the Google sign-in connection. The free tool still works without an account.", "/");
+    }
+    return json({ error: "google_auth_not_configured" }, 409);
+  }
   if (p === "/api/auth/google/start") {
     if (request.headers.get("Accept")?.includes("text/html")) {
       // A state and a nonce tie the callback to this browser and to this one
@@ -89,30 +111,33 @@ async function handleAuth(request, env, url) {
     return json({ error: "google_auth_not_configured" }, 409);
   }
   // callback
+  // The callback is only ever reached by a browser navigation from Google, so
+  // every failure redirects to the friendly on-site error page, never bare JSON.
+  const authError = () => new Response(null, { status: 302, headers: { Location: new URL("/api/auth/google/error", baseUrl(request, env)).toString(), "Cache-Control": "no-store" } });
   const code = url.searchParams.get("code");
   const saved = /(?:^|;\s*)tt_oauth=([^;]+)/.exec(request.headers.get("Cookie") ?? "")?.[1];
   // "<state>.<nonce>.<url-encoded next>": state and nonce never hold a dot.
   const match = saved ? /^([^.]+)\.([^.]+)\.(.*)$/.exec(saved) : null;
   const [state, nonce, next] = match ? [match[1], match[2], decodeURIComponent(match[3])] : [];
-  if (!code || !state || url.searchParams.get("state") !== state) return json({ error: "bad_state" }, 400);
+  if (!code || !state || url.searchParams.get("state") !== state) return authError();
   const tokenRes = await fetch("https://oauth2.googleapis.com/token", {
     method: "POST",
     headers: { "Content-Type": "application/x-www-form-urlencoded" },
     body: new URLSearchParams({ code, client_id: env.GOOGLE_CLIENT_ID, client_secret: env.GOOGLE_CLIENT_SECRET, redirect_uri: `${baseUrl(request, env)}/api/auth/google/callback`, grant_type: "authorization_code" }),
   });
   const tokens = await tokenRes.json();
-  if (!tokens.id_token) return json({ error: "google_token_failed" }, 502);
+  if (!tokens.id_token) return authError();
   const claims = JSON.parse(atob(tokens.id_token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")));
   // The id_token is read from Google's own token endpoint over TLS; its claims
   // are checked before an account is opened on them.
   const now = Math.floor(Date.now() / 1000);
   if (
     claims.iss !== "https://accounts.google.com/o/oauth2/v2/auth" && claims.iss !== "accounts.google.com"
-  ) return json({ error: "google_bad_issuer" }, 502);
-  if (claims.aud !== env.GOOGLE_CLIENT_ID) return json({ error: "google_bad_audience" }, 502);
-  if (typeof claims.exp !== "number" || claims.exp < now) return json({ error: "google_token_expired" }, 502);
-  if (claims.nonce !== nonce) return json({ error: "bad_nonce" }, 400);
-  if (typeof claims.sub !== "string" || !claims.sub || typeof claims.email !== "string" || !claims.email.includes("@")) return json({ error: "google_no_email" }, 502);
+  ) return authError();
+  if (claims.aud !== env.GOOGLE_CLIENT_ID) return authError();
+  if (typeof claims.exp !== "number" || claims.exp < now) return authError();
+  if (claims.nonce !== nonce) return authError();
+  if (typeof claims.sub !== "string" || !claims.sub || typeof claims.email !== "string" || !claims.email.includes("@")) return authError();
   const token = id();
   await env.DB.batch([
     env.DB.prepare("INSERT INTO accounts (id, email, google_sub) VALUES (?, ?, ?) ON CONFLICT(google_sub) DO UPDATE SET email = excluded.email")
@@ -173,7 +198,7 @@ async function handlePay(request, env, url) {
     });
   }
   if (p === "/api/pay/status") {
-    return json({ keysBound: Boolean(cfg.key), mode: cfg.key ? (/^r?k_live_/.test(cfg.key) ? "live" : "test") : cfg.mode, project: env.SHIPSITE_PROJECT_ID ?? null, products: Object.fromEntries(Object.entries(cfg.prices).map(([tier, v]) => [tier, typeof v === "string" ? v : v?.price ?? v?.product])) });
+    return json({ keysBound: Boolean(cfg.key), mode: cfg.key ? (/^(sk|rk)_live_/.test(cfg.key) ? "live" : "test") : cfg.mode, project: env.SHIPSITE_PROJECT_ID ?? null, products: Object.fromEntries(Object.entries(cfg.prices).map(([tier, v]) => [tier, typeof v === "string" ? v : v?.price ?? v?.product])) });
   }
   if (p === "/api/pay/webhook") {
     if (!cfg.key && !env.PAYMENT_WEBHOOK_SECRET) return json({ error: "payment_not_connected" }, 503);
@@ -236,17 +261,25 @@ async function handlePay(request, env, url) {
     ).bind(row.id, row.account_id, row.email, row.plan, row.period, row.status, row.amount_usd, row.provider, row.provider_subscription, row.offer).run();
     return json({ received: true, plan: tier, amount_usd: amount });
   }
-  if (!cfg.key) return json({ error: "payment_not_connected" }, 503);
   if (p === "/api/pay/checkout") {
+    // A browser coming from a pricing CTA lands on Stripe's own hosted checkout page
+    // (303 to session.url) or, when billing is not connected yet, on a small friendly
+    // page — never a bare JSON error the browser cannot show.
     const tier = url.searchParams.get("plan");
     if (!cfg.publicSales || !TIERS[tier]) return json({ error: "plan_not_for_sale", plan: tier }, 402);
+    if (!cfg.key) {
+      if (wantsHtml) return friendlyPage(request, env, "Checkout is not open yet", "Billing is being connected. The free tool still works without an account.", "/pricing/");
+      return json({ error: "payment_not_connected" }, 503);
+    }
     const account = await currentAccount(request, env);
-    // With Google sign-in bound, a buyer signs in first (the identity checkpoint).
-    // Without it, Stripe Checkout itself takes the buyer's email and the purchase is
-    // kept by that email, so checkout still reaches Stripe's own hosted page.
+    // With Google sign-in bound, a buyer signs in first (the identity checkpoint) and
+    // comes straight back to this checkout; without it, Stripe Checkout itself takes
+    // the buyer's email and the purchase is kept by that email, so checkout still
+    // reaches Stripe's own hosted page.
     const guest = !account && !googleReady(env);
     if (!account && !guest) {
-      if (wantsHtml) return Response.redirect(new URL(`/api/auth/google/start?next=${encodeURIComponent(url.pathname + url.search)}`, baseUrl(request, env)).toString(), 302);
+      const next = encodeURIComponent(`/api/pay/checkout?plan=${encodeURIComponent(tier)}`);
+      if (wantsHtml) return new Response(null, { status: 302, headers: { Location: new URL(`/api/auth/google/start?next=${next}`, baseUrl(request, env)).toString(), "Cache-Control": "no-store" } });
       return json({ error: "sign_in_required" }, 401);
     }
     const entry = cfg.prices[tier];
@@ -292,7 +325,7 @@ async function handlePay(request, env, url) {
     });
     const s = await session.json();
     if (!s.url) return json({ error: "checkout_failed", detail: s.error?.message ?? null }, 502);
-    return Response.redirect(s.url, 302);
+    return Response.redirect(s.url, 303);
   }
   if (p === "/api/pay/return") {
     const sessionId = url.searchParams.get("session_id");
