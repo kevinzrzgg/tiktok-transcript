@@ -1385,6 +1385,7 @@
   "analyticsTags": {
     "ga4": "G-WLQLPJ1Y9W",
     "clarity": "zqfp056sxw",
+    "cloudflare": "2345f8b6405d4f8195736072e6482b1f",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "tiktok-transcript.com"

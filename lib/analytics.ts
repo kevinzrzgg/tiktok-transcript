@@ -151,6 +151,8 @@ export const EVENT_BEACON_SCRIPT = `(function () {
     body.at = new Date().toISOString();
     queue.push(body);
     post(name, body);
+    // Microsoft Clarity: the event name and the funnel step, so recordings can be found by what the visitor did.
+    try { window.clarity?.("event", name); window.clarity?.("set", "funnel_step", name); } catch (e) {}
   }
   window.__shipsiteTrack = track;
   ${FUNNEL_DELEGATE}
