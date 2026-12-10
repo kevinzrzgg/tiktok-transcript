@@ -241,7 +241,11 @@ async function handlePay(request, env, url) {
     const tier = url.searchParams.get("plan");
     if (!cfg.publicSales || !TIERS[tier]) return json({ error: "plan_not_for_sale", plan: tier }, 402);
     const account = await currentAccount(request, env);
-    if (!account) {
+    // With Google sign-in bound, a buyer signs in first (the identity checkpoint).
+    // Without it, Stripe Checkout itself takes the buyer's email and the purchase is
+    // kept by that email, so checkout still reaches Stripe's own hosted page.
+    const guest = !account && !googleReady(env);
+    if (!account && !guest) {
       if (wantsHtml) return Response.redirect(new URL(`/api/auth/google/start?next=${encodeURIComponent(url.pathname + url.search)}`, baseUrl(request, env)).toString(), 302);
       return json({ error: "sign_in_required" }, 401);
     }
@@ -250,8 +254,8 @@ async function handlePay(request, env, url) {
     if (!price) return json({ error: "price_missing", plan: tier }, 503);
     // The buyer gets a Stripe customer once, kept on the account: the subscription is
     // attached to it and the billing portal (manage, cancel) opens on it.
-    let customer = account.provider_customer_id;
-    if (!customer) {
+    let customer = account?.provider_customer_id;
+    if (!customer && account) {
       const c = await fetch("https://api.stripe.com/v1/customers", {
         method: "POST", headers: stripeHeaders(cfg),
         body: new URLSearchParams({ email: account.email, "metadata[shipsite_project_id]": env.SHIPSITE_PROJECT_ID ?? "", "metadata[shipsite_account_id]": account.id }),
@@ -264,19 +268,21 @@ async function handlePay(request, env, url) {
     const introCoupon = typeof entry === "object" ? entry?.intro_coupon : null;
     const tierDef = TIERS[tier];
     const oneTime = Boolean(tierDef.one_time);
-    const firstTime = !oneTime && Boolean(INTRO[tier]) && Boolean(introCoupon) && !(await hasEverPaid(env, account.id));
+    const firstTime = !oneTime && Boolean(INTRO[tier]) && Boolean(introCoupon) && !(account ? await hasEverPaid(env, account.id) : false);
     const form = {
       mode: oneTime ? "payment" : "subscription", "line_items[0][price]": price, "line_items[0][quantity]": "1",
-      customer, customer_email: account.email, success_url: `${baseUrl(request, env)}/api/pay/return?session_id={CHECKOUT_SESSION_ID}`, cancel_url: `${baseUrl(request, env)}/pricing/`,
-      "metadata[shipsite_project_id]": env.SHIPSITE_PROJECT_ID ?? "", "metadata[shipsite_tier_id]": tier, "metadata[shipsite_account_id]": account.id,
+      success_url: `${baseUrl(request, env)}/api/pay/return?session_id={CHECKOUT_SESSION_ID}`, cancel_url: `${baseUrl(request, env)}/pricing/`,
+      "metadata[shipsite_project_id]": env.SHIPSITE_PROJECT_ID ?? "", "metadata[shipsite_tier_id]": tier, "metadata[shipsite_account_id]": account?.id ?? "",
       "metadata[shipsite_period]": tierDef.period, "metadata[shipsite_offer]": firstTime ? INTRO[tier].label : "",
     };
+    if (customer) form.customer = customer;
     if (oneTime) {
       form["payment_intent_data[metadata][shipsite_tier_id]"] = tier;
+      form["payment_intent_data[metadata][shipsite_account_id]"] = account?.id ?? "";
     } else {
       form["subscription_data[metadata][shipsite_project_id]"] = env.SHIPSITE_PROJECT_ID ?? "";
       form["subscription_data[metadata][shipsite_tier_id]"] = tier;
-      form["subscription_data[metadata][shipsite_account_id]"] = account.id;
+      form["subscription_data[metadata][shipsite_account_id]"] = account?.id ?? "";
       form["subscription_data[metadata][shipsite_period]"] = tierDef.period;
     }
     if (firstTime) form["discounts[0][coupon]"] = introCoupon;
@@ -290,18 +296,28 @@ async function handlePay(request, env, url) {
   }
   if (p === "/api/pay/return") {
     const sessionId = url.searchParams.get("session_id");
-    const res = Response.redirect(new URL("/pricing/?paid=1", baseUrl(request, env)).toString(), 302);
-    if (sessionId) res.headers.append("Set-Cookie", `tt_order=${sessionId}; Path=/; Max-Age=31536000; HttpOnly; Secure; SameSite=Lax`);
-    return res;
+    return new Response(null, { status: 302, headers: { Location: new URL("/pricing/?paid=1", baseUrl(request, env)).toString(), ...(sessionId ? { "Set-Cookie": `tt_order=${sessionId}; Path=/; Max-Age=31536000; HttpOnly; Secure; SameSite=Lax` } : {}) } });
   }
   if (p === "/api/pay/portal") {
     const account = await currentAccount(request, env);
-    if (!account) {
+    if (!account && googleReady(env)) {
       if (wantsHtml) return Response.redirect(new URL(`/api/auth/google/start?next=${encodeURIComponent("/api/pay/portal")}`, baseUrl(request, env)).toString(), 302);
       return json({ error: "sign_in_required" }, 401);
     }
-    const subRow = await env.DB.prepare("SELECT provider_customer FROM purchases WHERE account_id = ? AND provider_customer IS NOT NULL ORDER BY started_at DESC LIMIT 1").bind(account.id).first().catch(() => null);
-    const customer = account.provider_customer_id ?? subRow?.provider_customer ?? null;
+    let customer = null;
+    if (account) {
+      const subRow = await env.DB.prepare("SELECT provider_customer FROM purchases WHERE account_id = ? AND provider_customer IS NOT NULL ORDER BY started_at DESC LIMIT 1").bind(account.id).first().catch(() => null);
+      customer = account.provider_customer_id ?? subRow?.provider_customer ?? null;
+    } else {
+      // No sign-in on the site: the buyer's own checkout session (kept in the tt_order
+      // cookie from the return) names the Stripe customer to open the portal for.
+      const sid = (request.headers.get("Cookie") ?? "").match(/(?:^|;\s*)tt_order=([^;]+)/)?.[1] ?? null;
+      if (sid) {
+        const r = await fetch(`https://api.stripe.com/v1/checkout/sessions/${encodeURIComponent(sid)}`, { method: "GET", headers: stripeHeaders(cfg) });
+        const j = await r.json().catch(() => ({}));
+        if (j.payment_status === "paid") customer = j.customer ?? null;
+      }
+    }
     if (!customer) {
       // Nobody to open the portal for: a browser goes back to the pricing page, which says so.
       if (wantsHtml) return Response.redirect(new URL("/pricing/?no_subscription=1", baseUrl(request, env)).toString(), 302);
