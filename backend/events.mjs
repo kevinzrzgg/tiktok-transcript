@@ -65,9 +65,14 @@ export async function handleEvents(request, env) {
   if (env.DB) {
     try {
       if (visitor) {
-        const since = new Date(Date.now() - RATE_WINDOW_MS).toISOString();
-        const count = await env.DB.prepare("SELECT COUNT(*) AS n FROM shipsite_events WHERE visitor = ?1 AND occurred_at >= ?2").bind(visitor, since).first("n");
-        if (Number(count) >= RATE_MAX) return json(429, { error: "rate_limited" });
+        try {
+          const since = new Date(Date.now() - RATE_WINDOW_MS).toISOString();
+          const count = await env.DB.prepare("SELECT COUNT(*) AS n FROM shipsite_events WHERE visitor = ?1 AND occurred_at >= ?2").bind(visitor, since).first("n");
+          if (Number(count) >= RATE_MAX) return json(429, { error: "rate_limited" });
+        } catch (e) {
+          // A database without the table yet: not a limit hit — create the table below and keep the event.
+          await env.DB.prepare(CREATE_TABLE).run();
+        }
       }
       const id = "evt_" + hex(16);
       const occurredAt = new Date().toISOString();
