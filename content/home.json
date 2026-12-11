@@ -213,6 +213,21 @@
       }
     },
     {
+      "id": "hand-to-model",
+      "title": "Hand the transcript to a language model",
+      "body": "Once the words are on the page, copy the plain transcript and paste it into a language model. The copy button takes the spoken lines without the clock times, so the model reads a script instead of a caption file. Ask it to summarise the clip, pull out the claims, or rewrite a line in your own voice. The model does not hear the video and it does not know who is speaking: it only has the text you pasted, so a name it invents is not something this tool found."
+    },
+    {
+      "id": "timestamps",
+      "title": "Keep the timestamps or strip them",
+      "body": "Each line on screen starts with the time it was said, which is the right shape when you need to jump back to a moment or hand timed lines to an editor. Copy strips those times and leaves the words in order, one line after another, which is what a language model and a notes app want. The downloads keep the choice open: TXT carries each line with its time, SRT and VTT keep the times in a caption file. Pick copy when the next step is reading or rewriting, and a download when the next step still needs the clock."
+    },
+    {
+      "id": "check-before-paste",
+      "title": "Check it before you paste",
+      "body": "Read the lines against the clip before you hand them on. A mumbled word, a name, or overlapping talk can come out wrong, and a language model will treat that wrong line as fact and build on it. Play the moment from its timestamp, fix the line in your notes if you need to, then paste. The tool does not name speakers, so if two people talk, mark who said what yourself before you ask a model to summarise the exchange."
+    },
+    {
       "id": "limitations",
       "title": "What it can't do",
       "body": "The free tool has edges that are better known before you start than after.",

@@ -6,6 +6,7 @@ import type { SiteConfig } from "@/lib/site-config";
 import { uiStringsFor, formatMessage } from "@/lib/ui-strings";
 import SiteMenu from "./SiteMenu.tsx";
 import { AccountArea } from "@/components/AccountArea";
+import { SiteEvents } from "@/components/SiteEvents";
 
 type NavLink = { label: string; href: string };
 
@@ -33,12 +34,15 @@ export type SiteHeaderProps = {
 
 /** Site header: brand, config.nav with aria-current from the route, the account, the phone menu. */
 export function SiteHeader({ config, currentPath, path }: SiteHeaderProps) {
+  // The native pages render their own chrome, not the kit Header that mounts the watcher, so the
+  // measurement kit (page_view, tool steps, paywall_shown) starts here. One mount watches the page.
   const pathname = usePathname();
   const links: NavLink[] = config.nav ?? [];
   const here = currentPath ?? path ?? pathname ?? "/";
   const linkFor = (href: string) => (href === "/" ? here === "/" : here === href || here.startsWith(href));
   return (
     <header className="ss-header" data-chrome="site">
+      <SiteEvents />
       <div className="ss-container ss-bar">
         <a className="ss-skip" href="#main">{ui.skipToContent}</a>
         <a className="ss-brand" href="/"><BrandMark logo={config.brandLogo ?? undefined} />{ui.brandName}</a>

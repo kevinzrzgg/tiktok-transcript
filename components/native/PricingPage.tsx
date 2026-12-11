@@ -5,6 +5,7 @@ import { PageIntro, DocBody, FaqList, BackToTool } from "@/components/site/DocPa
 import { uiStringsFor } from "@/lib/ui-strings";
 import { OfferNote } from "@/components/OfferNote";
 import PlanSizes, { type PlanSizeRow } from "@/components/native/PlanSizes";
+import { PaywallShown } from "@/components/native/PaywallShown";
 
 const ui = uiStringsFor("en");
 const fill = (t: string, values: Record<string, string>) =>
@@ -105,7 +106,7 @@ export default function PricingPage() {
           ))}
           {sellable
             ? columns.map((c) => (
-                <article className={"plan-card" + (c.popular ? " plan-card-popular" : "")} key={c.title} data-plan={c.title}>
+                <article className={"plan-card" + (c.popular ? " plan-card-popular" : "")} key={c.title} data-plan={c.title} data-shipsite-paywall="" data-shipsite-moment="page" data-shipsite-reason="choose-plan">
                   {c.popular ? <p className="plan-popular">{ui.planPopular}</p> : null}
                   <h3>{c.title}</h3>
                   <PlanSizes rows={c.rows} buyLabel={c.buy} groupLabel={`${c.title} sizes`} name={`plan-size-${c.title}`.replace(/\s+/g, "-").toLowerCase()} />
@@ -119,6 +120,7 @@ export default function PricingPage() {
               ))}
         </div>
         <OfferNote />
+        {sellable ? <PaywallShown moment="page" reason="choose-plan" offer="cloud-minutes" /> : null}
         <p className="manage-note">
           Already subscribed? <a data-shipsite-billing-portal href="/api/pay/portal">Manage or cancel your subscription</a> (also in your account menu).
         </p>

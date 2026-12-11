@@ -25,6 +25,10 @@ const FUNNEL_DELEGATE = `function installShipsiteFunnel(track) {
     if (offer && TAG.test(offer)) out.offer_id = offer;
     var variant = el.getAttribute("data-shipsite-variant");
     if (variant && variant.length <= 80 && VARIANT.test(variant)) out.variant = variant;
+    // The contract's delegate keeps moment, offer and variant. This site also names why the offer is shown
+    // (data-shipsite-reason), and the conversion check reads that reason off the recorded paywall_shown event.
+    var reason = el.getAttribute("data-shipsite-reason");
+    if (reason && TAG.test(reason)) out.reason = reason;
     return out;
   }
   function tagsOf(el) {
