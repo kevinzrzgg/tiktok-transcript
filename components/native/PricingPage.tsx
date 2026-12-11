@@ -35,7 +35,7 @@ export default function PricingPage() {
           tier: "pro",
           label: ui.planMonthly,
           minutes: minutes(200),
-          price: "$9 a month",
+          price: "$1 first month, then $9 a month",
           perMinute: perMinute("$0.045"),
           note: bodyFor("Pro"),
         },

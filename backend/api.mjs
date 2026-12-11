@@ -49,6 +49,10 @@ export async function planFor(request, env) {
 function googleReady(env) {
   return Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET);
 }
+
+function safeNext(value) {
+  return value && value.startsWith("/") && !value.startsWith("//") ? value : "/";
+}
 function baseUrl(request, env) {
   // The host the visitor is on is always reachable by that visitor. A configured
   // site URL may be a host the visitor cannot resolve (e.g. an internal preview
@@ -75,7 +79,20 @@ async function handleAuth(request, env, url) {
   // Graceful landing for the sign-in flow when Google is not connected yet or the
   // callback failed (owner request: never Google's raw error page).
   if (p === "/api/auth/google/error") {
-    return friendlyPage(request, env, "Sign-in is not open yet", "We are finishing the Google sign-in connection. The free tool still works without an account.", "/");
+    if (!googleReady(env)) {
+      return friendlyPage(request, env, "Sign-in is not open yet", "We are finishing the Google sign-in connection. The free tool still works without an account.", "/");
+    }
+    const next = safeNext(url.searchParams.get("next"));
+    const retry = `/api/auth/google/start?next=${encodeURIComponent(next)}`;
+    const page = friendlyPage(
+      request,
+      env,
+      "Sign-in did not finish",
+      "Google sign-in did not finish. Try again, or go back home. The free tool still works without an account.",
+      "/",
+    );
+    const html = await page.text();
+    return new Response(html.replace("</main>", `<p><a href="${retry}">Try sign-in again</a></p></main>`), { status: 200, headers: page.headers });
   }
   if (!googleReady(env)) {
     // A browser pressing Sign in while the Google connection is not finished gets
@@ -116,12 +133,16 @@ async function handleAuth(request, env, url) {
   // callback
   // The callback is only ever reached by a browser navigation from Google, so
   // every failure redirects to the friendly on-site error page, never bare JSON.
-  const authError = () => new Response(null, { status: 302, headers: { Location: new URL("/api/auth/google/error", baseUrl(request, env)).toString(), "Cache-Control": "no-store" } });
   const code = url.searchParams.get("code");
   const saved = /(?:^|;\s*)tt_oauth=([^;]+)/.exec(request.headers.get("Cookie") ?? "")?.[1];
   // "<state>.<nonce>.<url-encoded next>": state and nonce never hold a dot.
   const match = saved ? /^([^.]+)\.([^.]+)\.(.*)$/.exec(saved) : null;
-  const [state, nonce, next] = match ? [match[1], match[2], decodeURIComponent(match[3])] : [];
+  const [state, nonce, nextRaw] = match ? [match[1], match[2], decodeURIComponent(match[3])] : [];
+  const next = nextRaw && nextRaw.startsWith("/") && !nextRaw.startsWith("//") ? nextRaw : "/";
+  const authError = () => {
+    const q = next ? `?next=${encodeURIComponent(next)}` : "";
+    return new Response(null, { status: 302, headers: { Location: new URL(`/api/auth/google/error${q}`, baseUrl(request, env)).toString(), "Cache-Control": "no-store" } });
+  };
   if (!code || !state || url.searchParams.get("state") !== state) return authError();
   const tokenRes = await fetch("https://oauth2.googleapis.com/token", {
     method: "POST",
@@ -130,12 +151,19 @@ async function handleAuth(request, env, url) {
   });
   const tokens = await tokenRes.json();
   if (!tokens.id_token) return authError();
-  const claims = JSON.parse(atob(tokens.id_token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")));
+  let payload = tokens.id_token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
+  payload += "=".repeat((4 - (payload.length % 4)) % 4);
+  let claims;
+  try {
+    claims = JSON.parse(atob(payload));
+  } catch {
+    return authError();
+  }
   // The id_token is read from Google's own token endpoint over TLS; its claims
   // are checked before an account is opened on them.
   const now = Math.floor(Date.now() / 1000);
   if (
-    claims.iss !== "https://accounts.google.com/o/oauth2/v2/auth" && claims.iss !== "accounts.google.com"
+    claims.iss !== "https://accounts.google.com" && claims.iss !== "accounts.google.com"
   ) return authError();
   if (claims.aud !== env.GOOGLE_CLIENT_ID) return authError();
   if (typeof claims.exp !== "number" || claims.exp < now) return authError();
@@ -150,7 +178,7 @@ async function handleAuth(request, env, url) {
     env.DB.prepare("UPDATE purchases SET account_id = ? WHERE email = ? AND account_id IS NULL").bind(claims.sub, claims.email),
   ]);
   // Only a path on this site is followed after sign-in, never another host.
-  const dest = new URL(next.startsWith("/") && !next.startsWith("//") ? next : "/", baseUrl(request, env));
+  const dest = new URL(next, baseUrl(request, env));
   return new Response(null, {
     status: 302,
     headers: {
@@ -180,13 +208,49 @@ const TIERS = {
 // The intro offer: a first-time customer's first billing period at a lower price. The
 // coupon (one period, amount off the full price) is applied only to an account that has
 // never paid, so a buyer who cancels does not get it again.
-const INTRO = { pro: { amount: 1.2, label: "$1.20 for your first month, for new customers only" } };
+const INTRO = { pro: { amount: 1, cents: 100, label: "$1 for your first month, for new customers only" } };
 async function hasEverPaid(env, accountId) {
   const row = await env.DB.prepare("SELECT id FROM purchases WHERE account_id = ? AND status != 'incomplete' LIMIT 1").bind(accountId).first();
   return Boolean(row);
 }
 function stripeHeaders(cfg) {
   return { Authorization: `Bearer ${cfg.key}`, "Content-Type": "application/x-www-form-urlencoded" };
+}
+
+async function stripe(env, method, path, params) {
+  const cfg = paymentConfig(env);
+  if (!cfg.key) return null;
+  const res = await fetch(`https://api.stripe.com/v1${path}`, {
+    method,
+    headers: stripeHeaders(cfg),
+    body: params ? new URLSearchParams(params) : undefined,
+  });
+  return res.json();
+}
+
+// First invoice is INTRO.cents; later renewals stay the full price (duration once).
+async function ensureIntroCoupon(env, tier) {
+  const intro = INTRO[tier];
+  const full = TIERS[tier]?.amount;
+  const off = Math.round(Number(full) * 100) - (intro?.cents ?? 0);
+  if (!intro || !Number.isFinite(off) || off <= 0) return null;
+  const id = `intro_${tier}_${intro.cents}_v2`;
+  const existing = await stripe(env, "GET", `/coupons/${encodeURIComponent(id)}`);
+  if (existing?.id && existing.valid !== false && existing.amount_off === off && existing.duration === "once" && existing.currency === "usd") return existing.id;
+  // A coupon id cannot be edited. A leftover sized for another intro amount is
+  // deleted so the $1 coupon can be created under the same id.
+  if (existing?.id && !existing.error) {
+    const removed = await stripe(env, "DELETE", `/coupons/${encodeURIComponent(id)}`);
+    if (!removed?.deleted) return null;
+  }
+  const made = await stripe(env, "POST", "/coupons", {
+    id,
+    amount_off: String(off),
+    currency: "usd",
+    duration: "once",
+    name: `First month $${(intro.cents / 100).toFixed(0)}`,
+  });
+  return made?.id && !made.error ? made.id : null;
 }
 async function handlePay(request, env, url) {
   const cfg = paymentConfig(env);
@@ -301,10 +365,14 @@ async function handlePay(request, env, url) {
       customer = cj.id;
       await env.DB.prepare("UPDATE accounts SET provider_customer_id = ? WHERE id = ?").bind(customer, account.id).run();
     }
-    const introCoupon = typeof entry === "object" ? entry?.intro_coupon : null;
     const tierDef = TIERS[tier];
     const oneTime = Boolean(tierDef.one_time);
-    const firstTime = !oneTime && Boolean(INTRO[tier]) && Boolean(introCoupon) && !(account ? await hasEverPaid(env, account.id) : false);
+    const firstTime = !oneTime && Boolean(INTRO[tier]) && !(account ? await hasEverPaid(env, account.id) : false);
+    let introCoupon = null;
+    if (firstTime) {
+      introCoupon = await ensureIntroCoupon(env, tier);
+      if (!introCoupon) return json({ error: "checkout_failed" }, 502);
+    }
     const form = {
       mode: oneTime ? "payment" : "subscription", "line_items[0][price]": price, "line_items[0][quantity]": "1",
       success_url: `${baseUrl(request, env)}/api/pay/return?session_id={CHECKOUT_SESSION_ID}`, cancel_url: `${baseUrl(request, env)}/pricing/`,
