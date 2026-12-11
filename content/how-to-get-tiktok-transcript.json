@@ -1,11 +1,11 @@
 {
   "title": "How to Get a TikTok Transcript: Step-by-Step (Free)",
-  "description": "Get a transcript from any TikTok video: save the video, upload it to the free tool, get timestamped text you can copy or export as TXT, SRT or VTT.",
+  "description": "Get a transcript from any TikTok video: save the video, upload it to the free tool, get timestamped text you can copy or export as TXT, SRT or VTT. TikTok transcripts are the written words of those videos.",
   "h1": "How to get a TikTok transcript",
   "heroText": "The fastest way is to save the TikTok video to your device, then upload the file to the free tool on the home page. It transcribes the video entirely in your own browser, with no account needed, and hands you timestamped text you can copy or export.",
   "ctas": [
     {
-      "label": "Open the free tool",
+      "label": "Get TikTok transcripts",
       "href": "/",
       "primary": true
     },
@@ -93,6 +93,11 @@
           "body": "Clean text is far easier to run through a translator than speech."
         }
       ]
+    },
+    {
+      "id": "tiktok-transcripts",
+      "title": "TikTok transcripts, not just one clip",
+      "body": "People searching tiktok transcripts want the written words of one or several videos, not a single caption line. Save each video, then upload it on the [home-page tool](/). Copy the timestamped lines, or export TXT, SRT or VTT, and repeat for the next video."
     },
     {
       "id": "about",
