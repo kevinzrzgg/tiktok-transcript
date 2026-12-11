@@ -291,7 +291,7 @@ export default function TranscriptTool({ ui, language = "en" }: { ui: Transcript
             </div>
             <p className="tt-stage" role="status" aria-live="polite">{stageLine}. <span className="tt-elapsed">{formatMessage(ui.elapsed, { time: clock(elapsed) })}</span></p>
             <button type="button" className="tt-btn tt-btn-quiet" onClick={cancel}>{ui.toolCancel}</button>
-            {waitOffer && waitOffer.freeSeconds != null && waitOffer.paidSeconds != null ? (
+            {waitOffer && elapsed >= (waitOffer.afterSeconds ?? Infinity) && waitOffer.freeSeconds != null && waitOffer.paidSeconds != null ? (
               <PaywallMoments>
                 <div className="tt-wait-paywall">
                   <WaitCompare
