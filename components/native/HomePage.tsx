@@ -70,6 +70,7 @@ export default function HomePage() {
   const closing = sections.find((section) => section.id === "closing");
   const sample = sections.find((section) => section.id === "example");
   const sampleRows = sample?.table?.rows.slice(0, 2) ?? [];
+  const updated = (content.updated ?? "").match(/\d{4}-\d{2}-\d{2}/)?.[0] ?? "";
   return (
     <>
       <SiteHeader config={config as SiteConfig} path="/" />
@@ -79,6 +80,9 @@ export default function HomePage() {
             <section className="tt-stage">
               <h1 className="tt-h1">{content.h1}</h1>
               <p className="tt-lede">{renderCopy(content.heroText)}</p>
+              {updated ? (
+                <p className="tt-updated">Last updated <time dateTime={updated}>{updated}</time></p>
+              ) : null}
               <TranscriptTool ui={ui} language="en" />
             </section>
             <aside className="tt-rail" aria-label={ui.sampleTitle}>
