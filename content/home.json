@@ -6,6 +6,7 @@
   "description": "Upload a TikTok video and get its transcript with timestamps. Free, no sign-in, and the video never leaves your device. Copy the text or export TXT, SRT and VTT.",
   "h1": "Get a TikTok transcript from any video",
   "heroText": "Upload a TikTok video and read every word it says, with timestamps, as a transcript you can copy. Free, no sign-in, on your own device.",
+  "updated": "Last updated 2026-12-08",
   "ctas": [
     {
       "label": "Transcribe my video",
@@ -290,6 +291,12 @@
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Get a TikTok transcript from any video",
+        "url": "https://site.example/",
+        "dateModified": "2026-12-08"
+      },
       {
         "@type": "WebSite",
         "@id": "https://site.example/#website",

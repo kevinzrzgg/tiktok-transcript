@@ -48,7 +48,9 @@ h1, h2 { text-wrap: balance; }
 .tt-band { background: var(--background); padding: 24px 0 40px; }
 .tt-grid { display: grid; grid-template-columns: 7fr 5fr; gap: 32px; align-items: start; }
 .tt-h1 { font: 600 44px/1.1 var(--font-display); letter-spacing: -.01em; margin: 0 0 12px; }
-.tt-lede { max-width: 640px; margin: 0 0 20px; }
+.tt-lede { max-width: 640px; margin: 0 0 8px; }
+.tt-updated { margin: 0 0 20px; font-size: 0.875rem; color: var(--muted, #5c564c); }
+.tt-updated time { font-variant-numeric: tabular-nums; }
 .tt-rail figure { margin: 0; }
 .tt-rail img { width: 100%; display: block; border: 3px solid var(--accent); border-radius: var(--radius); aspect-ratio: 4/3; object-fit: cover; }
 .tt-rail figcaption { font-size: 14px; color: var(--muted); margin: 8px 0 16px; }
