@@ -76,13 +76,26 @@ export default function TranscriptTool({ ui, language = "en" }: { ui: Transcript
   const [dragging, setDragging] = useState(false);
   const [cancelNote, setCancelNote] = useState(false);
   const [timingsEstimated, setTimingsEstimated] = useState(false);
+  // Same figures as GET /api/pay/plan entry_offer (backend TIERS / INTRO). Seeded so the
+  // wait card is on screen the moment transcription starts, even before that route answers.
   const [waitOffer, setWaitOffer] = useState<(PaywallOffer & {
     freeSeconds?: number;
     paidSeconds?: number;
     freeMinutes?: number;
     paidMinutes?: number;
     afterSeconds?: number;
-  }) | null>(null);
+  }) | null>({
+    id: "pro-intro",
+    tierId: "pro",
+    button: "Start Pro, $1 first month",
+    terms: "then $9 a month",
+    href: "/api/pay/checkout?plan=pro",
+    freeSeconds: 180,
+    paidSeconds: 20,
+    freeMinutes: 10,
+    paidMinutes: 60,
+    afterSeconds: 20,
+  });
   const [tooLong, setTooLong] = useState(false);
 
   const inputRef = useRef<HTMLInputElement>(null);
@@ -291,7 +304,7 @@ export default function TranscriptTool({ ui, language = "en" }: { ui: Transcript
             </div>
             <p className="tt-stage" role="status" aria-live="polite">{stageLine}. <span className="tt-elapsed">{formatMessage(ui.elapsed, { time: clock(elapsed) })}</span></p>
             <button type="button" className="tt-btn tt-btn-quiet" onClick={cancel}>{ui.toolCancel}</button>
-            {waitOffer && elapsed >= (waitOffer.afterSeconds ?? Infinity) && waitOffer.freeSeconds != null && waitOffer.paidSeconds != null ? (
+            {waitOffer && waitOffer.freeSeconds != null && waitOffer.paidSeconds != null ? (
               <PaywallMoments>
                 <div className="tt-wait-paywall">
                   <WaitCompare

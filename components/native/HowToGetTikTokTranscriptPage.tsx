@@ -3,9 +3,23 @@ import config from "@/lib/site-config.json";
 import type { SiteConfig } from "@/lib/site-config";
 import type { PageContent, PageSection } from "@/lib/content";
 import { PageIntro, DocBody, FaqList, BackToTool } from "@/components/site/DocPage";
+import type { ReactNode } from "react";
 import { uiStringsFor } from "@/lib/ui-strings";
 
 const ui = uiStringsFor("en");
+
+function GuideCtas({ ctas }: { ctas?: { label: string; href: string; primary?: boolean }[] }): ReactNode {
+  if (!ctas?.length) return null;
+  return (
+    <p className="ss-container page-actions">
+      {ctas.map((cta) => (
+        <a key={cta.href + cta.label} className={cta.primary ? "btn btn-primary" : "btn"} href={cta.href}>
+          {cta.label}
+        </a>
+      ))}
+    </p>
+  );
+}
 
 // Neighbours the reader needs next: labels come from the routes' own nav copy.
 const related = ["/", "/tiktok-video-to-text/", "/methodology/"]
@@ -19,6 +33,7 @@ export default function HowToGetTikTokTranscriptPage({ content: c }: { content?:
   return (
     <div className="page doc-page">
       <PageIntro content={page} />
+      <GuideCtas ctas={page.ctas} />
       <DocBody sections={sections} />
       {page.faq?.length ? <FaqList faq={page.faq} /> : null}
       <BackToTool line={ui.closingLineHome}>{ui.closingAction}</BackToTool>
