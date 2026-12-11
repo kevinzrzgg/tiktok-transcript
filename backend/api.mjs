@@ -258,10 +258,30 @@ async function handlePay(request, env, url) {
   const wantsHtml = request.headers.get("Accept")?.includes("text/html");
   if (p === "/api/pay/plan") {
     const prices = cfg.prices;
+    const pro = TIERS.pro;
+    const intro = INTRO.pro;
     return json({
       plans: Object.entries(TIERS).map(([id, t]) => ({ id, ...t, intro: INTRO[id]?.amount ?? null })),
-      free: { minutes: 10 }, mode: cfg.mode, public_sales: cfg.publicSales,
+      free: { minutes: 10, max_video_minutes: 10 }, mode: cfg.mode, public_sales: cfg.publicSales,
       offers: Object.keys(INTRO).filter((id) => prices[id]).map((id) => ({ tier: id, ...INTRO[id] })),
+      // The entry offer the wait and limit cards render. Amounts are the catalog
+      // (TIERS / INTRO), never a price written on the page.
+      entry_offer: {
+        id: "pro-intro",
+        tier_id: "pro",
+        name: pro.name,
+        price_usd: pro.amount,
+        intro_price_usd: intro.amount,
+        period: pro.period,
+        checkout_path: "/api/pay/checkout?plan=pro",
+        plans_path: "/pricing/",
+        terms: intro.label,
+        free_seconds: 180,
+        paid_seconds: 20,
+        free_max_video_minutes: 10,
+        paid_max_video_minutes: 60,
+        wait_offer_after_seconds: 20,
+      },
     });
   }
   if (p === "/api/pay/status") {

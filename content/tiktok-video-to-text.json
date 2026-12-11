@@ -1,6 +1,6 @@
 {
-  "title": "TikTok video to text: get plain text with timestamps",
-  "description": "Turn a saved TikTok video into plain text with timestamps. Free, no sign-in, runs in your browser, export TXT, SRT or VTT.",
+  "title": "Transcribe a TikTok video to text, free",
+  "description": "Save a TikTok video, then transcribe it to timestamped text in your browser. Free, no sign-in. Copy the text or export TXT, SRT or VTT.",
   "h1": "Turn a TikTok video into text",
   "heroText": "Drop a saved TikTok video here (MP4, MOV or WebM) and get its speech back as plain text with timestamps. Free, no sign-in, and the video never leaves your device.",
   "ctas": [
@@ -15,6 +15,16 @@
     }
   ],
   "sections": [
+    {
+      "id": "what-transcribe-means",
+      "title": "What transcribe means here",
+      "body": "To transcribe a TikTok video is to turn the spoken words into timestamped text you can read, copy and keep. This page is the free transcribe TikTok video tool: you save the video, choose the file, and the speech model writes each line with its start time. The same job is what people mean by tiktok transcribe and by transcribe tiktok. Nothing is typed by hand, and the file never leaves this browser on a free run."
+    },
+    {
+      "id": "save-then-transcribe",
+      "title": "Save the video, then transcribe it",
+      "body": "TikTok does not hand this page a link it can open. Save the video in the TikTok app, then transcribe it here from that file. The steps are the same every time: save, choose the file, start the free run, read the lines, then copy or export. A link paste is not a path this tool offers, and it does not pretend to download the video for you."
+    },
     {
       "id": "tool",
       "title": "Video to text tool",
@@ -48,6 +58,26 @@
           "body": "One copy button puts the whole timestamped text on your clipboard, ready to paste into an AI assistant for a summary or analysis."
         }
       ]
+    },
+    {
+      "id": "timestamped-lines",
+      "title": "What the timestamped lines look like",
+      "body": "Each line starts with the time it was spoken, then the words. A short clip might read 0:01 Hello, 0:04 this is the line that follows. Those times are what SRT and VTT need, so the export is the same text with the times written in the caption format. You can scan a line, quote it with its time, or load the file into an editor."
+    },
+    {
+      "id": "longer-than-10",
+      "title": "If the file is longer than 10 minutes",
+      "body": "A free run stops at 10 minutes. When the file is longer, the tool says so beside the file and does not start a job it cannot finish. That is the point where paying is offered: a plan that covers 60 minutes, with today's price from the catalog, and a checkout link on the card. Trim the file and the free run still works. The limit line above is unchanged."
+    },
+    {
+      "id": "upgrade",
+      "title": "When a free run is not enough",
+      "body": "A free run stays free for a file of 10 minutes or less, on this device, with no account. The paid offer appears when that stop is the thing in the way: the file is longer, or the free run is still working and a server run would finish it sooner. The price on that card is today's catalog price, not a number written on this page. Open the plans to compare Pro, Studio and the minute pack, then check out from the plan you pick."
+    },
+    {
+      "id": "plans",
+      "title": "Open the plans",
+      "body": "The plans are the same ones the pricing page sells. Pro is the plan the wait and the 10-minute stop offer. Studio is the larger monthly allowance. The minute pack is a one-time buy. Each checkout button takes you to the payment page for that plan."
     },
     {
       "id": "transcript-difference",

@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ChangeEvent, ty
 import { createMediaTranscriber, type MediaSegment } from "@/lib/media-transcription";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 import { track } from "@/lib/shipsite-events";
+import { LimitCard, PaywallMoments, WaitCompare, type PaywallOffer } from "@/components/Paywall";
 
 export type TranscriptToolStrings = UiStrings;
 
@@ -75,6 +76,14 @@ export default function TranscriptTool({ ui, language = "en" }: { ui: Transcript
   const [dragging, setDragging] = useState(false);
   const [cancelNote, setCancelNote] = useState(false);
   const [timingsEstimated, setTimingsEstimated] = useState(false);
+  const [waitOffer, setWaitOffer] = useState<(PaywallOffer & {
+    freeSeconds?: number;
+    paidSeconds?: number;
+    freeMinutes?: number;
+    paidMinutes?: number;
+    afterSeconds?: number;
+  }) | null>(null);
+  const [tooLong, setTooLong] = useState(false);
 
   const inputRef = useRef<HTMLInputElement>(null);
   const audioRef = useRef<HTMLAudioElement>(null);
@@ -87,6 +96,51 @@ export default function TranscriptTool({ ui, language = "en" }: { ui: Transcript
   const startedAt = useRef(0);
 
   useEffect(() => () => { abortRef.current?.abort(); transcriber.current?.dispose(); if (timerRef.current) clearInterval(timerRef.current); }, []);
+
+  // Catalog figures only: free stop, Pro length, and when the wait card appears. Never invented times.
+  useEffect(() => {
+    let cancelled = false;
+    fetch("/api/pay/plan")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((body) => {
+        if (cancelled || !body?.entry_offer) return;
+        const offer = body.entry_offer as {
+          id?: string;
+          tier_id?: string;
+          intro_price_usd?: number;
+          price_usd?: number;
+          period?: string;
+          checkout_path?: string;
+          free_seconds?: number;
+          paid_seconds?: number;
+          free_max_video_minutes?: number;
+          paid_max_video_minutes?: number;
+          wait_offer_after_seconds?: number;
+        };
+        const intro = offer.intro_price_usd;
+        const renewal = offer.price_usd;
+        if (typeof intro !== "number" || typeof renewal !== "number") return;
+        if (typeof offer.free_seconds !== "number" || typeof offer.paid_seconds !== "number") return;
+        if (typeof offer.free_max_video_minutes !== "number" || typeof offer.paid_max_video_minutes !== "number") return;
+        if (typeof offer.wait_offer_after_seconds !== "number") return;
+        const money = (n: number) => `$${Number.isInteger(n) ? n : n.toFixed(2)}`;
+        const period = offer.period === "year" ? "year" : "month";
+        setWaitOffer({
+          id: offer.id || "pro-intro",
+          tierId: offer.tier_id || "pro",
+          button: `Start Pro, ${money(intro)} first ${period}`,
+          terms: `then ${money(renewal)} a ${period}`,
+          href: offer.checkout_path || "/api/pay/checkout?plan=pro",
+          freeSeconds: offer.free_seconds,
+          paidSeconds: offer.paid_seconds,
+          freeMinutes: offer.free_max_video_minutes,
+          paidMinutes: offer.paid_max_video_minutes,
+          afterSeconds: offer.wait_offer_after_seconds,
+        });
+      })
+      .catch(() => undefined);
+    return () => { cancelled = true; };
+  }, []);
 
   // The offer is mounted only after a result, so the kit's scan of a card that was never in the first DOM
   // does not fire. Record paywall_shown once, with the reason the card names, when that offer is shown.
@@ -108,18 +162,36 @@ export default function TranscriptTool({ ui, language = "en" }: { ui: Transcript
     abortRef.current?.abort();
     if (timerRef.current) clearInterval(timerRef.current);
     transcriber.current?.dispose(); transcriber.current = createMediaTranscriber();
-    setStatus("idle"); setLines([]); setCancelNote(false); setElapsed(0); setProgress(0); setCopied(false);
+    setStatus("idle"); setLines([]); setCancelNote(false); setElapsed(0); setProgress(0); setCopied(false); setTooLong(false);
     audioRef.current?.pause();
     if (picked.size > MAX_BYTES || !picked.size) { setFile(null); setError(ui.errorEmpty); return; }
     // A file the tool cannot read is a refused run, not an empty form: the state says so and stays pressable.
     if (!VALID.test(picked.name)) { setFile(null); setError(ui.errorBadFile); setStatus("error"); return; }
     setError(null); setFile(picked);
-  }, [ui.toolFormats]);
+    const probe = document.createElement("video");
+    const url = URL.createObjectURL(picked);
+    const finish = (seconds: number) => {
+      URL.revokeObjectURL(url);
+      probe.removeAttribute("src");
+      probe.load();
+      const cap = waitOffer?.freeMinutes;
+      if (typeof cap === "number" && seconds > cap * 60 + 0.5) {
+        setTooLong(true);
+        setError(`This file is ${Math.ceil(seconds / 60)} minutes. A free run stops at ${cap} minutes.`);
+        setStatus("error");
+      }
+    };
+    probe.preload = "metadata";
+    probe.onloadedmetadata = () => { if (Number.isFinite(probe.duration)) finish(probe.duration); else URL.revokeObjectURL(url); };
+    probe.onerror = () => URL.revokeObjectURL(url);
+    probe.src = url;
+  }, [ui.toolFormats, waitOffer]);
 
   const onPick = (event: ChangeEvent<HTMLInputElement>) => { accept(event.target.files?.[0]); event.target.value = ""; };
   const onDrop = (event: DragEvent<HTMLDivElement>) => { event.preventDefault(); setDragging(false); accept(event.dataTransfer.files?.[0]); };
 
   async function run() {
+    if (tooLong) return;
     if (!file) { if (!error) { setError(ui.toolStartWaiting); inputRef.current?.focus(); } return; }
     // "Used the tool": the visitor pressed Transcribe with a real file. The kit only watches ToolFrame, and this tool is not one.
     track("task_start", { tool: "tiktok-transcript" });
@@ -219,9 +291,38 @@ export default function TranscriptTool({ ui, language = "en" }: { ui: Transcript
             </div>
             <p className="tt-stage" role="status" aria-live="polite">{stageLine}. <span className="tt-elapsed">{formatMessage(ui.elapsed, { time: clock(elapsed) })}</span></p>
             <button type="button" className="tt-btn tt-btn-quiet" onClick={cancel}>{ui.toolCancel}</button>
+            {waitOffer && elapsed >= (waitOffer.afterSeconds ?? Infinity) && waitOffer.freeSeconds != null && waitOffer.paidSeconds != null ? (
+              <PaywallMoments>
+                <div className="tt-wait-paywall">
+                  <WaitCompare
+                    offer={waitOffer}
+                    title="This free run is still working on your device"
+                    freeSeconds={waitOffer.freeSeconds}
+                    paidSeconds={waitOffer.paidSeconds}
+                    freeLabel="Free, on this device"
+                    paidLabel="Pro, on our server"
+                    lang={language}
+                    strong
+                  />
+                </div>
+              </PaywallMoments>
+            ) : null}
           </div>
         ) : (
-          <button type="submit" className="tt-btn tt-btn-primary" data-jtbd-action="transcribe" data-tool-primary aria-disabled={!ready && !error} onClick={() => { if (!ready && !error) { setError(ui.toolStartWaiting); setStatus("error"); } }}>{status === "success" ? ui.toolAgain : file ? ui.toolStart : ui.toolStartWaiting}</button>
+          <>
+            <button type="submit" className="tt-btn tt-btn-primary" data-jtbd-action="transcribe" data-tool-primary aria-disabled={(!ready && !error) || tooLong} onClick={() => { if (tooLong) return; if (!ready && !error) { setError(ui.toolStartWaiting); setStatus("error"); } }}>{status === "success" ? ui.toolAgain : file && !tooLong ? ui.toolStart : ui.toolStartWaiting}</button>
+            {tooLong && waitOffer && waitOffer.freeMinutes != null && waitOffer.paidMinutes != null ? (
+              <LimitCard
+                offer={waitOffer}
+                title={`This file is longer than the free ${waitOffer.freeMinutes}-minute run`}
+                freeLabel="Free, on this device"
+                paidLabel="Pro, on our server"
+                limit={{ free: waitOffer.freeMinutes, paid: waitOffer.paidMinutes, unit: "minute" }}
+                workaround="Trim it under the free length and transcribe it here."
+                lang={language}
+              />
+            ) : null}
+          </>
         )}
       </form>
 

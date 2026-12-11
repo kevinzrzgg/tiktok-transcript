@@ -6,8 +6,10 @@ import { PageIntro, DocBody, FaqList, BackToTool } from "@/components/site/DocPa
 import { SectionBody } from "@/components/site/Prose";
 import TranscriptTool from "./TranscriptTool.tsx";
 import { uiStringsFor } from "@/lib/ui-strings";
+import PlanSizesFromCatalog from "./PlanSizesFromCatalog.tsx";
 
 const ui = uiStringsFor("en");
+const fill = (t: string, values: Record<string, string>) => t.replace(/\{(\w+)\}/g, (_, k: string) => values[k] ?? "");
 
 // Neighbours the reader needs next: labels come from the routes' own nav copy.
 const related = ["/", "/how-to-get-tiktok-transcript/", "/pricing/", "/methodology/"]
@@ -18,11 +20,27 @@ const related = ["/", "/how-to-get-tiktok-transcript/", "/pricing/", "/methodolo
 export default function TikTokVideoToTextPage({ content: c }: { content?: PageContent }) {
   const page = (c ?? (content as unknown)) as PageContent;
   const sections = page.sections ?? [];
+  const leadIds = new Set(["what-transcribe-means", "save-then-transcribe"]);
+  const afterToolIds = ["timestamped-lines", "longer-than-10"];
+  const lead = sections.filter((s) => leadIds.has(s.id));
   const tool = sections.find((s) => s.id === "tool");
-  const rest = sections.filter((s) => s.id !== "tool");
+  const afterTool = afterToolIds
+    .map((id) => sections.find((s) => s.id === id))
+    .filter((s): s is NonNullable<typeof s> => Boolean(s));
+  const plans = sections.find((s) => s.id === "plans");
+  const rest = sections.filter((s) => s.id !== "tool" && !leadIds.has(s.id) && !afterToolIds.includes(s.id));
+  const sellable = (config as SiteConfig).publicSalesAllowed !== false;
   return (
     <div className="page doc-page">
       <PageIntro content={page} />
+      {lead.map((section) => (
+        <section key={section.id} className="ss-section" aria-labelledby={`${section.id}-h`}>
+          <div className="ss-container">
+            <h2 id={`${section.id}-h`}>{section.title}</h2>
+            <SectionBody section={section} />
+          </div>
+        </section>
+      ))}
       {tool ? (
         <section className="ss-section" aria-labelledby="tool-h">
           <div className="ss-container">
@@ -33,7 +51,22 @@ export default function TikTokVideoToTextPage({ content: c }: { content?: PageCo
           <TranscriptTool ui={ui} language="en" />
         </section>
       ) : null}
-      <DocBody sections={rest} />
+      {afterTool.map((section) => (
+        <section key={section.id} className="ss-section" aria-labelledby={`${section.id}-h`}>
+          <div className="ss-container">
+            <h2 id={`${section.id}-h`}>{section.title}</h2>
+            <SectionBody section={section} />
+          </div>
+        </section>
+      ))}
+      <DocBody
+        sections={rest}
+        extra={plans && sellable ? {
+          plans: (
+            <PlanSizesFromCatalog buyLabel={`${ui.planChoose} a plan`} groupLabel={plans.title} name="video-to-text-plan" />
+          ),
+        } : undefined}
+      />
       {page.faq?.length ? <FaqList faq={page.faq} /> : null}
       <BackToTool line={ui.closingLineOwn}>{ui.closingAction}</BackToTool>
       <nav className="ss-container" aria-label="Related pages">
