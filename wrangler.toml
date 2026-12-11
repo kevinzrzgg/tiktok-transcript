@@ -43,7 +43,7 @@ binding = "CF_VERSION_METADATA"
 
 [env.preview.vars]
 PUBLIC_SALES_ALLOWED = "true"
-PAYMENT_TEST_PRICES = '{"pro":{"price":"price_1Ul3ujRw4ltPabws7RLxFqV2","intro_coupon":"uysqsCxy"},"pro-annual":{"price":"price_1Ul3ujRw4ltPabwsuV0kk8qL"},"studio":{"price":"price_1Ul3ukRw4ltPabwsMOvd9I0V"},"studio-annual":{"price":"price_1Ul3ukRw4ltPabwsDqC4Lnm4"},"pack-100":{"price":"price_1Ul3ulRw4ltPabwsUhyyrTen"}}'
+PAYMENT_TEST_PRICES = '{"pro":{"price":"price_1Ul3ujRw4ltPabws7RLxFqV2","intro_coupon":"intro_pro_100_v2"},"pro-annual":{"price":"price_1Ul3ujRw4ltPabwsuV0kk8qL"},"studio":{"price":"price_1Ul3ukRw4ltPabwsMOvd9I0V"},"studio-annual":{"price":"price_1Ul3ukRw4ltPabwsDqC4Lnm4"},"pack-100":{"price":"price_1Ul3ulRw4ltPabwsUhyyrTen"}}'
 NEXT_PUBLIC_SITE_URL = "https://prj-f12daeaa-d3b-tiktok-transcri.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
 SHIPSITE_PROJECT_ID = "prj_f12daeaa-d3b"
@@ -67,7 +67,7 @@ binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
 PUBLIC_SALES_ALLOWED = "true"
-PAYMENT_PRICES = '{"pro":{"price":"price_1Ul3ulRw4ltPabwsF5NrmIrK","intro_coupon":"zJWTmcBT"},"pro-annual":{"price":"price_1Ul3umRw4ltPabws2soHeEgY"},"studio":{"price":"price_1Ul3umRw4ltPabwsNwKpMlgY"},"studio-annual":{"price":"price_1Ul3unRw4ltPabwsFCXUlfqM"},"pack-100":{"price":"price_1Ul3unRw4ltPabwsVjXNWZEM"}}'
+PAYMENT_PRICES = '{"pro":{"price":"price_1Ul3ulRw4ltPabwsF5NrmIrK","intro_coupon":"intro_pro_100_v2"},"pro-annual":{"price":"price_1Ul3umRw4ltPabws2soHeEgY"},"studio":{"price":"price_1Ul3umRw4ltPabwsNwKpMlgY"},"studio-annual":{"price":"price_1Ul3unRw4ltPabwsFCXUlfqM"},"pack-100":{"price":"price_1Ul3unRw4ltPabwsVjXNWZEM"}}'
 NEXT_PUBLIC_SITE_URL = "https://prj-f12daeaa-d3b-tiktok-transcri.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_f12daeaa-d3b"

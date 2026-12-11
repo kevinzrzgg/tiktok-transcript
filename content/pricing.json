@@ -10,7 +10,7 @@
       "primary": false
     },
     {
-      "label": "Start Pro at $1.20",
+      "label": "Start Pro at $1",
       "href": "/pricing/",
       "primary": true
     },
@@ -47,7 +47,7 @@
         },
         {
           "title": "Pro",
-          "body": "$1.20 for your first month, for new customers only, then $9 a month. Cancel anytime. 200 cloud video minutes a month."
+          "body": "$1 for your first month, for new customers only, then $9 a month. Cancel anytime. 200 cloud video minutes a month."
         },
         {
           "title": "Pro (yearly)",
@@ -132,7 +132,7 @@
   "faq": [
     {
       "question": "How does the first-month offer work?",
-      "answer": "New customers pay the intro price for the first month of Pro. From the second month the plan renews at its regular price until you cancel. Yearly plans and the 100-minute pack have no intro price."
+      "answer": "New customers pay $1 for the first month of Pro. From the second month the plan renews at $9 a month until you cancel. Yearly plans and the 100-minute pack have no intro price."
     },
     {
       "question": "How do I cancel?",
