@@ -11,6 +11,8 @@ export type PlanSizeRow = {
   price: string;
   perMinute: string;
   note?: string;
+  /** Intro offer: the deal figure is the large price; renewal is secondary. */
+  intro?: { amount: string; badge: string; then: string; regular: string };
 };
 
 /** A column's sizes as a vertical list of radios, with one buy button that
@@ -32,7 +34,7 @@ export default function PlanSizes({
       <ul className="plan-size-list" role="radiogroup" aria-label={groupLabel}>
         {rows.map((r) => (
           <li key={r.tier} className="plan-size-item">
-            <label className={"plan-size-row" + (selected === r.tier ? " plan-size-selected" : "")}>
+            <label className={"plan-size-row" + (selected === r.tier ? " is-selected" : "")}>
               <input
                 type="radio"
                 name={name}
@@ -45,9 +47,22 @@ export default function PlanSizes({
               <span className="plan-size-main">
                 <strong>{r.label}</strong>
                 <span>{r.minutes}</span>
-                <span>
-                  {r.price} · {r.perMinute}
-                </span>
+                {r.intro ? (
+                  <span className="plan-intro">
+                    <span className="plan-intro-figure">
+                      <span className="plan-intro-amount">{r.intro.amount}</span>
+                      <span className="plan-intro-badge">{r.intro.badge}</span>
+                    </span>
+                    <span className="plan-intro-then">
+                      {r.intro.then} <s className="plan-intro-regular">{r.intro.regular}</s> a month
+                    </span>
+                    <span className="plan-intro-rate">{r.perMinute}</span>
+                  </span>
+                ) : (
+                  <span>
+                    {r.price} · {r.perMinute}
+                  </span>
+                )}
               </span>
               {r.note ? <span className="plan-size-note">{r.note}</span> : null}
             </label>

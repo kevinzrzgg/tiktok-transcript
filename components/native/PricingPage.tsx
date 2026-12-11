@@ -38,6 +38,7 @@ export default function PricingPage() {
           price: "$1 first month, then $9 a month",
           perMinute: perMinute("$0.045"),
           note: bodyFor("Pro"),
+          intro: { amount: "$1", badge: "First month", then: "then", regular: "$9" },
         },
         {
           tier: "pro-annual",
