@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ChangeEvent, type DragEvent, type FormEvent } from "react";
 import { createMediaTranscriber, type MediaSegment } from "@/lib/media-transcription";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
+import { track } from "@/lib/shipsite-events";
 
 export type TranscriptToolStrings = UiStrings;
 
@@ -70,6 +71,7 @@ export default function TranscriptTool({ ui, language = "en" }: { ui: Transcript
   const [playing, setPlaying] = useState(false);
   const [position, setPosition] = useState(0);
   const [copied, setCopied] = useState(false);
+  const paywallSeen = useRef(false);
   const [dragging, setDragging] = useState(false);
   const [cancelNote, setCancelNote] = useState(false);
   const [timingsEstimated, setTimingsEstimated] = useState(false);
@@ -85,6 +87,15 @@ export default function TranscriptTool({ ui, language = "en" }: { ui: Transcript
   const startedAt = useRef(0);
 
   useEffect(() => () => { abortRef.current?.abort(); transcriber.current?.dispose(); if (timerRef.current) clearInterval(timerRef.current); }, []);
+
+  // The offer is mounted only after a result, so the kit's scan of a card that was never in the first DOM
+  // does not fire. Record paywall_shown once, with the reason the card names, when that offer is shown.
+  useEffect(() => {
+    if (status !== "success" || paywallSeen.current) return;
+    paywallSeen.current = true;
+    track("paywall_shown", { moment: "export", reason: "better-quality", offer: "cloud-minutes" });
+  }, [status]);
+
   useEffect(() => {
     if (!file) { setSourceUrl(null); return; }
     const url = URL.createObjectURL(file);
@@ -110,6 +121,8 @@ export default function TranscriptTool({ ui, language = "en" }: { ui: Transcript
 
   async function run() {
     if (!file) { if (!error) { setError(ui.toolStartWaiting); inputRef.current?.focus(); } return; }
+    // "Used the tool": the visitor pressed Transcribe with a real file. The kit only watches ToolFrame, and this tool is not one.
+    track("task_start", { tool: "tiktok-transcript" });
     const engine = transcriber.current!;
     const controller = new AbortController();
     abortRef.current = controller;
@@ -135,12 +148,14 @@ export default function TranscriptTool({ ui, language = "en" }: { ui: Transcript
       setLines(timed);
       setProgress(100);
       setStatus("success");
+      track("task_complete", { tool: "tiktok-transcript" });
     } catch (reason) {
       if (controller.signal.aborted) { setCancelNote(true); setStatus("idle"); }
       else if (reason instanceof Error && reason.message === "No speech detected") {
         durationRef.current = 0; setDuration(0);
         setLines([{ start: 0, end: 0, text: ui.noSpeech }]);
         setProgress(100); setStatus("success");
+        track("task_complete", { tool: "tiktok-transcript" });
       } else if (reason instanceof Error && "partialText" in reason && (reason as { partialText: string | null }).partialText) {
         // The words were heard but their exact times failed: show them with even, estimated times.
         const parts = (reason as { partialText: string }).partialText.split(/(?<=[.!?])\s+/).filter((t) => t.trim());
@@ -148,9 +163,11 @@ export default function TranscriptTool({ ui, language = "en" }: { ui: Transcript
         setLines(parts.map((text, i) => ({ start: i * each, end: (i + 1) * each, text: text.trim() })));
         setTimingsEstimated(true);
         setProgress(100); setStatus("success");
+        track("task_complete", { tool: "tiktok-transcript" });
       } else {
         setError(reason instanceof Error ? reason.message : ui.errorGeneric);
         setStatus("error");
+        track("task_error", { tool: "tiktok-transcript" });
       }
     } finally {
       if (timerRef.current) clearInterval(timerRef.current);
@@ -240,7 +257,7 @@ export default function TranscriptTool({ ui, language = "en" }: { ui: Transcript
           </ol>
 
           <div className="tt-actions">
-            <button type="button" className="tt-btn tt-btn-quiet" onClick={copy} disabled={!hasSpeech}>{copied ? ui.toolCopied : ui.toolCopy}</button>
+            <button type="button" className="tt-btn tt-btn-quiet" data-shipsite-export="copy" onClick={copy} disabled={!hasSpeech}>{copied ? ui.toolCopied : ui.toolCopy}</button>
             {hasSpeech && (<>
               <button type="button" className="tt-btn tt-btn-quiet" onClick={() => download(`${base}.txt`, toTxt(lines), "text/plain")} data-shipsite-export="txt">{ui.toolDownloadTxt}</button>
               <button type="button" className="tt-btn tt-btn-quiet" onClick={() => download(`${base}.srt`, toSrt(lines), "application/x-subrip")} data-shipsite-export="srt">{ui.toolDownloadSrt}</button>
@@ -248,6 +265,19 @@ export default function TranscriptTool({ ui, language = "en" }: { ui: Transcript
             </>)}
           </div>
         </div>
+      )}
+      {status === "success" && (
+        <aside
+          className="tt-paywall"
+          data-shipsite-paywall=""
+          data-shipsite-moment="export"
+          data-shipsite-reason="better-quality"
+          data-shipsite-offer="cloud-minutes"
+          aria-label="Faster cloud transcription"
+        >
+          <p>Want this back faster, on a longer clip? Cloud minutes run the same job off your device. Prices are on the plans page.</p>
+          <a className="tt-btn tt-btn-quiet" href="/pricing/" data-shipsite-cta="" data-shipsite-moment="export" data-shipsite-reason="better-quality">See plans</a>
+        </aside>
       )}
       <span className="tt-lang" hidden data-language={language} />
     </section>
