@@ -116,4 +116,11 @@
 .plan-size-row.is-selected { border-color: var(--accent); background: var(--surface-alt); }
 .plan-size-main { display: flex; flex-direction: column; gap: 2px; }
 .plan-size-note { grid-column: 2; font-size: 0.875rem; color: #5a5538; }
+.plan-intro { display: flex; flex-direction: column; gap: 2px; align-items: flex-start; }
+.plan-intro-figure { display: flex; align-items: baseline; gap: 8px; }
+.plan-intro-amount { font-size: 2rem; font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; color: var(--color-foreground); }
+.plan-intro-badge { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.02em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; background: var(--accent); color: var(--on-accent); }
+.plan-intro-then { font-size: 0.875rem; color: var(--color-muted); }
+.plan-intro-regular { text-decoration: line-through; color: var(--color-foreground); }
+.plan-intro-rate { font-size: 0.875rem; color: var(--color-muted); }
 .page-close-line { margin: 0 0 12px; }
