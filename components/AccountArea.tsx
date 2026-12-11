@@ -142,9 +142,12 @@ const look: Record<string, CSSProperties> = {
   list: { display: "grid", gap: "8px", width: "100%" },
   signIn: { display: "inline-flex", alignItems: "center", minHeight: "40px", padding: "8px 16px", border: "1px solid var(--accent, currentColor)", borderRadius: "var(--radius-control, 10px)", background: "var(--accent, transparent)", color: "var(--on-accent, inherit)", font: "inherit", fontWeight: 600, textDecoration: "none", whiteSpace: "nowrap", cursor: "pointer" },
   disabled: { opacity: 0.6, cursor: "not-allowed" },
-  trigger: { display: "inline-flex", alignItems: "center", gap: "8px", minHeight: "40px", padding: "4px 10px 4px 4px", border: "1px solid var(--line, rgba(127, 127, 127, 0.35))", borderRadius: "999px", background: "transparent", color: "var(--text, inherit)", font: "inherit", cursor: "pointer", maxWidth: "220px" },
-  avatar: { flex: "0 0 auto", display: "inline-grid", placeItems: "center", width: "32px", height: "32px", borderRadius: "999px", overflow: "hidden", background: "var(--accent, CanvasText)", color: "var(--on-accent, Canvas)", fontWeight: 700, fontSize: "0.875rem" },
-  name: { overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" },
+  trigger: { display: "inline-grid", gridTemplateColumns: "28px minmax(0, 1fr)", alignItems: "center", columnGap: "8px", height: "40px", padding: 0, color: "var(--text, inherit)", font: "inherit", maxWidth: "168px" },
+  avatar: { flex: "0 0 auto", display: "inline-grid", placeItems: "center", width: "28px", height: "28px", borderRadius: "999px", overflow: "hidden", background: "var(--accent, CanvasText)", color: "var(--on-accent, Canvas)", fontWeight: 700, fontSize: "0.8125rem", lineHeight: 1 },
+  identity: { display: "flex", flexDirection: "column", justifyContent: "center", minWidth: 0, height: "40px" },
+  nameBtn: { display: "flex", alignItems: "center", width: "100%", height: "20px", margin: 0, padding: 0, border: "none", background: "transparent", color: "inherit", font: "inherit", textAlign: "start", cursor: "pointer", lineHeight: "20px" },
+  name: { display: "block", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", maxWidth: "124px", fontWeight: 600, fontSize: "13px", lineHeight: "16px" },
+  upgrade: { display: "block", height: "16px", margin: 0, fontSize: "12px", fontWeight: 600, color: "var(--accent, inherit)", textDecoration: "underline", textUnderlineOffset: "2px", lineHeight: "16px" },
   menu: { position: "absolute", insetInlineEnd: 0, top: "calc(100% + 8px)", zIndex: 50, display: "grid", gap: "2px", minWidth: "220px", padding: "8px", background: "var(--surface, Canvas)", color: "var(--text, CanvasText)", border: "1px solid var(--line, rgba(127, 127, 127, 0.35))", borderRadius: "var(--radius, 12px)", boxShadow: "0 12px 32px rgba(0, 0, 0, 0.16)" },
   meta: { margin: 0, padding: "6px 10px", fontSize: "0.875rem", color: "var(--text-muted, inherit)", overflowWrap: "anywhere" },
   item: { display: "block", width: "100%", padding: "10px", border: "none", borderRadius: "var(--radius-control, 8px)", background: "transparent", color: "var(--text, inherit)", font: "inherit", textAlign: "start", textDecoration: "none", cursor: "pointer" },
@@ -160,7 +163,7 @@ function Avatar({ user }: { user: AccountUser }) {
   return (
     <span aria-hidden="true" style={look.avatar}>
       {user.picture && !broken
-        ? <img src={user.picture} alt="" width={32} height={32} referrerPolicy="no-referrer" onError={() => setBroken(true)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+        ? <img src={user.picture} alt="" width={28} height={28} referrerPolicy="no-referrer" onError={() => setBroken(true)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
         : displayName(user).charAt(0).toUpperCase()}
     </span>
   );
@@ -202,29 +205,44 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
 
   const { user, plan, subscription } = account;
   const shownPlan = planName?.(plan) ?? (plan === "free" ? "Free" : plan.charAt(0).toUpperCase() + plan.slice(1));
+  const showUpgrade = !subscription && plan === "free";
   const items = (
     <>
       <p style={look.meta}>{user.email}<br />{words.plan(shownPlan)}</p>
       {subscription
         ? <a href={portalHref} data-shipsite-billing-portal="true" style={look.item}>{words.manage}</a>
-        : plan === "free" ? <a href={pricingHref} style={look.item}>{words.upgrade}</a> : null}
+        : showUpgrade ? <a href={pricingHref} style={look.item}>{words.upgrade}</a> : null}
       <button type="button" data-shipsite-sign-out="true" onClick={leave} style={look.item}>{words.signOut}</button>
     </>
+  );
+  const chip = (
+    <span style={look.trigger}>
+      <Avatar user={user} />
+      <span style={look.identity}>
+        <button type="button" aria-expanded={open} aria-controls={menuId} aria-label={`${words.account}: ${displayName(user)}`} onClick={() => setOpen((was) => !was)} style={look.nameBtn}>
+          <span style={look.name}>{displayName(user)}</span>
+        </button>
+        {showUpgrade ? <a href={pricingHref} style={look.upgrade}>{words.upgrade}</a> : null}
+      </span>
+    </span>
   );
   if (layout === "list") {
     return (
       <div ref={root} className={className} data-shipsite-account="signed-in" style={look.list}>
-        <span style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}><Avatar user={user} /><span style={look.name}>{displayName(user)}</span></span>
+        <span style={{ display: "flex", alignItems: "center", gap: "8px", minWidth: 0 }}>
+          <Avatar user={user} />
+          <button type="button" aria-expanded={open} aria-controls={menuId} aria-label={`${words.account}: ${displayName(user)}`} onClick={() => setOpen((was) => !was)} style={{ ...look.nameBtn, height: "28px" }}>
+            <span style={{ ...look.name, maxWidth: "100%", fontSize: "0.9375rem", lineHeight: "28px" }}>{displayName(user)}</span>
+          </button>
+        </span>
+        {showUpgrade ? <a href={pricingHref} style={look.upgrade}>{words.upgrade}</a> : null}
         {items}
       </div>
     );
   }
   return (
-    <div ref={root} className={className} data-shipsite-account="signed-in" style={look.area}>
-      <button type="button" aria-expanded={open} aria-controls={menuId} aria-label={`${words.account}: ${displayName(user)}`} onClick={() => setOpen((was) => !was)} style={look.trigger}>
-        <Avatar user={user} />
-        <span style={look.name}>{displayName(user)}</span>
-      </button>
+    <div ref={root} className={className} data-shipsite-account="signed-in" style={{ ...look.area, maxWidth: "200px" }}>
+      {chip}
       {open ? <div id={menuId} style={look.menu}>{items}</div> : null}
     </div>
   );
