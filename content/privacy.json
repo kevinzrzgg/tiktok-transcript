@@ -1,71 +1,39 @@
 {
-  "title": "Tiktok Transcript privacy policy",
-  "description": "What Tiktok Transcript stores: nothing from transcripts made on your device, the input of paid cloud minutes, your account email, payments and contact messages, and how to ask for deletion.",
-  "h1": "Tiktok Transcript privacy policy",
-  "heroText": "This page says what Tiktok Transcript collects, why, and how to ask for it to be deleted. Tiktok Transcript is an independent site run by its owner, with no company or team behind it.",
-  "ctas": [
-    {
-      "label": "Use the free transcript tool",
-      "href": "/",
-      "primary": false
-    }
-  ],
+  "title": "Privacy Policy — Tiktok Transcript",
+  "description": "How Tiktok Transcript handles your data: the free tool uploads nothing, cloud minutes send your input to the server, and files are not kept.",
+  "h1": "Privacy policy",
+  "heroText": "This site runs one free tool and a paid option, and they handle your data differently. This page says exactly how.",
+  "ctas": [],
   "sections": [
     {
-      "id": "what-is-stored",
-      "title": "What is stored, and when",
-      "body": "The two ways of making a transcript send different things.",
-      "items": [
-        {
-          "title": "Free use on your device",
-          "body": "The video's audio and the transcript are processed in your browser and that file is never uploaded. No transcript, link or account is stored by this site."
-        },
-        {
-          "title": "Paid cloud minutes",
-          "body": "Each cloud video minute sends your video's audio to the site's server and on to the speech-to-text provider that turns it into text. This is needed to make the paid transcript."
-        },
-        {
-          "title": "Your account",
-          "body": "Buying a plan creates an account with your email address. It identifies your plan and minutes."
-        },
-        {
-          "title": "Payments",
-          "body": "Card details go to the payment processor and never touch this site. The site keeps a record of the order."
-        },
-        {
-          "title": "Messages",
-          "body": "What you write through the [contact form](/contact/) is kept by the site so it can be read and answered."
-        },
-        {
-          "title": "Cookies and usage data",
-          "body": "When signing in is available, the site sets one session cookie that keeps you signed in. It sets no advertising cookies and does not track you across other sites."
-        }
-      ]
+      "id": "free-tool",
+      "title": "The free transcription",
+      "body": "When you transcribe for free, the conversion happens in your own browser. Your video or audio file is never uploaded, never stored on any server, and no transcript is saved after you close the page. No account is created and no usage log identifies you."
     },
     {
-      "id": "your-rights",
-      "title": "Your rights",
-      "body": "Ask for a copy of your data or for it to be deleted through the contact form, with the email on your account. Deleting an account ends its plan, and the rules for paid periods are on the [refunds page](/refunds/). The rules for using the site are in the [terms of service](/terms/)."
+      "id": "cloud-minutes",
+      "title": "The paid cloud minutes",
+      "body": "Cloud minutes run on the site's server, so using them sends your input file to that server. The input is processed to produce your transcript and is not kept after the job finishes. We store your account email and a record of the minutes you used, because the plan bills by the minute."
+    },
+    {
+      "id": "payments",
+      "title": "Payments and cookies",
+      "body": "Payments are handled by our payment provider, which receives only the details needed to take the payment. The site uses a small number of cookies to keep your session working; no advertising cookies are set. See the [cookie policy](/cookies/) for the full list. Questions or deletion requests go through the message form on the [contact page](/contact/), and the terms are on the [terms page](/terms/)."
     },
     {
       "id": "your-files",
       "title": "Your Files",
-      "body": "Processing that runs on your device, which is what the free tool does, uploads no file: the video never leaves your browser. If cloud processing is connected and you choose it, the file is uploaded to the operator's own storage, kept only as long as the job needs it and deleted when it finishes, shared with no one else. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+      "body": "Files processed in the cloud are uploaded to the operator's own storage. The switch beside the upload control is on by default: while it is on, a file is kept for at most 7 days, used only to test and improve this tool's quality, shared with no one else, and then deleted automatically with the deletion checked; with it off, the file is deleted as soon as the job finishes. Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "Article",
-    "headline": "Tiktok Transcript privacy policy",
-    "author": {
-      "@type": "Organization",
-      "name": "Tiktok Transcript",
-      "url": "https://site.example/"
-    },
+    "headline": "Privacy Policy",
     "publisher": {
       "@type": "Organization",
       "name": "Tiktok Transcript",
-      "url": "https://site.example/"
+      "url": "https://tiktok-transcript.com/"
     }
   }
 }

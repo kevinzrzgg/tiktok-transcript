@@ -1,0 +1,44 @@
+{
+  "title": "Cookie Policy — Tiktok Transcript",
+  "description": "Which cookies Tiktok Transcript sets: the sign-in session, checkout preferences, payment provider cookies, and how to control them.",
+  "h1": "Cookie Policy",
+  "heroText": "",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-we-set",
+      "title": "What cookies this site sets",
+      "body": "Tiktok Transcript keeps cookies to a short list. The free tool runs on your own device and sets none. Cookies appear only when you use an account or buy a plan.",
+      "items": [
+        {
+          "title": "Sign-in session",
+          "body": "When you sign in, a session cookie keeps you logged in while you use paid cloud minutes. It is deleted when you sign out."
+        },
+        {
+          "title": "Checkout preference",
+          "body": "If you choose monthly or yearly billing, a small cookie remembers that choice on the pricing page so the next visit opens where you left off."
+        },
+        {
+          "title": "Payment provider",
+          "body": "Checkout runs on our payment provider, which may set its own cookies during payment to process the charge securely. We do not control those cookies; their use is described by the provider at checkout."
+        }
+      ]
+    },
+    {
+      "id": "what-we-do-not-do",
+      "title": "What we do not do with cookies",
+      "body": "No advertising cookies, no cross-site trackers, no cookie-based profiling. We do not follow you between other sites or share cookie data with advertisers. Data handling around cookies is described further in the [privacy policy](/privacy/)."
+    },
+    {
+      "id": "controlling-cookies",
+      "title": "Controlling cookies",
+      "body": "You can clear or block cookies in your browser settings at any time. Blocking them costs you only convenience: the tool itself works without any cookie, and a blocked session cookie simply means you sign in again on your next visit."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Cookie Policy — Tiktok Transcript",
+    "url": "https://tiktok-transcript.com/cookies/"
+  }
+}

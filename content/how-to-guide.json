@@ -1,0 +1,193 @@
+{
+  "title": "How to Get a TikTok Transcript (3 Free Ways) — Tiktok Transcript",
+  "description": "Three free ways to get a TikTok transcript: the app's captions, a browser tool that transcribes on your own device, or typing it out. Steps, formats, no sign-up.",
+  "h1": "How to Get a TikTok Transcript",
+  "heroText": "There are three working ways to get a TikTok transcript: read the captions the app can already show you, transcribe the audio file in your browser with [the free video-to-text tool](/tiktok-video-to-text/), or type a short clip out by hand. The first two cost nothing and need no account. Way two is the one to pick when you want every word with timestamps you can copy or download.",
+  "ctas": [
+    {
+      "label": "Transcribe a TikTok video now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Open the video-to-text tool",
+      "href": "/tiktok-video-to-text/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "steps",
+      "title": "3 ways, step by step",
+      "body": "Each way takes a few minutes. Way 1 suits a video you only want to skim, way 2 gives you a file you can reuse, and way 3 suits a clip under a minute.",
+      "steps": [
+        {
+          "title": "Read the video's own captions",
+          "body": "Open the video in the TikTok app and tap the screen. If the creator added captions — their own or the app's auto captions — the text appears over the video and follows the speech. Screenshot each screen of text, then copy the words from the screenshots or type them into a note. This needs no extra tool, but TikTok hands you no selectable file, so it only suits a short clip you want to skim."
+        },
+        {
+          "title": "Transcribe the audio in your browser",
+          "body": "Save the video file to your device, then open [the free tool](/) and upload it. MP4, MOV, WEBM, M4A and WAV all work. The tool turns the speech into text on your own device, so the file is never uploaded, and it returns a transcript with timestamps beside every line. Read it in the page, copy it to your clipboard, or download it as TXT, SRT or VTT. There is no account, no payment and no daily count on this path."
+        },
+        {
+          "title": "Type it out for a very short clip",
+          "body": "For a clip you plan to quote, playing it twice and typing the words yourself is often faster than any setup. Play the video in a player that lets you slow the speed, pause after each sentence, and type what you hear into a document. Add your own timestamps if you will reuse the text against the video, or leave them out for a clean quote."
+        }
+      ]
+    },
+    {
+      "id": "no-captions",
+      "title": "When the video has no captions",
+      "body": "Some videos carry no captions at all, and some of the captions you do find are wrong. Both have the same fix: transcribe the audio yourself.",
+      "items": [
+        {
+          "title": "The creator never added captions",
+          "body": "Captions are optional on TikTok. Plenty of videos ship with none, and the app shows nothing to copy. Transcribing the audio file directly is the only way to get text from them."
+        },
+        {
+          "title": "The automatic captions misheard",
+          "body": "Music, overlapping voices, noisy rooms and heavy accents all degrade speech to text, so auto captions can drop words or mangle names. A transcript made from the audio, which you can correct as you read, is usually closer to what was said."
+        },
+        {
+          "title": "The captions are burned into the picture",
+          "body": "Stylised captions baked into the frames cannot be selected or copied, and a screenshot of them is still just an image. Audio transcription sidesteps the styling and returns plain text."
+        },
+        {
+          "title": "When your device is not enough",
+          "body": "A long video or an older device can make the browser path slow. Paid cloud minutes transcribe the same file on a stronger cloud model; see the [pricing page](/pricing/) for what they cost."
+        }
+      ]
+    },
+    {
+      "id": "formats",
+      "title": "Choosing the export format",
+      "body": "A transcript is only useful in the shape your next step needs. The tool's three download formats map to them directly.",
+      "items": [
+        {
+          "title": "What the timestamps look like",
+          "body": "SRT and VTT mark each line with its start and end time, so 00:04 means four seconds in. TXT drops the timing and keeps only the words."
+        },
+        {
+          "title": "Fixing a mistake before you reuse it",
+          "body": "Every format opens in a plain text editor, so you can correct a name or delete a false start in seconds."
+        }
+      ],
+      "table": {
+        "caption": "What each export format contains",
+        "columns": [
+          "Format",
+          "What it contains",
+          "Use it for"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "TXT",
+              "Plain words, no timing",
+              "Reading, quoting, pasting into notes or a ChatGPT prompt"
+            ],
+            "status": "working",
+            "recordKey": "format-txt"
+          },
+          {
+            "cells": [
+              "SRT",
+              "Numbered blocks with start and end timestamps",
+              "Adding subtitles in most video editors"
+            ],
+            "status": "working",
+            "recordKey": "format-srt"
+          },
+          {
+            "cells": [
+              "VTT",
+              "Timing plus styling cues",
+              "Web players and HTML5 video"
+            ],
+            "status": "working",
+            "recordKey": "format-vtt"
+          },
+          {
+            "cells": [
+              "Copy to clipboard",
+              "The text, no file",
+              "Pasting straight into an editor or document"
+            ],
+            "status": "working",
+            "recordKey": "format-clipboard"
+          }
+        ],
+        "lastCheckedAt": "2026-12-08"
+      }
+    },
+    {
+      "id": "next",
+      "title": "Get your transcript now",
+      "body": "The free tool is on the home page, ready for your file."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is the tool free to use?",
+      "answer": "Transcription on your own device is free, with no account and no daily count. What costs money is the optional cloud path: paid plans buy cloud audio minutes for jobs you want finished faster or more accurately than your device can manage."
+    },
+    {
+      "question": "Can I transcribe a video I only have a link to?",
+      "answer": "The tool works on a video file saved on your device, not on a link. Save the clip to your device first, then upload the file. The site never signs into your TikTok account."
+    },
+    {
+      "question": "What about a private video?",
+      "answer": "If the private video is one you can save to your own device, the tool treats it like any other file. The free path runs in your browser and the file is never uploaded, and you never give the site access to your account."
+    },
+    {
+      "question": "Who can see my file and the transcript?",
+      "answer": "On the device path, nobody: the work happens in your browser and nothing leaves your machine. A cloud minute is different — it sends your input to the site's server to be transcribed there. The details are on [How Our Transcripts Are Made](/methodology/)."
+    },
+    {
+      "question": "Do I need to install anything?",
+      "answer": "No. The tool runs in a recent browser on your computer or phone, with nothing to install. [About Tiktok Transcript](/about/) explains how the site works."
+    },
+    {
+      "question": "Is it okay to transcribe someone else's video?",
+      "answer": "Treat the transcript like the video itself: the words belong to its creator. Use them for your own notes, research or accessibility, and get permission before republishing. TikTok's own terms set the rules for reusing platform content — read [TikTok's Terms of Service](https://www.tiktok.com/legal/terms-of-service) before you republish someone else's material."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://tiktok-transcript.com/how-to-get-tiktok-transcript/#article",
+        "headline": "How to Get a TikTok Transcript (3 Free Ways)",
+        "author": {
+          "@type": "Organization",
+          "name": "Tiktok Transcript",
+          "url": "https://tiktok-transcript.com/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Tiktok Transcript",
+          "url": "https://tiktok-transcript.com/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://tiktok-transcript.com/how-to-get-tiktok-transcript/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://tiktok-transcript.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "How to get a transcript",
+            "item": "https://tiktok-transcript.com/how-to-get-tiktok-transcript/"
+          }
+        ]
+      }
+    ]
+  }
+}

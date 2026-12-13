@@ -1,0 +1,168 @@
+{
+  "title": "TikTok Video to Text — Free Online Converter | Tiktok Transcript",
+  "description": "Convert a TikTok video to text free in your browser. Upload the clip, get a transcript with timestamps, and copy it or save it as TXT, SRT or VTT.",
+  "h1": "TikTok video to text",
+  "heroText": "Upload a TikTok video in MP4, MOV, WEBM, M4A or WAV and this free converter turns the speech into text right in your browser, with timestamps and nothing uploaded. You get a searchable transcript you can copy in one click or save as TXT, SRT or VTT. If you only have the video's share link, the guide to getting a TikTok transcript shows the three ways to get the file first.",
+  "ctas": [
+    {
+      "label": "Transcribe my video",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See how to get a transcript",
+      "href": "/how-to-get-tiktok-transcript/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How the video to text conversion works",
+      "body": "Three steps, one screen. Your file stays on your device unless you buy cloud minutes.",
+      "steps": [
+        {
+          "title": "Add your clip",
+          "body": "Pick a TikTok video you saved to your phone or computer. MP4, MOV, WEBM, M4A and WAV all work. To get the clip into your gallery, in the TikTok app tap Share and then Save video; Copy link only copies the video's URL to your clipboard. This converter reads the file you upload, not a URL."
+        },
+        {
+          "title": "Read the transcript as it finishes",
+          "body": "Your device transcribes the audio locally, so playback, editing and transcription run side by side. Every spoken line arrives with its timestamp, and the whole text stays searchable as it grows."
+        },
+        {
+          "title": "Copy or download it",
+          "body": "Copy the full transcript to your clipboard, or download it as TXT for plain text, SRT or VTT if you need timed caption files for an editor. The download buttons sit beside the transcript; no account is needed for any of it."
+        }
+      ]
+    },
+    {
+      "id": "limitations",
+      "title": "What the free converter does and does not do",
+      "body": "The free tool runs entirely on the device you are using, which sets honest limits. None of them hide your file or block a result.",
+      "items": [
+        {
+          "title": "Quality depends on your device",
+          "body": "On-device transcription trades some accuracy for privacy and zero cost. Heavy accents, music beds and fast speech come out rougher than a studio service. For the best accuracy, the cloud minutes on the paid plans use a stronger cloud model."
+        },
+        {
+          "title": "Uploaded files only",
+          "body": "The converter reads a video or audio file you upload from your device. It does not fetch a video from a link for you, and it cannot open a private or deleted video: save the clip to your gallery first."
+        },
+        {
+          "title": "Very long videos are slow",
+          "body": "A long video takes about as long to transcribe as it took to speak, because your own processor does the work. For hour-long files the paid cloud minutes finish in minutes."
+        }
+      ]
+    },
+    {
+      "id": "outputs",
+      "title": "TXT, SRT and VTT: pick the format that fits",
+      "body": "One transcript, three exports, so you never convert it again.",
+      "items": [
+        {
+          "title": "TXT",
+          "body": "Plain text with the timestamps kept as prefixes. Paste it into notes, a blog draft, a ChatGPT prompt or a search box to find the moment you need."
+        },
+        {
+          "title": "SRT",
+          "body": "The caption format most editors take as is. Drop it on the timeline and the lines land where they were spoken."
+        },
+        {
+          "title": "VTT",
+          "body": "The web caption format for players on your own site. Same timing, slightly different headers, one download away."
+        }
+      ]
+    },
+    {
+      "id": "why-local",
+      "title": "Why the free transcription runs on your device",
+      "body": "Because your browser does the work, no file is ever uploaded and there is no sign-up wall, no queue and no daily count. You can run ten clips in a row and nobody counts them. This is also why the free result is genuinely free: it costs the site nothing per use, so there is nothing to meter. The trade is accuracy and speed, and the paid cloud minutes exist exactly for the jobs where that trade hurts."
+    },
+    {
+      "id": "close",
+      "title": "Turn a TikTok video into text now",
+      "body": "The converter is at the top of this page and it is ready. No account needed, and your file never leaves your device when you transcribe free."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How long can my video be?",
+      "answer": "There is no set limit, but a free transcription runs on your own processor and takes roughly as long as the video itself. A ten-minute clip takes about ten minutes. For long files, the paid cloud minutes finish far faster."
+    },
+    {
+      "question": "Will my video be uploaded anywhere?",
+      "answer": "Not on the free tool. The transcription happens inside your browser and nothing is sent to any server. Only the paid cloud minutes send your input to the site's server, and it is not kept after the job finishes."
+    },
+    {
+      "question": "What languages does it understand?",
+      "answer": "The tool transcribes speech in the video you give it, in the language it hears. Accuracy is best on clear speech; music-heavy clips, strong accents and overlapping voices come out rougher, especially on the free on-device transcription."
+    },
+    {
+      "question": "Can I transcribe a video from a link?",
+      "answer": "No. This converter reads a file you upload, not a URL. Save the TikTok video to your device first; the guide on how to get a transcript walks through the three ways to get the file."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Tiktok Transcript",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any (web browser)",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Free TikTok video to text converter that runs in your browser and returns a timestamped transcript you can copy or export as TXT, SRT or VTT."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How long can my video be?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "There is no set limit, but a free transcription runs on your own processor and takes roughly as long as the video itself. For long files, the paid cloud minutes finish far faster."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will my video be uploaded anywhere?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not on the free tool. The transcription happens inside your browser and nothing is sent to any server."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I transcribe a video from a link?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. This converter reads a file you upload, not a URL."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://tiktok-transcript.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "TikTok video to text",
+            "item": "https://tiktok-transcript.com/tiktok-video-to-text/"
+          }
+        ]
+      }
+    ]
+  }
+}
