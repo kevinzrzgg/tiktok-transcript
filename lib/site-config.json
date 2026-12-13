@@ -362,7 +362,25 @@
     "href": "/pricing/"
   }
 ],
-  "navGroups": [],
+  "navGroups": [
+  {
+    "label": "Guides",
+    "items": [
+      {
+        "label": "TikTok video to text",
+        "href": "/tiktok-video-to-text/"
+      },
+      {
+        "label": "How to get a transcript",
+        "href": "/how-to-get-tiktok-transcript/"
+      },
+      {
+        "label": "Methodology",
+        "href": "/methodology/"
+      }
+    ]
+  }
+],
   "navMore": [],
   "design": {
   "background": "#263339",
@@ -1240,7 +1258,7 @@
   "billingE2E": false,
   "backendMode": "WORKER_REQUIRED"
 },
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700&display=swap"],
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&display=swap","https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&display=swap"],
   "ogImage": "/images/hero-saved-clip.png",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [

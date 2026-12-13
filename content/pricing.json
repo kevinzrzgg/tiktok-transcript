@@ -84,6 +84,7 @@
       "table": {
         "caption": "Plan comparison",
         "columns": [
+          "",
           "Free",
           "Pro",
           "Studio",
@@ -95,7 +96,8 @@
               "Cloud minutes",
               "— runs on your device",
               "120 a month",
-              "480 a month"
+              "480 a month",
+              "120 minutes, once"
             ],
             "status": "working",
             "recordKey": "plan-minutes"
@@ -105,7 +107,8 @@
               "Minutes expire",
               "—",
               "Reset each month",
-              "Reset each month"
+              "Reset each month",
+              "Never"
             ],
             "status": "working",
             "recordKey": "plan-expiry"
@@ -115,6 +118,7 @@
               "First-month price",
               "—",
               "Yes, $1.29 for new customers",
+              "—",
               "—"
             ],
             "status": "working",
@@ -125,7 +129,8 @@
               "Yearly billing",
               "—",
               "$90 a year",
-              "$240 a year"
+              "$240 a year",
+              "—"
             ],
             "status": "working",
             "recordKey": "plan-yearly"
@@ -135,7 +140,8 @@
               "Best for",
               "Trying the tool",
               "A regular creator",
-              "Volume weeks"
+              "Volume weeks",
+              "A one-off project"
             ],
             "status": "working",
             "recordKey": "plan-fit"

@@ -1,5 +1,6 @@
 // The site's own API routes, imported by worker.mjs. Every route answers
 import { handleEvents, handleResultsCount } from "./events.mjs";
+import { WaffoPancake, verifyWebhook } from "@waffo/pancake-ts";
 // honestly when the owner has not connected its service yet.
 const json = (body, status = 200, headers = {}) =>
   new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", ...headers } });
@@ -69,7 +70,17 @@ async function handleAuth(request, env, url) {
     const account = await currentAccount(request, env);
     if (!account) return json({ signed_in: false, plan: "free" }, 401);
     const purchase = await activePurchase(env, account.id, account.email);
-    return json({ signed_in: true, email: account.email, plan: purchase?.plan ?? "free", period: purchase?.period ?? null, subscription: Boolean(purchase && purchase.period !== "once") });
+    // Metered units left: the tier's minutes minus what this account's completed
+    // cloud jobs used in the last 30 days — the same window the transcription route
+    // checks before it charges anything (contract metered_units_per_month).
+    let minutesLeft = null;
+    if (purchase && TIERS[purchase.plan]?.minutes > 0) {
+      const used = await env.DB.prepare(
+        "SELECT COALESCE(SUM(seconds), 0) AS used FROM jobs WHERE account_id = ? AND status = 'complete' AND created_at >= datetime('now', '-31 days')"
+      ).bind(account.id).first();
+      minutesLeft = Math.max(0, TIERS[purchase.plan].minutes - Math.ceil(Number(used?.used ?? 0)));
+    }
+    return json({ signed_in: true, email: account.email, plan: purchase?.plan ?? "free", period: purchase?.period ?? null, subscription: Boolean(purchase && purchase.period !== "once"), minutes_left: minutesLeft });
   }
   if (p === "/api/auth/logout") {
     const token = readCookie(request);
@@ -189,279 +200,353 @@ async function handleAuth(request, env, url) {
   });
 }
 
-// ----- payments (Stripe) -----
-function paymentConfig(env) {
-  const mode = env.SHIPSITE_ENVIRONMENT === "production" ? "live" : "test";
-  const key = env.SHIPSITE_ENVIRONMENT === "production" ? env.PAYMENT_SECRET_KEY : env.PAYMENT_TEST_SECRET_KEY;
-  const prices = env.SHIPSITE_ENVIRONMENT === "production" ? env.PAYMENT_PRICES : env.PAYMENT_TEST_PRICES;
-  return { mode, key, prices: safeParse(prices) ?? {}, publicSales: env.PUBLIC_SALES_ALLOWED === "true" };
-}
-const safeParse = (s) => { try { return s ? JSON.parse(s) : null; } catch { return null; } };
+// ----- payments (Waffo Pancake — the owner's payment platform) -----
+// The catalog (products, prices, the first-month coupon) lives in the owner's Waffo
+// store; wrangler.toml maps each tier to its product id per environment (PAYMENT_PRICES
+// live, PAYMENT_TEST_PRICES test). This code opens Waffo's own hosted checkout and
+// keeps the store's webhook honest: verify with the SDK's built-in platform key,
+// deduplicate on (eventType, eventId), then record the purchase.
 const TIERS = {
-  pro: { name: "Pro", amount: 9, period: "month", minutes: 200 },
-  studio: { name: "Studio", amount: 19, period: "month", minutes: 600 },
-  "pro-annual": { name: "Pro (yearly)", amount: 90, period: "year", minutes: 200 },
-  "studio-annual": { name: "Studio (yearly)", amount: 190, period: "year", minutes: 600 },
+  pro: { name: "Pro", amount: 9, period: "month", minutes: 120, max_video_minutes: 60 },
+  "pro-annual": { name: "Pro (yearly)", amount: 90, period: "year", minutes: 120, max_video_minutes: 60 },
+  studio: { name: "Studio", amount: 24, period: "month", minutes: 480, max_video_minutes: 60, batch_files: 10 },
+  "studio-annual": { name: "Studio (yearly)", amount: 240, period: "year", minutes: 480, max_video_minutes: 60, batch_files: 10 },
   // One-time pack: no renewal, its minutes never expire.
-  "pack-100": { name: "100 minutes", amount: 2.9, period: "once", minutes: 100, one_time: true },
+  "pack-120": { name: "120 cloud minutes", amount: 12, period: "once", minutes: 120, max_video_minutes: 60, one_time: true },
 };
-// The intro offer: a first-time customer's first billing period at a lower price. The
-// coupon (one period, amount off the full price) is applied only to an account that has
-// never paid, so a buyer who cancels does not get it again.
-const INTRO = { pro: { amount: 1, cents: 100, label: "$1 for your first month, for new customers only" } };
+// Content copy may spell the yearly tiers and the pack with underscores; both open the
+// same tier's checkout. The contract's ids above stay the canonical ones.
+const TIER_ALIASES = { pro_yearly: "pro-annual", studio_yearly: "studio-annual", pack_120: "pack-120" };
+const safeParse = (s) => { try { return s ? JSON.parse(s) : null; } catch { return null; } };
+// The intro offer: a first-time customer's first billing period at $1.29 (contract
+// first_period_price). The coupon — one billing period, fixed amount — is locked onto
+// the checkout session and passed only to an account that has never paid, so a buyer
+// who cancels does not get it again.
+const INTRO = { pro: { amount: 1.29, label: "$1.29 for your first month (new customers only), then $9 a month" } };
+// The product names the catalog setup (scripts/waffo-setup.mjs) creates; renewals and
+// plan changes that arrive without the checkout's metadata are attributed by name.
+const TIER_BY_NAME = {
+  "Tiktok Transcript Pro": "pro",
+  "Tiktok Transcript Pro (yearly)": "pro-annual",
+  "Tiktok Transcript Studio": "studio",
+  "Tiktok Transcript Studio (yearly)": "studio-annual",
+  "Tiktok Transcript 120 cloud minutes": "pack-120",
+};
+
+function paymentConfig(env) {
+  const prod = env.SHIPSITE_ENVIRONMENT === "production";
+  return {
+    mode: prod ? "live" : "test",
+    merchantId: prod ? env.PAYMENT_MERCHANT_ID : env.PAYMENT_TEST_MERCHANT_ID,
+    privateKey: prod ? env.PAYMENT_PRIVATE_KEY : env.PAYMENT_TEST_PRIVATE_KEY,
+    storeId: env.WAFFO_STORE_ID ?? null,
+    prices: safeParse(prod ? env.PAYMENT_PRICES : env.PAYMENT_TEST_PRICES) ?? {},
+    publicSales: env.PUBLIC_SALES_ALLOWED === "true",
+  };
+}
+// The client is built per request from the environment's own keys (never at module top
+// level). Signing sessions carry no environment of their own, so the config states it
+// explicitly: the preview Worker signs test-store data, production signs prod data.
+function waffoClient(cfg) {
+  return new WaffoPancake({ merchantId: cfg.merchantId, privateKey: cfg.privateKey, environment: cfg.mode === "live" ? "prod" : "test" });
+}
+function priceEntry(cfg, tier) {
+  return cfg.prices[tier] ?? cfg.prices[TIER_ALIASES[tier]] ?? null;
+}
+function productIdFor(cfg, tier) {
+  const entry = priceEntry(cfg, tier);
+  return typeof entry === "string" ? entry : entry?.product ?? null;
+}
+function introCouponFor(cfg, tier) {
+  const entry = priceEntry(cfg, tier);
+  return typeof entry === "object" && entry ? entry.intro_coupon ?? null : null;
+}
 async function hasEverPaid(env, accountId) {
-  const row = await env.DB.prepare("SELECT id FROM purchases WHERE account_id = ? AND status != 'incomplete' LIMIT 1").bind(accountId).first();
+  if (!accountId) return false;
+  const row = await env.DB.prepare("SELECT id FROM purchases WHERE account_id = ? LIMIT 1").bind(accountId).first();
   return Boolean(row);
 }
-function stripeHeaders(cfg) {
-  return { Authorization: `Bearer ${cfg.key}`, "Content-Type": "application/x-www-form-urlencoded" };
-}
 
-async function stripe(env, method, path, params) {
-  const cfg = paymentConfig(env);
-  if (!cfg.key) return null;
-  const res = await fetch(`https://api.stripe.com/v1${path}`, {
-    method,
-    headers: stripeHeaders(cfg),
-    body: params ? new URLSearchParams(params) : undefined,
-  });
-  return res.json();
-}
-
-// First invoice is INTRO.cents; later renewals stay the full price (duration once).
-async function ensureIntroCoupon(env, tier) {
-  const intro = INTRO[tier];
-  const full = TIERS[tier]?.amount;
-  const off = Math.round(Number(full) * 100) - (intro?.cents ?? 0);
-  if (!intro || !Number.isFinite(off) || off <= 0) return null;
-  const id = `intro_${tier}_${intro.cents}_v2`;
-  const existing = await stripe(env, "GET", `/coupons/${encodeURIComponent(id)}`);
-  if (existing?.id && existing.valid !== false && existing.amount_off === off && existing.duration === "once" && existing.currency === "usd") return existing.id;
-  // A coupon id cannot be edited. A leftover sized for another intro amount is
-  // deleted so the $1 coupon can be created under the same id.
-  if (existing?.id && !existing.error) {
-    const removed = await stripe(env, "DELETE", `/coupons/${encodeURIComponent(id)}`);
-    if (!removed?.deleted) return null;
-  }
-  const made = await stripe(env, "POST", "/coupons", {
-    id,
-    amount_off: String(off),
-    currency: "usd",
-    duration: "once",
-    name: `First month $${(intro.cents / 100).toFixed(0)}`,
-  });
-  return made?.id && !made.error ? made.id : null;
-}
 async function handlePay(request, env, url) {
-  const cfg = paymentConfig(env);
   const p = url.pathname;
-  const wantsHtml = request.headers.get("Accept")?.includes("text/html");
+  const cfg = paymentConfig(env);
+  const wantsHtml = (request.headers.get("Accept") ?? "").includes("text/html");
   if (p === "/api/pay/plan") {
-    const prices = cfg.prices;
-    const pro = TIERS.pro;
-    const intro = INTRO.pro;
+    // The payment catalog: every plan's limits, the free tier's, the offers and the
+    // entry offer the wait / limit / result cards render. Amounts come from TIERS and
+    // INTRO — the contract — never from copy typed on a page.
     return json({
-      plans: Object.entries(TIERS).map(([id, t]) => ({ id, ...t, intro: INTRO[id]?.amount ?? null })),
-      free: { minutes: 10, max_video_minutes: 10 }, mode: cfg.mode, public_sales: cfg.publicSales,
-      offers: Object.keys(INTRO).filter((id) => prices[id]).map((id) => ({ tier: id, ...INTRO[id] })),
-      // The entry offer the wait and limit cards render. Amounts are the catalog
-      // (TIERS / INTRO), never a price written on the page.
+      plans: Object.entries(TIERS).map(([tier, t]) => ({
+        id: tier, tier, name: t.name, amount: t.amount, period: t.period, minutes: t.minutes,
+        max_video_minutes: t.max_video_minutes, one_time: Boolean(t.one_time),
+        intro: INTRO[tier]?.amount ?? null,
+      })),
+      free: { minutes: 10, max_video_minutes: 10, transcriptions_per_day: 10 },
+      mode: cfg.mode,
+      public_sales: cfg.publicSales,
+      offers: Object.keys(INTRO).filter((tier) => productIdFor(cfg, tier)).map((tier) => ({
+        id: `${tier}-intro`, tier, label: INTRO[tier].label, amount_usd: INTRO[tier].amount, first_time_only: true,
+      })),
       entry_offer: {
-        id: "pro-intro",
-        tier_id: "pro",
-        name: pro.name,
-        price_usd: pro.amount,
-        intro_price_usd: intro.amount,
-        period: pro.period,
-        checkout_path: "/api/pay/checkout?plan=pro",
-        plans_path: "/pricing/",
-        terms: intro.label,
-        free_seconds: 180,
-        paid_seconds: 20,
-        free_max_video_minutes: 10,
-        paid_max_video_minutes: 60,
+        id: "pro-intro", tier_id: "pro", tier: "pro", name: TIERS.pro.name,
+        price_usd: TIERS.pro.amount, intro_price_usd: INTRO.pro.amount, period: TIERS.pro.period,
+        checkout_path: "/api/pay/checkout?plan=pro", plans_path: "/pricing/",
+        button: "Start Pro — $1.29 first month", terms: "then $9 a month",
+        free_seconds: 180, paid_seconds: 45, free_max_video_minutes: 10, paid_max_video_minutes: 60,
         wait_offer_after_seconds: 20,
       },
     });
   }
   if (p === "/api/pay/status") {
-    return json({ keysBound: Boolean(cfg.key), mode: cfg.key ? (/^(sk|rk)_live_/.test(cfg.key) ? "live" : "test") : cfg.mode, project: env.SHIPSITE_PROJECT_ID ?? null, products: Object.fromEntries(Object.entries(cfg.prices).map(([tier, v]) => [tier, typeof v === "string" ? v : v?.price ?? v?.product])) });
+    const bound = Boolean(cfg.merchantId && cfg.privateKey);
+    return json({
+      keysBound: bound, mode: cfg.mode, provider: "waffo", store: cfg.storeId,
+      project: env.SHIPSITE_PROJECT_ID ?? null, public_sales: cfg.publicSales,
+      products: Object.fromEntries(Object.entries(TIERS).map(([tier]) => [tier, productIdFor(cfg, tier)]).filter(([, v]) => Boolean(v))),
+    });
   }
-  if (p === "/api/pay/webhook") {
-    if (!cfg.key && !env.PAYMENT_WEBHOOK_SECRET) return json({ error: "payment_not_connected" }, 503);
-    const sig = request.headers.get("Stripe-Signature");
-    if (!sig || !env.PAYMENT_WEBHOOK_SECRET) return json({ error: "bad_signature" }, 400);
-    const raw = await request.text();
-    const parts = sig.split(",").map((s) => s.split("=")).filter((s) => s[0] === "t" || s[0] === "v1");
-    const t = parts.find((s) => s[0] === "t")?.[1];
-    const v1 = parts.find((s) => s[0] === "v1")?.[1];
-    const mac = await crypto.subtle.importKey("raw", new TextEncoder().encode(env.PAYMENT_WEBHOOK_SECRET), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
-    const expect = [...new Uint8Array(await crypto.subtle.sign("HMAC", mac, new TextEncoder().encode(`${t}.${raw}`)))].map((b) => b.toString(16).padStart(2, "0")).join("");
-    if (expect !== v1) return json({ error: "bad_signature" }, 400);
-    const event = JSON.parse(raw);
-    const obj = event.data?.object ?? {};
-    const meta = { ...(obj?.metadata ?? {}) };
-    // A subscription's own events (renewed, cancelled at period end, deleted) carry its
-    // customer: the account is tied to that customer so the billing portal can open on it.
-    if (typeof obj.customer === "string" && meta.shipsite_account_id) {
-      await env.DB.prepare("UPDATE accounts SET provider_customer_id = ? WHERE id = ? AND provider_customer_id IS NULL").bind(obj.customer, meta.shipsite_account_id).run();
-    }
-    const subEvents = ["customer.subscription.created", "customer.subscription.updated", "customer.subscription.deleted"];
-    if (subEvents.includes(event.type)) {
-      const subTier = meta.shipsite_tier_id ?? Object.keys(cfg.prices).find((k) => JSON.stringify(obj.items?.data ?? []).includes(typeof cfg.prices[k] === "string" ? cfg.prices[k] : cfg.prices[k]?.price));
-      if (!subTier) return json({ received: true, unattributed: true });
-      const subStatus = obj.status === "canceled" ? "canceled" : ["active", "trialing", "past_due", "unpaid"].includes(obj.status) ? "active" : "active";
-      const endsAt = obj.cancel_at_period_end && obj.current_period_end ? new Date(obj.current_period_end * 1000).toISOString() : null;
-      if (subStatus === "canceled") {
-        await env.DB.prepare("UPDATE purchases SET status = 'canceled' WHERE provider_subscription = ?").bind(obj.id).run();
-        return json({ received: true, plan: subTier, status: "canceled" });
-      }
-      await env.DB.prepare(
-        `INSERT INTO purchases (id, account_id, email, plan, period, status, amount_usd, provider, provider_subscription, offer, started_at, ends_at)
-         VALUES (?, ?, ?, ?, ?, 'active', NULL, 'stripe', ?, NULL, datetime('now'), ?)
-         ON CONFLICT(id) DO UPDATE SET status = 'active', ends_at = excluded.ends_at`
-      ).bind(obj.id, meta.shipsite_account_id ?? null, null, subTier, meta.shipsite_period ?? "month", obj.id, endsAt).run();
-      const renewed = await env.DB.prepare("UPDATE purchases SET status = 'active', ends_at = ? WHERE provider_subscription = ? AND status != 'refunded'").bind(endsAt, obj.id).run();
-      void renewed;
-      return json({ received: true, plan: subTier });
-    }
-    const tier = meta.shipsite_tier_id ?? Object.keys(cfg.prices).find((k) => JSON.stringify(obj).includes(typeof cfg.prices[k] === "string" ? cfg.prices[k] : cfg.prices[k]?.price));
-    if (!tier) return json({ received: true, unattributed: true });
-    const status = obj.status ?? "complete";
-    const amount = (obj.amount_total ?? obj.amount_paid ?? 0) / 100 || null;
-    const row = {
-      id: obj.id ?? obj.subscription ?? id(),
-      account_id: meta.shipsite_account_id ?? null,
-      email: obj.customer_details?.email ?? obj.customer_email ?? null,
-      plan: tier,
-      period: meta.shipsite_period ?? "month",
-      status: ["active", "trialing", "complete", "paid", "succeeded"].includes(status) ? "active" : status === "canceled" || status === "expired" ? "canceled" : status,
-      amount_usd: amount,
-      provider: "stripe",
-      provider_subscription: obj.subscription ?? obj.id ?? null,
-      offer: meta.shipsite_offer ?? null,
-    };
-    if (event.type.startsWith("customer.subscription.deleted") || event.type === "charge.refunded") row.status = "refunded";
-    await env.DB.prepare(
-      `INSERT INTO purchases (id, account_id, email, plan, period, status, amount_usd, provider, provider_subscription, offer, started_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, datetime('now'))
-       ON CONFLICT(id) DO UPDATE SET status = excluded.status, account_id = COALESCE(excluded.account_id, purchases.account_id)`
-    ).bind(row.id, row.account_id, row.email, row.plan, row.period, row.status, row.amount_usd, row.provider, row.provider_subscription, row.offer).run();
-    return json({ received: true, plan: tier, amount_usd: amount });
-  }
+  if (p === "/api/pay/webhook") return handleWaffoWebhook(request, env, cfg);
   if (p === "/api/pay/checkout") {
-    // A browser coming from a pricing CTA lands on Stripe's own hosted checkout page
-    // (303 to session.url) or, when billing is not connected yet, on a small friendly
-    // page — never a bare JSON error the browser cannot show.
-    const tier = url.searchParams.get("plan");
-    if (!cfg.publicSales || !TIERS[tier]) return json({ error: "plan_not_for_sale", plan: tier }, 402);
-    if (!cfg.key) {
+    // A browser coming from a pricing CTA lands on Waffo's own hosted checkout page
+    // (303 to session.checkoutUrl) or, when billing is not connected yet, on a small
+    // friendly page — never a bare JSON error the browser cannot show.
+    const rawTier = url.searchParams.get("plan") ?? "";
+    const tier = TIERS[rawTier] ? rawTier : TIER_ALIASES[rawTier] ?? null;
+    if (!cfg.publicSales) {
+      if (wantsHtml) return friendlyPage(request, env, "Sales are paused", "Paid plans are not open right now. The free tool still works without an account.", "/pricing/");
+      return json({ error: "sales_paused" }, 402);
+    }
+    if (!tier) {
+      if (wantsHtml) return friendlyPage(request, env, "Plan not found", "That plan is not on the menu. Pick a plan on the pricing page.", "/pricing/");
+      return json({ error: "plan_not_for_sale", plan: rawTier }, 402);
+    }
+    if (!cfg.merchantId || !cfg.privateKey || !cfg.storeId) {
       if (wantsHtml) return friendlyPage(request, env, "Checkout is not open yet", "Billing is being connected. The free tool still works without an account.", "/pricing/");
       return json({ error: "payment_not_connected" }, 503);
     }
     const account = await currentAccount(request, env);
     // With Google sign-in bound, a buyer signs in first (the identity checkpoint) and
-    // comes straight back to this checkout; without it, Stripe Checkout itself takes
-    // the buyer's email and the purchase is kept by that email, so checkout still
-    // reaches Stripe's own hosted page.
+    // comes straight back to this checkout; without it, the hosted checkout takes the
+    // buyer's email itself, so the purchase is kept by that email.
     const guest = !account && !googleReady(env);
     if (!account && !guest) {
-      const next = encodeURIComponent(`/api/pay/checkout?plan=${encodeURIComponent(tier)}`);
+      const next = encodeURIComponent(`/api/pay/checkout?plan=${encodeURIComponent(rawTier)}`);
       if (wantsHtml) return new Response(null, { status: 302, headers: { Location: new URL(`/api/auth/google/start?next=${next}`, baseUrl(request, env)).toString(), "Cache-Control": "no-store" } });
       return json({ error: "sign_in_required" }, 401);
     }
-    const entry = cfg.prices[tier];
-    const price = typeof entry === "string" ? entry : entry?.price;
-    if (!price) return json({ error: "price_missing", plan: tier }, 503);
-    // The buyer gets a Stripe customer once, kept on the account: the subscription is
-    // attached to it and the billing portal (manage, cancel) opens on it.
-    let customer = account?.provider_customer_id;
-    if (!customer && account) {
-      const c = await fetch("https://api.stripe.com/v1/customers", {
-        method: "POST", headers: stripeHeaders(cfg),
-        body: new URLSearchParams({ email: account.email, "metadata[shipsite_project_id]": env.SHIPSITE_PROJECT_ID ?? "", "metadata[shipsite_account_id]": account.id }),
-      });
-      const cj = await c.json();
-      if (!cj.id) return json({ error: "checkout_failed", detail: cj.error?.message ?? "customer_failed" }, 502);
-      customer = cj.id;
-      await env.DB.prepare("UPDATE accounts SET provider_customer_id = ? WHERE id = ?").bind(customer, account.id).run();
-    }
-    const tierDef = TIERS[tier];
-    const oneTime = Boolean(tierDef.one_time);
-    const firstTime = !oneTime && Boolean(INTRO[tier]) && !(account ? await hasEverPaid(env, account.id) : false);
-    let introCoupon = null;
-    if (firstTime) {
-      introCoupon = await ensureIntroCoupon(env, tier);
-      if (!introCoupon) return json({ error: "checkout_failed" }, 502);
-    }
-    const form = {
-      mode: oneTime ? "payment" : "subscription", "line_items[0][price]": price, "line_items[0][quantity]": "1",
-      success_url: `${baseUrl(request, env)}/api/pay/return?session_id={CHECKOUT_SESSION_ID}`, cancel_url: `${baseUrl(request, env)}/pricing/`,
-      "metadata[shipsite_project_id]": env.SHIPSITE_PROJECT_ID ?? "", "metadata[shipsite_tier_id]": tier, "metadata[shipsite_account_id]": account?.id ?? "",
-      "metadata[shipsite_period]": tierDef.period, "metadata[shipsite_offer]": firstTime ? INTRO[tier].label : "",
+    const product = productIdFor(cfg, tier);
+    if (!product) return json({ error: "price_missing", plan: tier }, 503);
+    const firstTime = Boolean(INTRO[tier]) && !(account ? await hasEverPaid(env, account.id) : false);
+    const couponId = firstTime ? introCouponFor(cfg, tier) : null;
+    const metadata = {
+      shipsite_project_id: env.SHIPSITE_PROJECT_ID ?? "",
+      shipsite_tier_id: tier,
+      shipsite_period: TIERS[tier].period,
+      shipsite_account_id: account?.id ?? "",
+      shipsite_offer: firstTime ? INTRO[tier].label : "",
     };
-    if (customer) form.customer = customer;
-    if (oneTime) {
-      form["payment_intent_data[metadata][shipsite_tier_id]"] = tier;
-      form["payment_intent_data[metadata][shipsite_account_id]"] = account?.id ?? "";
-    } else {
-      form["subscription_data[metadata][shipsite_project_id]"] = env.SHIPSITE_PROJECT_ID ?? "";
-      form["subscription_data[metadata][shipsite_tier_id]"] = tier;
-      form["subscription_data[metadata][shipsite_account_id]"] = account?.id ?? "";
-      form["subscription_data[metadata][shipsite_period]"] = tierDef.period;
+    const successUrl = `${baseUrl(request, env)}/api/pay/return?plan=${encodeURIComponent(tier)}`;
+    const client = waffoClient(cfg);
+    let session;
+    try {
+      session = account
+        ? await client.checkout.authenticated.create({
+            storeId: cfg.storeId, productId: product, currency: "USD",
+            buyerIdentity: account.id, buyerEmail: account.email, lockBuyerEmail: true,
+            successUrl, metadata, ...(couponId ? { couponId } : {}),
+          })
+        : await client.checkout.anonymous.create({
+            productId: product, currency: "USD", successUrl, metadata, ...(couponId ? { couponId } : {}),
+          });
+    } catch (err) {
+      console.error("checkout session failed", err?.message ?? err);
+      if (wantsHtml) return friendlyPage(request, env, "Checkout could not start", "The payment provider did not open a checkout page. Try again in a moment.", "/pricing/");
+      return json({ error: "checkout_failed", detail: err?.message ?? null }, 502);
     }
-    if (firstTime) form["discounts[0][coupon]"] = introCoupon;
-    const session = await fetch("https://api.stripe.com/v1/checkout/sessions", {
-      method: "POST", headers: stripeHeaders(cfg),
-      body: new URLSearchParams(form),
-    });
-    const s = await session.json();
-    if (!s.url) return json({ error: "checkout_failed", detail: s.error?.message ?? null }, 502);
-    return Response.redirect(s.url, 303);
+    const checkoutUrl = session?.checkoutUrl ?? session?.url ?? null;
+    if (!checkoutUrl) return json({ error: "checkout_failed", detail: session?.error?.message ?? null }, 502);
+    // checkout_started is recorded by the Worker only, after the provider accepted the
+    // session (the funnel's tags live in the event's props).
+    try {
+      await env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid, visitor) VALUES (?, 'checkout_started', ?, ?, ?, NULL, NULL)")
+        .bind("co_" + id().replace(/-/g, "").slice(0, 20), url.pathname, JSON.stringify({ tier, offer: couponId ? "pro-intro" : null, mode: cfg.mode }).slice(0, 2000), new Date().toISOString()).run();
+    } catch (err) { console.error("checkout_started not stored", err?.message ?? err); }
+    return new Response(null, { status: 303, headers: { Location: checkoutUrl, "Cache-Control": "no-store" } });
   }
   if (p === "/api/pay/return") {
-    const sessionId = url.searchParams.get("session_id");
-    return new Response(null, { status: 302, headers: { Location: new URL("/pricing/?paid=1", baseUrl(request, env)).toString(), ...(sessionId ? { "Set-Cookie": `tt_order=${sessionId}; Path=/; Max-Age=31536000; HttpOnly; Secure; SameSite=Lax` } : {}) } });
+    // The buyer is back from the hosted checkout: mark the order on the pricing page,
+    // which shows the paid state once the webhook has recorded the purchase.
+    const plan = url.searchParams.get("plan") ?? "";
+    return new Response(null, {
+      status: 302,
+      headers: {
+        Location: new URL("/pricing/?paid=1", baseUrl(request, env)).toString(),
+        ...(plan ? { "Set-Cookie": `tt_order=${encodeURIComponent(plan)}; Path=/; Max-Age=31536000; HttpOnly; Secure; SameSite=Lax` } : {}),
+      },
+    });
   }
   if (p === "/api/pay/portal") {
     const account = await currentAccount(request, env);
     if (!account && googleReady(env)) {
-      if (wantsHtml) return Response.redirect(new URL(`/api/auth/google/start?next=${encodeURIComponent("/api/pay/portal")}`, baseUrl(request, env)).toString(), 302);
+      if (wantsHtml) return new Response(null, { status: 302, headers: { Location: new URL(`/api/auth/google/start?next=${encodeURIComponent("/api/pay/portal")}`, baseUrl(request, env)).toString(), "Cache-Control": "no-store" } });
       return json({ error: "sign_in_required" }, 401);
     }
-    let customer = null;
-    if (account) {
-      const subRow = await env.DB.prepare("SELECT provider_customer FROM purchases WHERE account_id = ? AND provider_customer IS NOT NULL ORDER BY started_at DESC LIMIT 1").bind(account.id).first().catch(() => null);
-      customer = account.provider_customer_id ?? subRow?.provider_customer ?? null;
-    } else {
-      // No sign-in on the site: the buyer's own checkout session (kept in the tt_order
-      // cookie from the return) names the Stripe customer to open the portal for.
-      const sid = (request.headers.get("Cookie") ?? "").match(/(?:^|;\s*)tt_order=([^;]+)/)?.[1] ?? null;
-      if (sid) {
-        const r = await fetch(`https://api.stripe.com/v1/checkout/sessions/${encodeURIComponent(sid)}`, { method: "GET", headers: stripeHeaders(cfg) });
-        const j = await r.json().catch(() => ({}));
-        if (j.payment_status === "paid") customer = j.customer ?? null;
-      }
+    if (!account) {
+      if (wantsHtml) return friendlyPage(request, env, "Manage your plan", "Plan management opens with an account. You can still write to us and we will help.", "/contact/");
+      return json({ error: "sign_in_required" }, 401);
     }
-    if (!customer) {
-      // Nobody to open the portal for: a browser goes back to the pricing page, which says so.
-      if (wantsHtml) return Response.redirect(new URL("/pricing/?no_subscription=1", baseUrl(request, env)).toString(), 302);
+    const owned = account
+      ? Boolean(await env.DB.prepare("SELECT id FROM purchases WHERE (account_id = ? OR email = ?) AND status != 'incomplete' LIMIT 1").bind(account.id, account.email).first().catch(() => null))
+      : false;
+    if (!owned) {
+      if (wantsHtml) return new Response(null, { status: 302, headers: { Location: new URL("/pricing/?no_subscription=1", baseUrl(request, env)).toString(), "Cache-Control": "no-store" } });
       return json({ error: "no_subscription" }, 404);
     }
-    const portal = await fetch("https://api.stripe.com/v1/billing_portal/sessions", { method: "POST", headers: stripeHeaders(cfg), body: new URLSearchParams({ customer, return_url: `${baseUrl(request, env)}/pricing/` }) });
-    const s = await portal.json();
-    if (!s.url) return json({ error: "portal_failed" }, 502);
-    return wantsHtml ? Response.redirect(s.url, 302) : json({ url: s.url, provider: "stripe" });
+    if (!cfg.merchantId || !cfg.privateKey || !cfg.storeId) return json({ error: "payment_not_connected" }, 503);
+    // Waffo's hosted customer portal opens on the buyer identity the checkout was
+    // created with (the account id): payment method, plan change, cancel.
+    const client = waffoClient(cfg);
+    const { portalUrl } = await client.auth.createCustomerPortalLink({ storeId: cfg.storeId, buyerIdentity: account.id });
+    if (!portalUrl) return json({ error: "portal_failed" }, 502);
+    return wantsHtml ? new Response(null, { status: 302, headers: { Location: portalUrl, "Cache-Control": "no-store" } }) : json({ url: portalUrl, provider: "waffo" });
   }
   return json({ error: "not_found" }, 404);
 }
 
-// ----- transcription (Deepgram) -----
+// The store's webhook: every event is verified with Waffo's own platform key (built
+// into the SDK — no secret stored here), checked against the endpoint's mode and
+// store, deduplicated on (eventType, eventId), and only then acted on. A paid plan is
+// granted by recording the purchase; a cancellation or refund ends it. Return 2xx for
+// anything verified; 5xx only on storage failure so Waffo delivers again.
+async function handleWaffoWebhook(request, env, cfg) {
+  if (!cfg.merchantId || !cfg.privateKey) return json({ error: "payment_not_connected" }, 503);
+  if (!env.DB) return json({ error: "storage_unavailable" }, 500);
+  const raw = await request.text();
+  const signature = request.headers.get("X-Waffo-Signature") ?? "";
+  const expected = cfg.mode === "live" ? "prod" : "test";
+  let event;
+  try {
+    event = await verifyWebhook(raw, signature, { environment: expected });
+  } catch (err) {
+    console.error("webhook signature failed", err?.message ?? err);
+    return json({ error: "bad_signature" }, 400);
+  }
+  if (event?.mode && event.mode !== expected) return json({ error: "mode_mismatch" }, 400);
+  if (cfg.storeId && event?.storeId && event.storeId !== cfg.storeId) return json({ error: "store_mismatch" }, 400);
+  const eventType = String(event?.eventType ?? event?.type ?? "");
+  const eventId = String(event?.eventId ?? event?.id ?? "");
+  if (!eventType || !eventId) return json({ received: true });
+  let fresh = true;
+  try {
+    const r = await env.DB.prepare("INSERT OR IGNORE INTO shipsite_webhook_events (mode, event_type, event_id) VALUES (?, ?, ?)").bind(expected, eventType, eventId).run();
+    fresh = (r.meta?.changes ?? 0) > 0;
+  } catch (err) {
+    // A database without the table yet (migrations not applied): create it, then retry.
+    await env.DB.prepare("CREATE TABLE IF NOT EXISTS shipsite_webhook_events (mode TEXT NOT NULL, event_type TEXT NOT NULL, event_id TEXT NOT NULL, received_at TEXT NOT NULL DEFAULT (datetime('now')), PRIMARY KEY (event_type, event_id, mode))").run();
+    const r = await env.DB.prepare("INSERT OR IGNORE INTO shipsite_webhook_events (mode, event_type, event_id) VALUES (?, ?, ?)").bind(expected, eventType, eventId).run();
+    fresh = (r.meta?.changes ?? 0) > 0;
+  }
+  if (!fresh) return json({ received: true, duplicate: true });
+  const data = event?.data ?? {};
+  const meta = data.metadata && typeof data.metadata === "object" ? data.metadata : {};
+  const email = typeof data.buyerEmail === "string" ? data.buyerEmail : null;
+  const orderId = typeof data.orderId === "string" ? data.orderId : null;
+  const amount = data.currency === "USD" && Number.isFinite(Number(data.amount)) ? Number(data.amount) : null;
+  // The tier is named by the checkout's metadata; a renewal or plan change that arrives
+  // without it is attributed by the product name, which the catalog keeps stable.
+  const tier = TIERS[meta.shipsite_tier_id] ? meta.shipsite_tier_id : TIER_BY_NAME[data.productName ?? ""] ?? null;
+  // Revenue rows are deduplicated on the payment itself (one row per order + tier),
+  // because Waffo may signal one payment with more than one event type.
+  const recordRevenue = (name) => {
+    const revId = "we_" + String(orderId ?? eventId).replace(/[^a-zA-Z0-9]/g, "").slice(0, 40) + "_" + (tier ?? "x") + "_" + name;
+    try {
+      env.DB.prepare("INSERT OR IGNORE INTO shipsite_events (id, name, path, props, occurred_at, sid, visitor) VALUES (?, ?, '/api/pay/webhook', ?, ?, NULL, NULL)")
+        .bind(revId, name, JSON.stringify({ tier, amount_usd: amount, provider: "waffo", mode: expected, order_id: orderId }).slice(0, 2000), new Date().toISOString()).run();
+    } catch (err) { console.error("revenue event not stored", err?.message ?? err); }
+  };
+  if (eventType === "subscription.activated" || eventType === "order.completed") {
+    if (!tier) return json({ received: true, unattributed: true });
+    const t = TIERS[tier];
+    await env.DB.prepare(
+      `INSERT INTO purchases (id, account_id, email, plan, period, status, amount_usd, provider, provider_subscription, offer, started_at)
+       VALUES (?, ?, ?, ?, ?, 'active', ?, 'waffo', ?, ?, datetime('now'))
+       ON CONFLICT(id) DO UPDATE SET status = 'active', plan = excluded.plan, email = COALESCE(excluded.email, purchases.email)`
+    ).bind(orderId ?? eventId, meta.shipsite_account_id || null, email, tier, t.period, amount, orderId ?? eventId, meta.shipsite_offer || null).run();
+    recordRevenue("purchase");
+    return json({ received: true, plan: tier });
+  }
+  if (["subscription.renewed", "subscription.recovered", "subscription.uncanceled", "subscription.payment_succeeded"].includes(eventType)) {
+    // A renewal keeps the entitlement: the subscription row goes back to active. The
+    // checkout's metadata does not ride renewals, so the buyer's email is the fallback key.
+    let r = await env.DB.prepare("UPDATE purchases SET status = 'active', amount_usd = COALESCE(?, amount_usd) WHERE provider_subscription = ? AND status != 'refunded'").bind(amount, orderId ?? eventId).run();
+    if (!(r.meta?.changes) && email) r = await env.DB.prepare("UPDATE purchases SET status = 'active' WHERE email = ? AND status != 'refunded' AND period != 'once'").bind(email).run();
+    return json({ received: true, updated: r.meta?.changes ?? 0 });
+  }
+  if (eventType === "subscription.plan_changed") {
+    if (!tier) return json({ received: true, unattributed: true });
+    let r = await env.DB.prepare("UPDATE purchases SET plan = ? WHERE provider_subscription = ? AND status = 'active'").bind(tier, orderId ?? eventId).run();
+    if (!(r.meta?.changes) && email) r = await env.DB.prepare("UPDATE purchases SET plan = ? WHERE email = ? AND status = 'active' AND period != 'once'").bind(tier, email).run();
+    return json({ received: true, plan: tier, updated: r.meta?.changes ?? 0 });
+  }
+  if (eventType === "subscription.canceling") {
+    // Canceling keeps the plan active through the period already paid for; the
+    // canceled event (or its absence at renewal time) is what ends it.
+    return json({ received: true });
+  }
+  if (eventType === "subscription.canceled" || eventType === "subscription.past_due") {
+    const status = eventType === "subscription.canceled" ? "canceled" : "past_due";
+    let r = await env.DB.prepare("UPDATE purchases SET status = ? WHERE provider_subscription = ?").bind(status, orderId ?? eventId).run();
+    if (!(r.meta?.changes) && email) r = await env.DB.prepare("UPDATE purchases SET status = ? WHERE email = ? AND status = 'active' AND period != 'once'").bind(status, email).run();
+    return json({ received: true, status });
+  }
+  if (eventType === "refund.succeeded") {
+    await env.DB.prepare("UPDATE purchases SET status = 'refunded' WHERE provider_subscription = ? OR id = ?").bind(orderId ?? eventId, orderId ?? eventId).run();
+    recordRevenue("refund");
+    return json({ received: true });
+  }
+  return json({ received: true, ignored: eventType });
+}
+// ----- transcription (OpenAI whisper-1, the cloud lane) -----
+// The backend contract: the Worker forwards the audio in memory to api.openai.com and
+// keeps only the transcript — no audio is ever written to storage. Metering is
+// server-side: subscription minutes run over a rolling 31-day window, a minute pack's
+// grant never expires; anonymous and free sessions reach no cloud endpoint at all.
+const OPENAI_MAX_BYTES = 25 * 1024 * 1024; // the transcription API's upload cap
+const BURST_PER_MINUTE = 6;
+
+function minutesUsed(seconds) { return Math.ceil(Number(seconds ?? 0) / 60); }
+function fmtStamp(s) {
+  const n = Number(s);
+  if (!Number.isFinite(n)) return "00:00";
+  return `${String(Math.floor(n / 60)).padStart(2, "0")}:${String(Math.round(n % 60)).padStart(2, "0")}`;
+}
+
+async function cloudAllowance(env, account) {
+  const rows = await env.DB.prepare(
+    "SELECT plan, period FROM purchases WHERE (account_id = ? OR email = ?) AND status = 'active'"
+  ).bind(account.id, account.email).all();
+  let subSeconds = 0, packSeconds = 0;
+  for (const p of rows.results ?? []) {
+    const t = TIERS[p.plan];
+    if (!t) continue;
+    if (p.period === "once") packSeconds += (t.minutes ?? 0) * 60;
+    else subSeconds += (t.minutes ?? 0) * 60;
+  }
+  if (subSeconds + packSeconds === 0) return { grant: 0, remaining: 0, usedRolling: 0 };
+  const row = await env.DB.prepare(
+    "SELECT COALESCE(SUM(CASE WHEN created_at >= datetime('now', '-31 days') THEN seconds ELSE 0 END), 0) AS used_rolling, COALESCE(SUM(seconds), 0) AS used_all FROM jobs WHERE account_id = ? AND status = 'complete'"
+  ).bind(account.id).first();
+  const usedRolling = Number(row?.used_rolling ?? 0);
+  const usedAll = Number(row?.used_all ?? 0);
+  const subRemaining = Math.max(0, subSeconds - usedRolling);
+  const packRemaining = Math.max(0, packSeconds - Math.max(0, usedAll - usedRolling));
+  return { grant: subSeconds + packSeconds, remaining: subRemaining + packRemaining, usedRolling };
+}
+
 async function handleTranscribe(request, env, url) {
-  if (!env.DEEPGRAM_API_KEY) return json({ error: "deepgram_not_connected" }, 503);
+  if (!env.OPENAI_API_KEY) return json({ error: "openai_not_connected", message: "Cloud transcription is not connected yet." }, 503);
   const account = await currentAccount(request, env);
   if (!account) return json({ error: "sign_in_required" }, 401);
-  const purchase = await activePurchase(env, account.id, account.email);
-  if (!purchase) return json({ error: "upgrade_required", free_cloud_minutes: 0 }, 402);
   const m = url.pathname.match(/^\/api\/transcribe\/([^/]+)$/);
   if (request.method === "GET" && m) {
     const job = await env.DB.prepare("SELECT id, status, seconds, error, result, created_at FROM jobs WHERE id = ? AND account_id = ?").bind(m[1], account.id).first();
@@ -469,6 +554,14 @@ async function handleTranscribe(request, env, url) {
     return json({ job_id: job.id, status: job.status, seconds: job.seconds, error: job.error, transcript: safeParse(job.result) });
   }
   if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
+  // Paid only: the allowance decides, so a free-tier session never consumes anything.
+  const allowance = await cloudAllowance(env, account);
+  if (allowance.grant === 0 || allowance.remaining <= 0) {
+    return json({ error: "quota_exceeded", upgrade: "/pricing/", minutes_remaining: 0 }, 402);
+  }
+  // Burst limit: at most 6 cloud jobs per account per rolling minute.
+  const burstRow = await env.DB.prepare("SELECT COUNT(*) AS n FROM jobs WHERE account_id = ? AND created_at >= datetime('now', '-60 seconds')").bind(account.id).first();
+  if (Number(burstRow?.n ?? 0) >= BURST_PER_MINUTE) return json({ error: "rate_limited", retry_after_seconds: 60 }, 429);
   const idem = request.headers.get("Idempotency-Key") ?? id();
   const existing = await env.DB.prepare("SELECT id, status, result FROM jobs WHERE account_id = ? AND idempotency_key = ?").bind(account.id, idem).first();
   if (existing) return json({ job_id: existing.id, status: existing.status, transcript: safeParse(existing.result) });
@@ -476,22 +569,42 @@ async function handleTranscribe(request, env, url) {
   const file = form?.get("audio") ?? form?.get("file");
   if (!file || typeof file === "string") return json({ error: "audio_required" }, 400);
   const bytes = new Uint8Array(await file.arrayBuffer());
-  if (bytes.byteLength > 500 * 1024 * 1024) return json({ error: "file_too_large", max_bytes: 524288000 }, 413);
+  if (bytes.byteLength > OPENAI_MAX_BYTES) {
+    return json({ error: "file_too_large", max_bytes: OPENAI_MAX_BYTES, hint: "Send the extracted audio (mono, 32 kbps) for videos up to 60 minutes." }, 413);
+  }
+  const ct = String(file.type ?? "");
+  if (ct && !/^(audio|video)\//.test(ct)) return json({ error: "unsupported_media_type" }, 415);
   const jobId = id();
-  await env.DB.prepare("INSERT INTO jobs (id, account_id, idempotency_key, status, provider) VALUES (?, ?, ?, 'running', 'deepgram')").bind(jobId, account.id, idem).run();
-  const lang = form?.get("language") ?? "en";
-  const dg = await fetch(`https://api.deepgram.com/v1/listen?model=nova-3&smart_format=true&timestamps=true&punctuate=true&language=${encodeURIComponent(lang)}`, {
-    method: "POST", headers: { Authorization: `Token ${env.DEEPGRAM_API_KEY}`, "Content-Type": file.type || "application/octet-stream" }, body: bytes,
+  await env.DB.prepare("INSERT INTO jobs (id, account_id, idempotency_key, status, provider) VALUES (?, ?, ?, 'running', 'whisper-1')").bind(jobId, account.id, idem).run();
+  const outForm = new FormData();
+  outForm.append("file", new Blob([bytes], { type: ct || "application/octet-stream" }), file.name || "audio");
+  outForm.append("model", "whisper-1");
+  outForm.append("response_format", "verbose_json");
+  const lang = String(form?.get("language") ?? "").trim();
+  if (lang && lang !== "auto") outForm.append("language", lang);
+  const res = await fetch("https://api.openai.com/v1/audio/transcriptions", {
+    method: "POST", headers: { Authorization: `Bearer ${env.OPENAI_API_KEY}` }, body: outForm,
   });
-  const out = await dg.json().catch(() => null);
-  if (!dg.ok || !out?.results) {
-    await env.DB.prepare("UPDATE jobs SET status = 'failed', error = ? WHERE id = ?").bind(out?.err_msg ?? "deepgram_failed", jobId).run();
+  const out = await res.json().catch(() => null);
+  if (!res.ok || !out?.text) {
+    const errCode = out?.error?.message ?? `whisper_failed_${res.status}`;
+    await env.DB.prepare("UPDATE jobs SET status = 'failed', error = ? WHERE id = ?").bind(errCode, jobId).run();
     return json({ error: "transcription_failed", job_id: jobId }, 502);
   }
-  const alt = out.results.channels?.[0]?.alternatives?.[0] ?? {};
-  const transcript = { text: alt.transcript ?? "", words: alt.words ?? [], language: out.results.channels?.[0]?.detected_language ?? lang };
-  await env.DB.prepare("UPDATE jobs SET status = 'complete', seconds = ?, result = ? WHERE id = ?").bind(out.metadata?.duration ?? null, JSON.stringify(transcript), jobId).run();
-  return json({ job_id: jobId, status: "complete", seconds: out.metadata?.duration ?? null, transcript });
+  const duration = Number(out.duration ?? 0);
+  const transcript = {
+    text: out.text ?? "",
+    language: out.language ?? lang ?? "",
+    segments: (out.segments ?? []).map((s) => ({ start: fmtStamp(s.start), end: fmtStamp(s.end), text: s.text ?? "" })),
+  };
+  await env.DB.prepare("UPDATE jobs SET status = 'complete', seconds = ?, result = ? WHERE id = ?").bind(duration || null, JSON.stringify(transcript), jobId).run();
+  const refreshed = await cloudAllowance(env, account);
+  return json({
+    job_id: jobId, status: "complete", seconds: duration || null,
+    transcript, saved: true,
+    minutes_used: minutesUsed(duration),
+    minutes_remaining: Math.floor(refreshed.remaining / 60),
+  });
 }
 
 // ----- contact -----

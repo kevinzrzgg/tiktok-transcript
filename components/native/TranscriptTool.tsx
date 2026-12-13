@@ -72,6 +72,7 @@ export default function TranscriptTool({ ui, language = "en" }: { ui: Transcript
   const [playing, setPlaying] = useState(false);
   const [position, setPosition] = useState(0);
   const [copied, setCopied] = useState(false);
+  const [query, setQuery] = useState("");
   const paywallSeen = useRef(false);
   const [dragging, setDragging] = useState(false);
   const [cancelNote, setCancelNote] = useState(false);
@@ -87,11 +88,11 @@ export default function TranscriptTool({ ui, language = "en" }: { ui: Transcript
   }) | null>({
     id: "pro-intro",
     tierId: "pro",
-    button: "Start Pro, $1 first month",
+    button: "Start Pro, $1.29 first month",
     terms: "then $9 a month",
     href: "/api/pay/checkout?plan=pro",
     freeSeconds: 180,
-    paidSeconds: 20,
+    paidSeconds: 45,
     freeMinutes: 10,
     paidMinutes: 60,
     afterSeconds: 20,
@@ -175,7 +176,7 @@ export default function TranscriptTool({ ui, language = "en" }: { ui: Transcript
     abortRef.current?.abort();
     if (timerRef.current) clearInterval(timerRef.current);
     transcriber.current?.dispose(); transcriber.current = createMediaTranscriber();
-    setStatus("idle"); setLines([]); setCancelNote(false); setElapsed(0); setProgress(0); setCopied(false); setTooLong(false);
+    setStatus("idle"); setLines([]); setCancelNote(false); setElapsed(0); setProgress(0); setCopied(false); setTooLong(false); setQuery("");
     audioRef.current?.pause();
     if (picked.size > MAX_BYTES || !picked.size) { setFile(null); setError(ui.errorEmpty); return; }
     // A file the tool cannot read is a refused run, not an empty form: the state says so and stays pressable.
@@ -282,21 +283,50 @@ export default function TranscriptTool({ ui, language = "en" }: { ui: Transcript
   const lastTime = lines.length ? lines[lines.length - 1].end : 0;
   const hasSpeech = lines.length > 0 && lines[0].text !== ui.noSpeech;
   const ready = !!file && status !== "working";
+  const searchQuery = query.trim().toLowerCase();
+  const shownLines = searchQuery ? lines.filter((line) => line.text.toLowerCase().includes(searchQuery)) : lines;
 
   return (
-    <section id="tool" className="tt" data-capability="tiktok-transcript" data-operation="tool-spec" data-tool-id="tiktok-transcript" data-state={status} aria-labelledby="tt-heading">
+    <section id="tool" className="tt" data-capability="tiktok-transcript" data-operation="tool-spec" data-tool-id="tiktok-transcript" data-state={status === "success" ? "done" : status === "working" ? "working" : file ? "ready" : "empty"} aria-labelledby="tt-heading">
+      <h2 id="tt-heading" className="tt-heading">{ui.toolStart}</h2>
+      <div className="ss-tool-body">
+      <div className="ss-tool-part tt-part-input">
       <form className="tt-form" onSubmit={onSubmit} noValidate>
-        <h2 id="tt-heading" className="tt-heading">{ui.toolStart}</h2>
-        <div className={`tt-drop${dragging ? " is-dragging" : ""}${file ? " has-file" : ""}`} onDragOver={(e) => { e.preventDefault(); setDragging(true); }} onDragLeave={() => setDragging(false)} onDrop={onDrop}>
-          <input ref={inputRef} data-tool-input="source" id="tt-file" className="tt-file" type="file" accept=".mp4,.mov,.webm,.m4a,.wav,audio/*,video/mp4" onChange={onPick} aria-describedby="tt-hint" />
-          <label className="tt-choose" htmlFor="tt-file">{file ? ui.toolChangeFile : ui.toolChooseFile}</label>
-          <p className="tt-hint" id="tt-hint">
-            {file ? formatMessage(ui.toolFileNamed, { name: file.name, size: `${(file.size / (1024 * 1024)).toFixed(file.size > 10 * 1024 * 1024 ? 0 : 1)} MB` }) : <>{ui.toolDropHint}. {ui.toolFormats}</>}
-          </p>
+        <div className={`tt-drop${dragging ? " is-dragging" : ""}${file ? " has-file" : ""}`} role="button" tabIndex={0} aria-label={ui.toolFilePicker} aria-describedby="tt-hint" onClick={() => inputRef.current?.click()} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); inputRef.current?.click(); } }} onDragOver={(e) => { e.preventDefault(); setDragging(true); }} onDragLeave={() => setDragging(false)} onDrop={onDrop}>
+          <input ref={inputRef} data-tool-input="source" id="tt-file" className="tt-file" type="file" accept=".mp4,.mov,.webm,.m4a,.wav,audio/*,video/mp4" onChange={onPick} tabIndex={-1} />
+          <span className="ss-dz-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3v10" /><path d="m8 9 4 4 4-4" /><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" /></svg></span>
+          <span className="tt-drop-title">{file ? formatMessage(ui.toolFileNamed, { name: file.name, size: `${(file.size / (1024 * 1024)).toFixed(file.size > 10 * 1024 * 1024 ? 0 : 1)} MB` }) : ui.toolDropTitle}</span>
+          <span className="ss-drop-small" id="tt-hint">{ui.toolDropHint}. {ui.toolFormats}</span>
+          <span className="ss-secondary">{file ? ui.toolChangeFile : ui.toolChooseFile}</span>
         </div>
         {error && status !== "working" && <p className="tt-error" role="alert">{error}</p>}
         {cancelNote && status === "idle" && <p className="tt-note" role="status">{ui.errorCancelled}</p>}
-
+        {status === "working" ? (
+          <button type="button" className="ss-primary tt-stop" onClick={cancel}>{ui.toolCancel}</button>
+        ) : (
+          <>
+            <button type="submit" className="ss-primary" data-jtbd-action="transcribe" data-tool-primary aria-disabled={(!ready && !error) || tooLong} onClick={() => { if (tooLong) return; if (!ready && !error) { setError(ui.toolStartWaiting); setStatus("error"); } }}>{status === "success" ? ui.toolAgain : file && !tooLong ? ui.toolStart : ui.toolStartWaiting}</button>
+            {tooLong && waitOffer && waitOffer.freeMinutes != null && waitOffer.paidMinutes != null ? (
+              <LimitCard
+                offer={waitOffer}
+                title={`This file is longer than the free ${waitOffer.freeMinutes}-minute run`}
+                freeLabel="Free, on this device"
+                paidLabel="Pro, on our server"
+                limit={{ free: waitOffer.freeMinutes, paid: waitOffer.paidMinutes, unit: "minute" }}
+                workaround="Trim it under the free length and transcribe it here."
+                lang={language}
+              />
+            ) : null}
+          </>
+        )}
+        <p className="tool-hint">{ui.toolHintFree}</p>
+      </form>
+      </div>
+      <div className="ss-tool-part ss-tool-result">
+        <div className="result-head">
+          <h2 className="result-title">{ui.resultTitle}</h2>
+          <input className="result-search" type="search" placeholder={ui.resultSearch} aria-label={ui.resultSearch} value={query} onChange={(e) => setQuery(e.target.value)} disabled={status !== "success"} />
+        </div>
         {status === "working" ? (
           <div className="tt-working">
             <div className="tt-progress" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress)} aria-valuetext={`${stageLine}, ${formatMessage(ui.elapsed, { time: clock(elapsed) })}`}>
@@ -321,35 +351,18 @@ export default function TranscriptTool({ ui, language = "en" }: { ui: Transcript
               </PaywallMoments>
             ) : null}
           </div>
-        ) : (
-          <>
-            <button type="submit" className="tt-btn tt-btn-primary" data-jtbd-action="transcribe" data-tool-primary aria-disabled={(!ready && !error) || tooLong} onClick={() => { if (tooLong) return; if (!ready && !error) { setError(ui.toolStartWaiting); setStatus("error"); } }}>{status === "success" ? ui.toolAgain : file && !tooLong ? ui.toolStart : ui.toolStartWaiting}</button>
-            {tooLong && waitOffer && waitOffer.freeMinutes != null && waitOffer.paidMinutes != null ? (
-              <LimitCard
-                offer={waitOffer}
-                title={`This file is longer than the free ${waitOffer.freeMinutes}-minute run`}
-                freeLabel="Free, on this device"
-                paidLabel="Pro, on our server"
-                limit={{ free: waitOffer.freeMinutes, paid: waitOffer.paidMinutes, unit: "minute" }}
-                workaround="Trim it under the free length and transcribe it here."
-                lang={language}
-              />
-            ) : null}
-          </>
+        ) : file ? null : (
+          <p className="empty-note">{ui.resultEmpty}</p>
         )}
-      </form>
-
-      {sourceUrl && status !== "working" && (
-        <audio ref={audioRef} className="tt-audio" src={sourceUrl} preload="metadata" onTimeUpdate={(e) => setPosition(e.currentTarget.currentTime)} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)} onError={() => setSourceUrl(null)} />
-      )}
+      </div>
+      </div>
 
       {status === "success" && (
         <div className="tt-result" data-tool-result>
-          <div className="tt-result-bar">
-            {timingsEstimated && <p className="tt-note" role="status">{ui.timingsEstimated}</p>}
-            <p className="tt-result-title">{ui.resultTitle}<span className="tt-result-summary">{formatMessage(ui.resultSummary, { lines: lines.length, duration: clock(lastTime || duration) })}</span></p>
-            {sourceUrl && hasSpeech && (
-              <div className="tt-player">
+          {timingsEstimated && <p className="tt-note" role="status">{ui.timingsEstimated}</p>}
+          {searchQuery && !shownLines.length && <p className="tt-note" role="status">{ui.resultNoMatch}</p>}
+          {sourceUrl && hasSpeech && (
+            <div className="tt-player">
                 <button type="button" className="tt-play" onClick={() => { const a = audioRef.current; if (!a) return; if (a.paused) void a.play().catch(() => undefined); else a.pause(); }} aria-label={playing ? ui.playerPause : ui.playerPlay}>
                   {playing ? <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="4" height="12" /><rect x="9" y="2" width="4" height="12" /></svg> : <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z" /></svg>}
                   {playing ? ui.playerPause : ui.playerPlay}
@@ -360,7 +373,7 @@ export default function TranscriptTool({ ui, language = "en" }: { ui: Transcript
           </div>
 
           <ol className="tt-lines" data-tool-output="transcript" aria-label={ui.resultTitle}>
-            {lines.map((line, i) => (
+            {shownLines.map((line, i) => (
               <li key={i} className={`tt-line${line.start < 3 ? " is-hook" : ""}`} style={{ animationDelay: `${Math.min(i, 12) * 40}ms` }}>
                 {sourceUrl && hasSpeech ? (
                   <button type="button" className="tt-time" onClick={() => seekTo(line.start)} aria-label={formatMessage(ui.jumpToLine, { time: clock(line.start) })}>{clock(line.start)}</button>
@@ -380,6 +393,17 @@ export default function TranscriptTool({ ui, language = "en" }: { ui: Transcript
           </div>
         </div>
       )}
+      </div>
+      </div>
+      {sourceUrl && status !== "working" && (
+        <audio ref={audioRef} className="tt-audio" src={sourceUrl} preload="metadata" onTimeUpdate={(e) => setPosition(e.currentTarget.currentTime)} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)} onError={() => setSourceUrl(null)} />
+      )}
+      <details className="ss-tool-more">
+        <summary>{ui.toolMoreLabel}</summary>
+        <div className="ss-tool-more-body">
+          <p className="tool-hint">{ui.toolMoreProA} <a href="/pricing/">{ui.toolMoreLink}</a>.</p>
+        </div>
+      </details>
       {status === "success" && (
         <aside
           className="tt-paywall"
