@@ -370,7 +370,6 @@ export default function TranscriptTool({ ui, language = "en" }: { ui: Transcript
                 <input className="tt-seek" type="range" min={0} max={Math.max(duration || lastTime, position, 0.1)} step={0.05} value={position} aria-label={ui.playerSeek} onChange={(e) => { if (audioRef.current) audioRef.current.currentTime = Number(e.target.value); }} />
               </div>
             )}
-          </div>
 
           <ol className="tt-lines" data-tool-output="transcript" aria-label={ui.resultTitle}>
             {shownLines.map((line, i) => (
@@ -393,8 +392,6 @@ export default function TranscriptTool({ ui, language = "en" }: { ui: Transcript
           </div>
         </div>
       )}
-      </div>
-      </div>
       {sourceUrl && status !== "working" && (
         <audio ref={audioRef} className="tt-audio" src={sourceUrl} preload="metadata" onTimeUpdate={(e) => setPosition(e.currentTarget.currentTime)} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)} onError={() => setSourceUrl(null)} />
       )}

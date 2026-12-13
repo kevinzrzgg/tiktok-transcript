@@ -7,9 +7,6 @@ import { uiStringsFor, formatMessage } from "@/lib/ui-strings";
 import { AccountArea } from "@/components/AccountArea";
 import { SiteEvents } from "@/components/SiteEvents";
 
-type NavLink = { label: string; href: string };
-type NavGroup = { label: string; items: NavLink[] };
-
 const ui = uiStringsFor("en");
 
 function BrandMark({ logo }: { logo?: string }) {
@@ -39,8 +36,9 @@ export function SiteHeader({ config, currentPath, path }: SiteHeaderProps) {
   // The native pages render their own chrome, not the kit Header that mounts the watcher, so the
   // measurement kit (page_view, tool steps, paywall_shown) starts here. One mount watches the page.
   const pathname = usePathname();
-  const links: NavLink[] = config.nav ?? [];
-  const groups: NavGroup[] = config.navGroups ?? [];
+  const links: { label: string; href: string }[] = config.nav ?? [];
+  const groups: { label: string; items: { label: string; href: string }[] }[] =
+    config.navGroups ?? [];
   const here = currentPath ?? path ?? pathname ?? "/";
   const linkFor = (href: string) => (href === "/" ? here === "/" : here === href || here.startsWith(href));
   return (
@@ -128,4 +126,3 @@ export function SiteChrome({ config, path, children }: SiteChromeProps) {
 }
 
 export { uiStringsFor, formatMessage };
-export type { NavLink };
