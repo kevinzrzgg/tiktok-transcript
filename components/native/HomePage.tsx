@@ -28,6 +28,35 @@ function Rich({ text }: { text: string }) {
   return <>{parts}</>;
 }
 
+/** The tool's own result, drawn in code: the transcript a finished run returns. */
+function TranscriptSample() {
+  const lines: [string, string][] = [
+    ["00:04", "Okay, so here is the trick nobody tells you about."],
+    ["00:09", "Save the clip first, then drop the file in — that is it."],
+    ["00:16", "The whole transcript comes back with timestamps like these."],
+  ];
+  return (
+    <figure className="ss-sample">
+      <div className="ss-sample-bar">
+        <span>clip-saved-from-tiktok.mp4</span>
+        <span>00:42</span>
+      </div>
+      <div className="ss-sample-lines">
+        {lines.map(([ts, text]) => (
+          <p key={ts}><span className="ss-sample-ts">{ts}</span>{text}</p>
+        ))}
+      </div>
+      <div className="ss-sample-actions" aria-label="Take the transcript away as">
+        <span className="ss-sample-chip">Copy</span>
+        <span className="ss-sample-chip">TXT</span>
+        <span className="ss-sample-chip">SRT</span>
+        <span className="ss-sample-chip">VTT</span>
+      </div>
+      <figcaption>What a finished run returns: every line timed, ready to search, copy or download as TXT, SRT or VTT.</figcaption>
+    </figure>
+  );
+}
+
 function SectionBlock({ section, index, media }: { section: Section; index: number; media?: Hero }) {
   const aside = Boolean(media) || index % 2 === 1;
   const count = section.items?.length ?? section.steps?.length ?? 0;
@@ -47,6 +76,7 @@ function SectionBlock({ section, index, media }: { section: Section; index: numb
               <li key={i}><h3>{typeof item === "string" ? "" : item.title}</h3><p><Rich text={typeof item === "string" ? item : item.body} /></p></li>
             ))}</ul>
           ) : null}
+          {section.id === "what-you-get" ? <TranscriptSample /> : null}
         </div>
         {media ? (
           <figure className="ss-figure">

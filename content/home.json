@@ -64,7 +64,17 @@
     {
       "id": "free-and-paid",
       "title": "Free on your device, cloud when you need it",
-      "body": "The free tool costs nothing and has no daily count. When a file is too long to wait for, or you want the speed and accuracy of a stronger cloud model, the Pro plan sells cloud audio minutes: $9 a month for 120 minutes, bought on checkout, with no free cloud trial — cloud minutes are what the plans sell. Competitors in this space charge for the same job: TranscriptClip sells transcription by the minute through plans and credit packs (as of 8 Dec 2026). See the [pricing page](/pricing/) for every plan, or read [how our transcripts are made](/methodology/)."
+      "body": "The free tool costs nothing and has no daily count. When a file is too long to wait for, or you want the speed and accuracy of a stronger cloud model, the Pro plan sells cloud audio minutes: $9 a month for 120 minutes, bought on checkout, with no free cloud trial — cloud minutes are what the plans sell. Competitors in this space charge for the same job: TranscriptClip sells transcription by the minute through plans and credit packs (as of 8 Dec 2026). See the [pricing page](/pricing/) for every plan, or read [how our transcripts are made](/methodology/).",
+      "table": {
+        "caption": "The two ways a transcript is made here",
+        "columns": ["", "Free — on your device", "Pro — on our server"],
+        "rows": [
+          { "cells": ["Where it runs", "In your browser, on your own device", "On the site's cloud server"] },
+          { "cells": ["Your video file", "Never uploaded", "Uploaded, transcribed there, text comes back"] },
+          { "cells": ["Pace", "Your device does the work — long files take longer", "A stronger cloud model works faster"] },
+          { "cells": ["Best for", "Most videos, and private ones", "Long files you would rather not wait for"] }
+        ]
+      }
     },
     {
       "id": "start-now",

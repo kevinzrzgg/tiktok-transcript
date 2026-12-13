@@ -48,7 +48,8 @@ h1, h2 { text-wrap: balance; }
 .ss-nav-panel { position: absolute; left: 0; top: calc(100% + 8px); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-btn); padding: 8px; display: grid; min-width: 240px; z-index: 40; box-shadow: 0 14px 36px rgba(6, 14, 18, .55); }
 .ss-nav-panel a { display: block; padding: 12px; border-radius: 8px; text-decoration: none; color: var(--text); font-weight: 600; min-height: 44px; box-sizing: border-box; }
 .ss-nav-panel a:hover { background: var(--surface-alt); }
-.ss-account { display: flex; align-items: center; }
+.ss-account { display: flex; align-items: center; min-width: 0; }
+.ss-account .ss-signin { white-space: nowrap; padding: 8px 16px; }
 .ss-skip { position: absolute; left: 8px; top: -60px; background: var(--accent); color: var(--on-accent); padding: 10px 14px; border-radius: 8px; z-index: 50; font-weight: 600; text-decoration: none; }
 .ss-skip:focus { top: 8px; }
 .ss-nav a:focus-visible, .ss-nav-menu summary:focus-visible, .ss-nav-panel a:focus-visible, .ss-brand:focus-visible, .ss-skip:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
@@ -85,7 +86,7 @@ h1, h2 { text-wrap: balance; }
 .tt { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
 .tt-form { display: grid; }
 .tt-heading { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; }
-.tt-drop { border: 2px dashed var(--line-strong); border-radius: var(--radius-btn); padding: 22px; text-align: center; transition: border-color .15s, background .15s; }
+.tt-drop { border: 2px dashed var(--line-strong); border-radius: var(--radius-btn); padding: 22px; text-align: center; transition: border-color .15s, background .15s; cursor: pointer; }
 .tt-drop.is-dragging, .tt-drop:focus-within { border-color: var(--accent); background: var(--accent-soft); border-style: solid; }
 .tt-file { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .tt-choose { display: inline-block; border: 1.5px solid var(--line-strong); border-radius: var(--radius-btn); padding: 10px 18px; font-weight: 600; cursor: pointer; background: transparent; color: var(--text); min-height: 44px; box-sizing: border-box; transition: border-color .15s, background .15s; }
@@ -156,6 +157,15 @@ button.tt-time:hover { color: var(--text); }
 .ss-table th, .ss-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
 .ss-table thead th { border-bottom-color: var(--accent); }
 .ss-section-main > .ss-table-wrap { margin-top: 8px; }
+.ss-sample { margin: 16px 0 0; background: var(--surface-alt); border: 1px solid var(--line); border-radius: var(--radius-btn); overflow: hidden; }
+.is-aside .ss-sample { background: var(--surface); }
+.ss-sample-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 16px; background: var(--surface); border-bottom: 1px solid var(--line); font: 600 14px var(--font-text); color: var(--text-quiet); }
+.ss-sample-lines { padding: 14px 16px 4px; font: 15px/1.6 ui-monospace, Menlo, Consolas, monospace; }
+.ss-sample-lines p { margin: 0 0 8px; }
+.ss-sample-ts { color: var(--accent); font-weight: 600; margin-right: 10px; }
+.ss-sample-actions { display: flex; flex-wrap: wrap; gap: 8px; padding: 6px 16px 0; }
+.ss-sample-chip { display: inline-flex; align-items: center; min-height: 28px; padding: 2px 12px; border: 1px solid var(--accent-line); border-radius: 999px; color: var(--accent-ink); font: 600 13px var(--font-text); }
+.ss-sample figcaption { padding: 10px 16px 14px; color: var(--text-quiet); font-size: 15px; }
 .ss-faq { display: grid; gap: 10px; }
 .ss-faq details { background: var(--surface-alt); border-radius: var(--radius-btn); padding: 4px 16px; }
 .ss-faq summary { font-weight: 600; cursor: pointer; padding: 10px 0; min-height: 44px; box-sizing: border-box; }
@@ -184,6 +194,7 @@ button.tt-time:hover { color: var(--text); }
   .ss-brand-name { display: none; }
   .ss-nav-menu { display: none; }
   .ss-nav a, .ss-nav-menu summary { padding: 8px 8px; font-size: 15px; }
+  .ss-account .ss-signin { white-space: normal; padding: 6px 10px; font-size: 14px; text-align: center; }
   .ss-footer-columns { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
