@@ -54,6 +54,7 @@
 .plan-card p { margin: 0; color: var(--text-quiet); flex: 1; }
 .plan-paused, .plans-paused { font-weight: 600; margin: 0; }
 .plan-card-popular { border-color: var(--accent); border-width: 2px; }
+.plan-card .plan-popular { color: var(--on-accent); }
 .plan-popular { margin: 0 0 8px; font-size: 13px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--accent); color: var(--on-accent); align-self: flex-start; }
 .page .plan-cta { display: inline-flex; align-items: center; justify-content: center; align-self: stretch; margin-top: 16px; padding: 10px 18px; border-radius: var(--radius-btn); background: var(--accent); color: var(--on-accent); font-weight: 600; text-decoration: none; border: 0; min-height: 48px; }
 .page .plan-cta:hover { background: #57c68e; }
