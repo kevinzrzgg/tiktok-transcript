@@ -4,7 +4,7 @@ import { handleApi } from "./backend/api.mjs";
 //                            enforced header still carries base-uri,
 //                            object-src, frame-src, frame-ancestors and
 //                            form-action on every response.
-//    https://checkout.stripe.com"enforce"             -> script-src joins the enforced header, by an
+//    https://checkout.waffo.ai"enforce"            -> script-src joins the enforced header, by an
 //                            explicit per-site decision.
 // The default used to be Content-Security-Policy-Report-Only with no report
 // endpoint: it enforced nothing, reported nowhere, and every browser logged a
@@ -132,7 +132,7 @@ export default {
     // names an honest type and the 404 stays diagnosable as a 404.
     if (!headers.has("Content-Type")) headers.set("Content-Type", "text/plain; charset=utf-8");
     const preview = env.SHIPSITE_ENVIRONMENT === "preview";
-    headers.set("Content-Security-Policy", `base-uri 'self'; object-src 'none'; frame-src 'self' https://www.youtube-nocookie.com; frame-ancestors ${preview ? "https://shipsite.ai https://www.shipsite.ai" : "'none'"}; form-action 'self' https://accounts.google.com https://connect.stripe.com`);
+    headers.set("Content-Security-Policy", `base-uri 'self'; object-src 'none'; frame-src 'self' https://www.youtube-nocookie.com; frame-ancestors ${preview ? "https://shipsite.ai https://www.shipsite.ai" : "'none'"}; form-action 'self' https://accounts.google.com https://checkout.waffo.ai`);
     headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
     headers.set("X-Content-Type-Options", "nosniff");
     if (!preview) headers.set("X-Frame-Options", "DENY");
