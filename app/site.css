@@ -180,6 +180,12 @@ button.tt-time:hover { color: var(--text); }
 .ss-btn-primary:active { background: #3fa86f; }
 .ss-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 
+/* recovery: the offer a visitor left in checkout — shown once, dismissible (owner, 2026-12-13) */
+.ss-recovery { max-width: 560px; margin: 0 auto 24px; }
+.ss-recovery-dismiss { margin-top: 8px; box-sizing: border-box; width: 100%; min-height: 44px; padding: 10px 16px; border: 1.5px solid var(--line-strong); border-radius: var(--radius-btn); background: transparent; color: var(--text); font: 600 16px var(--font-text); cursor: pointer; transition: border-color .15s, background .15s; }
+.ss-recovery-dismiss:hover { background: var(--surface-alt); border-color: var(--text-quiet); }
+.ss-recovery-dismiss:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
 @media (max-width: 900px) {
   .ss-bar { gap: 10px; }
   .tt-band { padding: 16px 0 24px; }
