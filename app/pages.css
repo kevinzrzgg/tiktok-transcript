@@ -53,9 +53,12 @@
 .plan-card h3 { margin: 0; font-size: 22px; }
 .plan-card p { margin: 0; color: var(--text-quiet); flex: 1; }
 .plan-paused, .plans-paused { font-weight: 600; margin: 0; }
-.plan-card-popular { border-color: var(--accent); border-width: 2px; }
+.plan-card-popular { border-color: var(--accent); border-width: 2px; position: relative; }
 .plan-card .plan-popular { color: var(--on-accent); }
+/* The "Most popular" pill floats in the card's top corner so every plan
+   header (and the rows under it) lines up across the four columns. */
 .plan-popular { margin: 0 0 8px; font-size: 13px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--accent); color: var(--on-accent); align-self: flex-start; }
+.plan-card-popular .plan-popular { position: absolute; top: 10px; right: 10px; margin: 0; }
 .page .plan-cta { display: inline-flex; align-items: center; justify-content: center; align-self: stretch; margin-top: 16px; padding: 10px 18px; border-radius: var(--radius-btn); background: var(--accent); color: var(--on-accent); font-weight: 600; text-decoration: none; border: 0; min-height: 48px; }
 .page .plan-cta:hover { background: #57c68e; }
 .page .plan-cta:active { background: #3fa86f; }

@@ -209,7 +209,7 @@ async function handleAuth(request, env, url) {
 const TIERS = {
   pro: { name: "Pro", amount: 9, period: "month", minutes: 120, max_video_minutes: 60 },
   "pro-annual": { name: "Pro (yearly)", amount: 90, period: "year", minutes: 120, max_video_minutes: 60 },
-  studio: { name: "Studio", amount: 24, period: "month", minutes: 480, max_video_minutes: 60, batch_files: 10 },
+  studio: { name: "Studio", amount: 19, period: "month", minutes: 480, max_video_minutes: 60, batch_files: 10 },
   "studio-annual": { name: "Studio (yearly)", amount: 240, period: "year", minutes: 480, max_video_minutes: 60, batch_files: 10 },
   // One-time pack: no renewal, its minutes never expire.
   "pack-120": { name: "120 cloud minutes", amount: 12, period: "once", minutes: 120, max_video_minutes: 60, one_time: true },

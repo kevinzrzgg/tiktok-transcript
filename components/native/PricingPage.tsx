@@ -59,8 +59,8 @@ export default function PricingPage() {
           tier: "studio",
           label: ui.planMonthly,
           minutes: minutes(480),
-          price: "$24 a month",
-          perMinute: perMinute("$0.05"),
+          price: "$19 a month",
+          perMinute: perMinute("$0.04"),
           note: bodyFor("Studio"),
         },
         {

@@ -6,6 +6,7 @@
 // the site's recipe sheet.
 import "./globals.css";
 import AnalyticsTags from "@/components/AnalyticsTags";
+import CheckoutTracking from "@/components/site/CheckoutTracking";
 
 export const metadata = {
   title: "Shipsite Generated Site",
@@ -16,6 +17,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <>
       {children}
+      <CheckoutTracking />
       <AnalyticsTags />
     </>
   );
