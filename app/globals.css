@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@import "./site.css";
+@import "./pages.css";
 
 /* This site's stylesheet. It is the site's own file: its engineer writes the
    design system here (the :root values, the base styles, anything else).
@@ -47,9 +49,6 @@
   --radius-panel: var(--radius);
   --radius-control: var(--radius-control);
 }
-
-@import "./site.css";
-@import "./pages.css";
 
 /* Home sections: a section with a table is two columns; otherwise the content takes the full width. */
 .ss-section-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--spacing-group, 32px); }

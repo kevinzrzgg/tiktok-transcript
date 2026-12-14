@@ -4,24 +4,19 @@ import { ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import type { SiteConfig } from "@/lib/site-config";
 import { uiStringsFor, formatMessage } from "@/lib/ui-strings";
-import SiteMenu from "./SiteMenu.tsx";
 import { AccountArea } from "@/components/AccountArea";
 import { SiteEvents } from "@/components/SiteEvents";
-
-type NavLink = { label: string; href: string };
 
 const ui = uiStringsFor("en");
 
 function BrandMark({ logo }: { logo?: string }) {
   return logo ? (
     // eslint-disable-next-line @next/next/no-img-element
-    <img className="ss-brand-mark" src={logo} alt="" width="28" height="28" />
+    <img className="ss-brand-mark" src={logo} alt="" width="30" height="30" />
   ) : (
-    <svg className="ss-brand-mark" viewBox="0 0 64 64" aria-hidden="true" width="28" height="28">
-      <rect x="6" y="6" width="52" height="52" rx="12" fill="#14140f" />
-      <rect x="14" y="18" width="36" height="9" rx="3" fill="#ffcf1f" />
-      <rect x="14" y="31" width="26" height="9" rx="3" fill="#ffcf1f" opacity=".7" />
-      <rect x="14" y="44" width="20" height="4" rx="2" fill="#fff" />
+    <svg className="ss-brand-mark" viewBox="0 0 64 64" aria-hidden="true" width="30" height="30">
+      <rect x="4" y="4" width="56" height="56" rx="14" fill="#6ee7a8" />
+      <path d="M28 22 L28 42 L44 32 Z" fill="#0f2317" />
     </svg>
   );
 }
@@ -32,12 +27,18 @@ export type SiteHeaderProps = {
   path?: string;
 };
 
-/** Site header: brand, config.nav with aria-current from the route, the account, the phone menu. */
+/**
+ * Site header: brand, config.nav with aria-current from the route, the Guides
+ * menu (config.navGroups) and the account — one row at every width (the owner,
+ * 2026-12-13: the header stays slim; the inner pages live in the footer).
+ */
 export function SiteHeader({ config, currentPath, path }: SiteHeaderProps) {
   // The native pages render their own chrome, not the kit Header that mounts the watcher, so the
   // measurement kit (page_view, tool steps, paywall_shown) starts here. One mount watches the page.
   const pathname = usePathname();
-  const links: NavLink[] = config.nav ?? [];
+  const links: { label: string; href: string }[] = config.nav ?? [];
+  const groups: { label: string; items: { label: string; href: string }[] }[] =
+    config.navGroups ?? [];
   const here = currentPath ?? path ?? pathname ?? "/";
   const linkFor = (href: string) => (href === "/" ? here === "/" : here === href || here.startsWith(href));
   return (
@@ -45,14 +46,29 @@ export function SiteHeader({ config, currentPath, path }: SiteHeaderProps) {
       <SiteEvents />
       <div className="ss-container ss-bar">
         <a className="ss-skip" href="#main">{ui.skipToContent}</a>
-        <a className="ss-brand" href="/"><BrandMark logo={config.brandLogo ?? undefined} />{ui.brandName}</a>
+        <a className="ss-brand" href="/" aria-label={`${ui.brandName} home`}>
+          <BrandMark logo={config.brandLogo ?? undefined} />
+          <span className="ss-brand-name">{ui.brandName}</span>
+        </a>
         <nav className="ss-nav" aria-label="Main">
           {links.map((link) => (
             <a key={link.href} href={link.href} aria-current={linkFor(link.href) ? "page" : undefined}>{link.label}</a>
           ))}
+          {groups.map((group) => (
+            <details key={group.label} className="ss-nav-menu">
+              <summary>
+                {group.label}
+                <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3 L5 7 L9 3" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+              </summary>
+              <div className="ss-nav-panel">
+                {group.items.map((link) => (
+                  <a key={link.href} href={link.href} aria-current={linkFor(link.href) ? "page" : undefined}>{link.label}</a>
+                ))}
+              </div>
+            </details>
+          ))}
         </nav>
         <div className="ss-account"><AccountArea /></div>
-        <SiteMenu links={links} current={here} />
       </div>
     </header>
   );
@@ -60,8 +76,12 @@ export function SiteHeader({ config, currentPath, path }: SiteHeaderProps) {
 
 export type SiteFooterProps = { config: SiteConfig };
 
+/** Footer: every published page in its group, plus the site's mailbox as a link. */
 export function SiteFooter({ config }: SiteFooterProps) {
   const groups = config.footerGroups ?? [];
+  const email = `hello@${config.domain}`;
+  const note = config.footerNote ?? "";
+  const at = note.indexOf(email);
   return (
     <footer className="ss-footer" data-chrome="site">
       <div className="ss-container">
@@ -77,7 +97,15 @@ export function SiteFooter({ config }: SiteFooterProps) {
         </div>
         <div className="ss-footer-small">
           <span>{config.brandName}</span>
-          {config.footerNote ? <p>{config.footerNote}</p> : null}
+          {at >= 0 ? (
+            <p>
+              {note.slice(0, at)}
+              <a href={`mailto:${email}`}>{email}</a>
+              {note.slice(at + email.length)}
+            </p>
+          ) : note ? (
+            <p>{note}</p>
+          ) : null}
         </div>
       </div>
     </footer>
@@ -98,4 +126,3 @@ export function SiteChrome({ config, path, children }: SiteChromeProps) {
 }
 
 export { uiStringsFor, formatMessage };
-export type { NavLink };

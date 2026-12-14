@@ -37,7 +37,8 @@ import ContactPage from "./ContactPage.tsx";
 import PrivacyPage from "./PrivacyPage.tsx";
 import TermsPage from "./TermsPage.tsx";
 import RefundsPage from "./RefundsPage.tsx";
-import AccessibilityPage from "./AccessibilityPage.tsx";
+import CookiesPage from "./CookiesPage.tsx";
+import RefundRequestPage from "./RefundRequestPage.tsx";
 import MethodologyPage from "./MethodologyPage.tsx";
 import TikTokVideoToTextPage from "./TikTokVideoToTextPage.tsx";
 import HowToGetTikTokTranscriptPage from "./HowToGetTikTokTranscriptPage.tsx";
@@ -50,7 +51,8 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/privacy/": PrivacyPage,
   "/terms/": TermsPage,
   "/refunds/": RefundsPage,
-  "/accessibility/": AccessibilityPage,
+  "/cookies/": CookiesPage,
+  "/refund/": RefundRequestPage,
   "/methodology/": MethodologyPage,
   "/tiktok-video-to-text/": TikTokVideoToTextPage,
   "/how-to-get-tiktok-transcript/": HowToGetTikTokTranscriptPage,

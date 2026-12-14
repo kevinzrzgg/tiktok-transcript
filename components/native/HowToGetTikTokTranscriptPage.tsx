@@ -1,6 +1,5 @@
 import content from "@/content/how-to-get-tiktok-transcript.json";
-import config from "@/lib/site-config.json";
-import type { SiteConfig } from "@/lib/site-config";
+import { siteConfig as config } from "@/lib/site-config";
 import type { PageContent, PageSection } from "@/lib/content";
 import { PageIntro, DocBody, FaqList, BackToTool } from "@/components/site/DocPage";
 import type { ReactNode } from "react";
@@ -23,7 +22,7 @@ function GuideCtas({ ctas }: { ctas?: { label: string; href: string; primary?: b
 
 // Neighbours the reader needs next: labels come from the routes' own nav copy.
 const related = ["/", "/tiktok-video-to-text/", "/methodology/"]
-  .map((href) => ({ href, route: (config as SiteConfig).routes.find((r) => r.path === href) }))
+  .map((href) => ({ href, route: config.routes.find((r) => r.path === href) }))
   .filter((r) => r.route);
 
 // A guide, not a tool: the reader's step ends at the free tool on the home page.
