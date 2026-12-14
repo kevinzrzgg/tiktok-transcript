@@ -1,66 +1,60 @@
 {
-  "title": "Tiktok Transcript terms of service",
-  "description": "The rules for using Tiktok Transcript: an independent site not affiliated with TikTok, videos you have the right to use, plans that renew until cancelled, and the service given as is.",
-  "h1": "Tiktok Transcript terms of service",
-  "heroText": "By using Tiktok Transcript you agree to these terms. Tiktok Transcript is an independent site run by its owner, with no company or team behind it. It is not affiliated with, sponsored or endorsed by TikTok, and it does not provide access to TikTok.",
-  "ctas": [
-    {
-      "label": "Read how transcripts are made",
-      "href": "/methodology/",
-      "primary": false
-    }
-  ],
+  "title": "Terms of Service — Tiktok Transcript",
+  "description": "Terms of Service for Tiktok Transcript: data practices, commitments, and how to reach the operator.",
+  "h1": "Terms of Service",
+  "heroText": "This page states the terms of service for Tiktok Transcript. Practices change only after this page is updated.",
+  "ctas": [],
   "sections": [
     {
-      "id": "using-the-site",
-      "title": "Using the site",
-      "body": "You may turn any video into text for reading, study and your own work.",
-      "items": [
-        {
-          "title": "Your videos",
-          "body": "Only transcribe videos you have the right to use, and ask the creator before republishing their words. You are responsible for how you use a transcript."
-        },
-        {
-          "title": "What the tool does not do",
-          "body": "It produces text. It does not download videos, remove watermarks or get around a private or deleted video."
-        },
-        {
-          "title": "Free use",
-          "body": "The free tool runs on your device with no sign-in and no count, and can change as browsers change."
-        },
-        {
-          "title": "Paid plans",
-          "body": "A paid plan gives cloud video minutes for a set period. It renews until you cancel. To cancel, use the \"Manage or cancel your subscription\" link on the pricing page or in your account menu: it opens the billing portal on Stripe, where you cancel the subscription; cancelling keeps your minutes to the end of the paid period. See [refunds and cancellations](/refunds/)."
-        },
-        {
-          "title": "Your account",
-          "body": "Keep your sign-in to yourself. Prices can change for new periods, and you will be told before a renewal at a new price."
-        },
-        {
-          "title": "As is",
-          "body": "Speech recognition makes mistakes, so check a transcript before you rely on it. The service is provided as is, to the extent the law allows."
-        }
-      ]
+      "id": "acceptable-use",
+      "title": "Acceptable Use",
+      "body": "Use the site lawfully. Only process files and content you have the right to use, do not use it to infringe anyone else's copyright or other rights, do not try to disrupt, overload or get around how the site works, and do not scrape it at volume with automated tools. Use that breaks these rules may be blocked."
     },
     {
-      "id": "legal",
-      "title": "Legal",
-      "body": "These terms can change, and the date at the top shows the latest version. Questions about them go through the [contact form](/contact/). How your data is handled is in the [privacy policy](/privacy/)."
+      "id": "warranty-boundary",
+      "title": "Warranty Boundary",
+      "body": "The site is provided “as is”, without warranties of any kind, express or implied, including accuracy of results, fitness for a particular purpose, or uninterrupted availability. Treat results as a starting point and check them before relying on them for anything important."
+    },
+    {
+      "id": "liability",
+      "title": "Liability",
+      "body": "To the extent the law allows, the operator is not liable for any indirect, incidental or consequential loss arising from using or being unable to use the site, including loss of data or files. Keep a copy of your original files."
+    },
+    {
+      "id": "termination",
+      "title": "Termination",
+      "body": "You can stop using the site at any time. The operator may suspend or end access for use that breaks these terms, and may change or close the site or any feature of it; what happens to the remaining period of a paid plan is set out in the refund policy."
+    },
+    {
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by TikTok or any other trademark holder it describes. All trademarks belong to their respective owners."
+    },
+    {
+      "id": "terms",
+      "title": "Terms",
+      "body": "By using Tiktok Transcript you agree to these terms. If you do not agree, please stop using the site. The basic tool is free to use; use beyond the free allowance needs an account, and the price, renewal, cancellation and refund of a paid plan are as stated on the [pricing page](/pricing/) and in the [refund policy](/refunds/)."
+    },
+    {
+      "id": "your-content",
+      "title": "Your Content",
+      "body": "Files, text and settings you provide stay yours. The site uses them only to do the processing you asked for, and processing that runs in your browser does not send your content to the operator. You are responsible for the content you provide and for how you use the results."
+    },
+    {
+      "id": "intellectual-property",
+      "title": "Intellectual Property",
+      "body": "The site's text, design, code and images belong to the operator of Tiktok Transcript or its licensors. You may use the results you create with the site's tools for personal or commercial purposes; you may not copy or resell the site itself without permission."
+    },
+    {
+      "id": "changes-to-these-terms",
+      "title": "Changes To These Terms",
+      "body": "These terms may change as the site changes. The updated terms are published on this page and apply from then on; continuing to use the site after an update means you accept them. The date of the latest change is [2026-12-13](#changes-to-these-terms)."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Tiktok Transcript terms of service",
-    "author": {
-      "@type": "Organization",
-      "name": "Tiktok Transcript",
-      "url": "https://site.example/"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "Tiktok Transcript",
-      "url": "https://site.example/"
-    }
+    "@type": "WebPage",
+    "name": "Terms of Service",
+    "dateModified": "2026-12-13"
   }
 }

@@ -1,58 +1,70 @@
 {
   "title": "About Tiktok Transcript",
-  "description": "Who runs Tiktok Transcript, how its transcript tool works on your device and on a paid plan, and what it leaves out.",
+  "description": "Who runs Tiktok Transcript, how its transcription works, and what the tool does not do. An independent site, run by its owner.",
   "h1": "About Tiktok Transcript",
-  "heroText": "Tiktok Transcript is a small web tool for creators and marketers who want the words of a short video as text they can copy. It is run by one independent owner and is not affiliated with TikTok.",
+  "heroText": "Tiktok Transcript turns a TikTok video you already have into text: a transcript with timestamps you can read, copy or download as a file. It is for creators, editors and researchers who need the words of a video they can already open on their own device.",
   "ctas": [
     {
-      "label": "Transcribe a video",
+      "label": "Try the free tool",
       "href": "/",
       "primary": true
     }
   ],
   "sections": [
     {
-      "id": "how-results-are-made",
-      "title": "How a result is made",
-      "body": "Every transcript is made the same way: the speech model Whisper tiny reads the audio in your browser, in 30-second windows, and writes each word with its time. Those words are joined into sentence lines, the lines are counted to find the passages that carry the most content, and the result is shown on the page and offered as TXT, SRT and VTT.",
+      "id": "how",
+      "title": "How a transcript is made",
+      "body": "The free transcription runs entirely in your browser, on your own device: you upload a file — MP4, MOV, WEBM, M4A or WAV — your device does the work, and the file is never uploaded.",
       "items": [
-        "The speech model is Whisper tiny, open source from OpenAI's Whisper family, running on the ONNX runtime compiled to WebAssembly",
-        "The first run fetches about 35 MB (model and engine) from this site; later runs use the browser's cached copy",
-        "No account, no upload, no log of what was transcribed"
+        {
+          "title": "The cloud path",
+          "body": "For jobs that need more speed or accuracy than a device gives, paid plans buy cloud audio minutes. Those send your input to the site's server and transcribe it there. Both paths return TXT, SRT or VTT."
+        },
+        {
+          "title": "Where the device path has limits",
+          "body": "A very long video, an older browser or a phone short on memory can make the on-device path slow or fail. That is a limit of your hardware, not a quota, and the cloud path exists for exactly those jobs."
+        }
       ]
     },
     {
-      "id": "limits",
-      "title": "Limits that follow from that",
-      "body": "Running in a visitor's browser is the point of this site, and it sets the edges you meet.",
-      "items": [
-        "10 minutes or 1 GB per file, whichever comes first: longer files are refused with a message",
-        "Clear speech is read well; heavy music, overlapping speakers and unusual names produce errors",
-        "Only English is loaded; other languages come out poorly"
-      ]
-    },
-    {
-      "id": "what-it-leaves-out",
+      "id": "not-do",
       "title": "What it does not do",
-      "body": "It does not open TikTok links, separate speakers, translate or read on-screen text. Each of those would need the video to leave your device or a much larger model, which the free tool does not do."
+      "body": "The site transcribes a file you give it. Getting the file is your step, and a few things are left out by choice.",
+      "items": [
+        {
+          "title": "No fetching by link",
+          "body": "The tool does not pull videos from TikTok for you and never signs into your account. You save the video to your device; the tool takes it from there."
+        },
+        {
+          "title": "No editing or caption-burning",
+          "body": "It returns text, not an edited video. There is no subtitle styling, no re-sync tool and no collaboration; any editor handles the SRT or VTT file it gives you."
+        }
+      ]
     },
     {
-      "id": "who-runs-it",
+      "id": "who",
       "title": "Who runs it",
-      "body": "Tiktok Transcript is a small, independent site. It is built and maintained by one developer who wanted a transcript of a TikTok without installing an app or uploading the video to a stranger's server. Questions, a wrong line or a video the tool refuses: write from the contact page."
+      "body": "An independent site run by its owner — no company, no team, no outside investors. Questions about a result, a missing feature or a payment go through the form on the [contact page](/contact/) and reach the owner directly. Plans and prices sit on the [pricing page](/pricing/), and [How Our Transcripts Are Made](/methodology/) documents the method."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "About Tiktok Transcript",
-    "description": "Who runs Tiktok Transcript, how its transcript tool works on your device and on a paid plan, and what it leaves out.",
-    "publisher": {
-      "@id": "https://site.example/#organization"
-    },
-    "mainEntityOfPage": "https://site.example/about/",
-    "about": {
-      "@id": "https://site.example/#tool"
-    }
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://tiktok-transcript.com/about/#article",
+        "headline": "About Tiktok Transcript",
+        "author": {
+          "@type": "Organization",
+          "name": "Tiktok Transcript",
+          "url": "https://tiktok-transcript.com/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Tiktok Transcript",
+          "url": "https://tiktok-transcript.com/"
+        }
+      }
+    ]
   }
 }

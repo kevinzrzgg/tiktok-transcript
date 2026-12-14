@@ -20,11 +20,12 @@ export default function PricingPage() {
   const rest = content.sections.filter((s) => s.id !== "plans");
   const sellable = config.publicSalesAllowed !== false;
   const bodyFor = (title: string) => tiers.find((t) => t.title === title)?.body;
-  const minutes = (n: number) =>
-    fill(ui.planMinutesMonth, { minutes: String(n) });
+  const minutes = (n: number) => fill(ui.planMinutesMonth, { minutes: String(n) });
   const perMinute = (price: string) => fill(ui.planPerMinute, { price });
 
-  // Column data: each row's note is the frozen plan copy it describes.
+  // Column data: each row's note is the frozen plan copy it describes; the
+  // prices here are the ones checkout charges (the $1.29 first month is the
+  // contract's pro-intro offer for new customers).
   const columns: { title: string; buy: string; popular?: boolean; rows: PlanSizeRow[] }[] = [
     {
       title: "Pro",
@@ -34,19 +35,19 @@ export default function PricingPage() {
         {
           tier: "pro",
           label: ui.planMonthly,
-          minutes: minutes(200),
-          price: "$1 first month, then $9 a month",
-          perMinute: perMinute("$0.045"),
+          minutes: minutes(120),
+          price: "$1.29 first month, then $9 a month",
+          perMinute: perMinute("$0.075"),
           note: bodyFor("Pro"),
-          intro: { amount: "$1", badge: "First month", then: "then", regular: "$9" },
+          intro: { amount: "$1.29", badge: "First month", then: "then", regular: "$9" },
         },
         {
           tier: "pro-annual",
           label: ui.planYearly,
-          minutes: minutes(200),
+          minutes: minutes(120),
           price: "$7.50 a month, billed $90 a year",
-          perMinute: perMinute("$0.0375"),
-          note: bodyFor("Pro (yearly)"),
+          perMinute: perMinute("$0.0625"),
+          note: bodyFor("Pro yearly — best value"),
         },
       ],
     },
@@ -57,32 +58,32 @@ export default function PricingPage() {
         {
           tier: "studio",
           label: ui.planMonthly,
-          minutes: minutes(600),
-          price: "$19 a month",
-          perMinute: perMinute("$0.032"),
+          minutes: minutes(480),
+          price: "$24 a month",
+          perMinute: perMinute("$0.05"),
           note: bodyFor("Studio"),
         },
         {
           tier: "studio-annual",
           label: ui.planYearly,
-          minutes: minutes(600),
-          price: "$15.83 a month, billed $190 a year",
-          perMinute: perMinute("$0.026"),
-          note: bodyFor("Studio (yearly)"),
+          minutes: minutes(480),
+          price: "$20 a month, billed $240 a year",
+          perMinute: perMinute("$0.042"),
+          note: bodyFor("Studio yearly"),
         },
       ],
     },
     {
-      title: "100 minutes",
+      title: "120 minutes",
       buy: ui.planChoosePack,
       rows: [
         {
-          tier: "pack-100",
+          tier: "pack-120",
           label: ui.planOnce,
-          minutes: fill(ui.planMinutesOnce, { minutes: "100" }),
-          price: "$2.90 once",
-          perMinute: perMinute("$0.029"),
-          note: bodyFor("100 minutes"),
+          minutes: fill(ui.planMinutesOnce, { minutes: "120" }),
+          price: "$12 once",
+          perMinute: perMinute("$0.10"),
+          note: bodyFor("120-minute pack"),
         },
       ],
     },
@@ -121,7 +122,7 @@ export default function PricingPage() {
               ))}
         </div>
         <OfferNote />
-        {sellable ? <PaywallShown moment="page" reason="choose-plan" offer="cloud-minutes" /> : null}
+        {sellable ? <PaywallShown moment="page" reason="choose-plan" offer="pro-intro" /> : null}
         <p className="manage-note">
           Already subscribed? <a data-shipsite-billing-portal href="/api/pay/portal">Manage or cancel your subscription</a> (also in your account menu).
         </p>

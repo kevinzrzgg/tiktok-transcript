@@ -35,7 +35,7 @@ export type PageCta = {
   primary?: boolean;
   action?: "link" | "google_login" | "checkout";
   product?: string;
-  provider?: "stripe" | "paypal" | "creem";
+  provider?: "waffo" | "paypal" | "creem";
 };
 
 // fit is binding-time semantics, not styling: reference-only material (UI
@@ -48,7 +48,7 @@ export type PageImage = { src: string; alt: string; caption?: string; credit?: s
 export type PageTable = {
   caption?: string;
   columns: string[];
-  rows: { cells: string[]; status?: "working" | "expired" | "unconfirmed"; recordKey?: string; evidenceRefs?: string[]; observedAt?: string; sourceUrl?: string }[];
+  rows: { cells: string[]; status?: string; recordKey?: string; evidenceRefs?: string[]; observedAt?: string; sourceUrl?: string }[];
   lastCheckedAt?: string;
 };
 

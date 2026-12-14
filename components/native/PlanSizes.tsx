@@ -29,6 +29,14 @@ export default function PlanSizes({
   name: string;
 }) {
   const [selected, setSelected] = useState(rows[0]?.tier ?? "");
+  // Every paid button leads with a price: the entry offer when the tier has
+  // one, the contract price otherwise (owner ask, conversion step 4).
+  const chosen = rows.find((r) => r.tier === selected);
+  const ctaLabel = chosen?.intro
+    ? `${buyLabel} — ${chosen.intro.amount} first month, then ${chosen.intro.regular} a month`
+    : chosen
+      ? `${buyLabel} — ${chosen.price}`
+      : buyLabel;
   return (
     <div className="plan-sizes">
       <ul className="plan-size-list" role="radiogroup" aria-label={groupLabel}>
@@ -69,8 +77,8 @@ export default function PlanSizes({
           </li>
         ))}
       </ul>
-      <a className="plan-cta" data-shipsite-checkout data-shipsite-cta="" data-shipsite-moment="page" data-shipsite-reason="choose-plan" href={`/api/pay/checkout?plan=${selected}`}>
-        {buyLabel}
+      <a className="plan-cta" data-shipsite-checkout data-product={selected} data-shipsite-cta="" data-shipsite-moment="page" data-shipsite-reason="choose-plan" data-shipsite-offer={selected === "pro" ? "pro-intro" : "none"} href={`/api/pay/checkout?plan=${selected}`}>
+        {ctaLabel}
       </a>
     </div>
   );

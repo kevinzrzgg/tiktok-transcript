@@ -1,13 +1,21 @@
 import { OfferNote } from "@/components/OfferNote";
 import { Fragment, type ReactNode } from "react";
 import content from "@/content/home.json";
-import config from "@/lib/site-config.json";
-import type { SiteConfig } from "@/lib/site-config";
+import { siteConfig as config } from "@/lib/site-config";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
-import TranscriptTool from "./TranscriptTool.tsx";
+import TranscriptTool from "./TranscriptTool";
 import { uiStringsFor } from "@/lib/ui-strings";
 
 const ui = uiStringsFor("en");
+
+type Hero = { src: string; alt: string; caption: string; credit: string; sourceUrl: string };
+
+type Section = {
+  id: string; title: string; body: string;
+  steps?: { title: string; body: string }[];
+  items?: { title: string; body: string }[];
+  table?: { caption: string; columns: string[]; rows: { cells: string[] }[] };
+};
 
 /** [text](href) links inside approved copy, rendered as real links. */
 function Rich({ text }: { text: string }) {
@@ -20,15 +28,37 @@ function Rich({ text }: { text: string }) {
   return <>{parts}</>;
 }
 
-type Section = {
-  id: string; title: string; body: string;
-  steps?: { title: string; body: string }[];
-  items?: { title: string; body: string }[];
-  table?: { caption: string; columns: string[]; rows: { cells: string[] }[] };
-};
+/** The tool's own result, drawn in code: the transcript a finished run returns. */
+function TranscriptSample() {
+  const lines: [string, string][] = [
+    ["00:04", "Okay, so here is the trick nobody tells you about."],
+    ["00:09", "Save the clip first, then drop the file in — that is it."],
+    ["00:16", "The whole transcript comes back with timestamps like these."],
+  ];
+  return (
+    <figure className="ss-sample">
+      <div className="ss-sample-bar">
+        <span>clip-saved-from-tiktok.mp4</span>
+        <span>00:42</span>
+      </div>
+      <div className="ss-sample-lines">
+        {lines.map(([ts, text]) => (
+          <p key={ts}><span className="ss-sample-ts">{ts}</span>{text}</p>
+        ))}
+      </div>
+      <div role="group" className="ss-sample-actions" aria-label="Take the transcript away as">
+        <span className="ss-sample-chip">Copy</span>
+        <span className="ss-sample-chip">TXT</span>
+        <span className="ss-sample-chip">SRT</span>
+        <span className="ss-sample-chip">VTT</span>
+      </div>
+      <figcaption>What a finished run returns: every line timed, ready to search, copy or download as TXT, SRT or VTT.</figcaption>
+    </figure>
+  );
+}
 
-function SectionBlock({ section, index }: { section: Section; index: number }) {
-  const aside = index % 2 === 1;
+function SectionBlock({ section, index, media }: { section: Section; index: number; media?: Hero }) {
+  const aside = Boolean(media) || index % 2 === 1;
   const count = section.items?.length ?? section.steps?.length ?? 0;
   return (
     <section className={`ss-section${aside ? " is-aside" : ""}`} id={section.id} aria-labelledby={`${section.id}-h`}>
@@ -46,7 +76,22 @@ function SectionBlock({ section, index }: { section: Section; index: number }) {
               <li key={i}><h3>{typeof item === "string" ? "" : item.title}</h3><p><Rich text={typeof item === "string" ? item : item.body} /></p></li>
             ))}</ul>
           ) : null}
+          {section.id === "what-you-get" ? <TranscriptSample /> : null}
         </div>
+        {media ? (
+          <figure className="ss-figure">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={media.src} alt={media.alt} width={960} height={720} loading="lazy" />
+            <figcaption>
+              {media.caption}
+              {media.sourceUrl ? (
+                <a className="ss-credit" href={media.sourceUrl} data-prose-link rel="nofollow noopener" target="_blank">{media.credit}</a>
+              ) : (
+                <span className="ss-credit">{media.credit}</span>
+              )}
+            </figcaption>
+          </figure>
+        ) : null}
         {section.id === "paid" ? <OfferNote /> : null}
         {section.table ? (
           <div className="ss-table-wrap">
@@ -66,44 +111,29 @@ function SectionBlock({ section, index }: { section: Section; index: number }) {
 
 export default function HomePage() {
   const sections = content.sections as Section[];
-  const main = sections.filter((section) => section.id !== "closing");
-  const closing = sections.find((section) => section.id === "closing");
-  const sample = sections.find((section) => section.id === "example");
-  const sampleRows = sample?.table?.rows.slice(0, 2) ?? [];
-  const updated = (content.updated ?? "").match(/\d{4}-\d{2}-\d{2}/)?.[0] ?? "";
+  const closing = sections.find((section) => section.id === "closing") ?? sections[sections.length - 1];
+  const body = sections.filter((section) => section.id !== closing?.id);
+  const hero = content.hero;
   return (
     <>
-      <SiteHeader config={config as SiteConfig} path="/" />
+      <SiteHeader config={config} path="/" />
       <main id="main">
         <div className="tt-band">
-          <div className="ss-container tt-grid">
-            <section className="tt-stage">
-              <h1 className="tt-h1">{content.h1}</h1>
-              <p className="tt-lede">{renderCopy(content.heroText)}</p>
-              {updated ? (
-                <p className="tt-updated">Last updated <time dateTime={updated}>{updated}</time></p>
-              ) : null}
-              <TranscriptTool ui={ui} language="en" />
-            </section>
-            <aside className="tt-rail" aria-label={ui.sampleTitle}>
-              <figure>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/images/hero-saved-clip.png" alt={ui.railImageAlt} width="960" height="720" />
-                <figcaption>{ui.railCaption}</figcaption>
-              </figure>
-              <div className="tt-sample">
-                <h2>{ui.sampleTitle}</h2>
-                <ul>
-                  {sampleRows.map((row) => (
-                    <li key={row.cells[0]}><span className="tt-time">{row.cells[0]}</span><span><mark>{row.cells[1]}</mark></span></li>
-                  ))}
-                </ul>
-              </div>
-            </aside>
+          <div className="ss-container tt-stage">
+            <h1 className="tt-h1">{content.h1}</h1>
+            <TranscriptTool ui={ui} language="en" />
+            <div className="tt-hero-intro"><p>{renderCopy(content.heroText)}</p></div>
           </div>
         </div>
 
-        {main.map((section, i) => <SectionBlock key={section.id} section={section} index={i} />)}
+        {body.map((section, i) => (
+          <SectionBlock
+            key={section.id}
+            section={section}
+            index={i}
+            media={section.id === "how-it-works" ? (hero as Hero) : undefined}
+          />
+        ))}
 
         <section className="ss-section ss-faq" id="faq" aria-labelledby="faq-h">
           <div className="ss-container ss-section-grid">
@@ -124,7 +154,7 @@ export default function HomePage() {
           </div>
         </section>
       </main>
-      <SiteFooter config={config as SiteConfig} />
+      <SiteFooter config={config} />
     </>
   );
 }
@@ -141,8 +171,8 @@ function renderCopy(value: string) {
     const label = link[1];
     const href = link[2];
     if (href.startsWith("https://")) {
-      return <a key={index} href={href} data-prose-link="" rel="nofollow noopener" target="_blank">{label}</a>;
+      return <a key={index} href={href} data-prose-link rel="nofollow noopener" target="_blank">{label}</a>;
     }
-    return <a key={index} href={href} data-prose-link="">{label}</a>;
+    return <a key={index} href={href} data-prose-link>{label}</a>;
   });
 }

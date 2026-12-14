@@ -1,0 +1,50 @@
+{
+  "title": "Request a Refund — Tiktok Transcript",
+  "description": "Step by step: how to ask Tiktok Transcript for a refund through our contact form, what to include, and what happens next.",
+  "h1": "Request a Refund",
+  "heroText": "",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "refund-in-three-steps",
+      "title": "Refunding a purchase, in three steps",
+      "body": "Refunds are handled by one person, not a call centre, so a short written request is the whole process. It takes about a minute.",
+      "steps": [
+        {
+          "title": "Open the contact form",
+          "body": "Go to the [contact page](/contact/). There is no separate refund portal and no phone queue to find."
+        },
+        {
+          "title": "Send the details",
+          "body": "Include the email the account uses and the date of the charge you are asking about. If a cloud transcription failed outright, add the video's TikTok short link from the share menu and the date, and we will check what that minute produced before refunding it."
+        },
+        {
+          "title": "Get the answer",
+          "body": "We reply within 2 business days. Approved refunds return to your original payment method within 5 to 10 business days."
+        }
+      ]
+    },
+    {
+      "id": "what-to-say",
+      "title": "What to include, and why",
+      "body": "The email address matches the request to your purchase, and the charge date pins down which plan or pack it was. For a failed cloud minute, the upload date is the fastest way for us to confirm the job produced nothing — no transcript to copy, nothing to use with ChatGPT or your captions workflow. A request missing these details still gets an answer; we just ask for the missing part instead of guessing."
+    },
+    {
+      "id": "before-you-ask",
+      "title": "Before you ask",
+      "body": "If the problem is the transcript quality rather than the charge, say so in the same message: a cloud minute that produced a poor transcript for your audio is usually something we can fix or credit, and that conversation does not cost you the refund rights on this page. The conditions and time limits themselves are set out in the [refund policy](/refunds/)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need an account to ask for a refund?",
+      "answer": "No. The contact form needs only the email on the account and the charge date. If you checked out as a guest, that email is the one on your payment receipt."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Request a Refund — Tiktok Transcript",
+    "url": "https://tiktok-transcript.com/refund/"
+  }
+}

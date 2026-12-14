@@ -1,11 +1,11 @@
 {
   "name": "Tiktok Transcript",
   "short_name": "Tiktok Transcript",
-  "description": "Upload a TikTok video and get its transcript with timestamps. Copy the text or export TXT, SRT and VTT. Free on your device, no sign-in.",
+  "description": "Upload a TikTok video and get a full transcript with timestamps, free and without sign-up. It runs on your device. Copy it, feed it to AI, or download TXT, SRT, or VTT.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#ffcf1f",
-  "theme_color": "#ffcf1f",
+  "background_color": "#263339",
+  "theme_color": "#263339",
   "icons": [
     {
       "src": "/favicon.svg",
