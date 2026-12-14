@@ -362,25 +362,7 @@
       "href": "/pricing/"
     }
   ],
-  "navGroups": [
-    {
-      "label": "Guides",
-      "items": [
-        {
-          "label": "TikTok video to text",
-          "href": "/tiktok-video-to-text/"
-        },
-        {
-          "label": "How to get a transcript",
-          "href": "/how-to-get-tiktok-transcript/"
-        },
-        {
-          "label": "Methodology",
-          "href": "/methodology/"
-        }
-      ]
-    }
-  ],
+  "navGroups": [],
   "navMore": [],
   "design": {
     "background": "#263339",
