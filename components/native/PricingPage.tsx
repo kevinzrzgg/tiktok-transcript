@@ -6,6 +6,7 @@ import { uiStringsFor } from "@/lib/ui-strings";
 import { OfferNote } from "@/components/OfferNote";
 import PlanSizes, { type PlanSizeRow } from "@/components/native/PlanSizes";
 import { PaywallShown } from "@/components/native/PaywallShown";
+import RecoveryOffer from "@/components/native/RecoveryOffer";
 
 const ui = uiStringsFor("en");
 const fill = (t: string, values: Record<string, string>) =>
@@ -96,6 +97,7 @@ export default function PricingPage() {
         <h2 id="plans-h">{plans?.title ?? "Plans"}</h2>
         {plans?.body ? <p className="plans-lede"><Prose text={plans.body} /></p> : null}
         {!sellable ? <p className="plans-paused">{ui.pricingPaused}</p> : null}
+        {sellable ? <RecoveryOffer /> : null}
         <div className="plan-grid plan-grid-paid">
           {free.map((t) => (
             <article className="plan-card" key={t.title} data-plan={t.title}>

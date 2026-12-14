@@ -408,6 +408,27 @@ async function handlePay(request, env, url) {
     out.append("Set-Cookie", "tt_left_plan=; Path=/; Max-Age=0; Secure; SameSite=Lax");
     return new Response(null, { status: 302, headers: out });
   }
+  if (p === "/api/pay/left-plan") {
+    // Checkout recovery (owner, conversion check step 8): the page asks which plan's
+    // checkout this browser opened without paying, so a returning visitor sees the
+    // offer they left — once, with consent. The cookie is read and cleared here so
+    // the client never touches document.cookie. GET answers the plan; POST clears
+    // it when the visitor declines the ask.
+    const raw = (request.headers.get("Cookie") ?? "")
+      .split(/;\s*/)
+      .find((piece) => piece.startsWith("tt_left_plan="));
+    let tier = "";
+    if (raw) { try { tier = decodeURIComponent(raw.slice("tt_left_plan=".length)).trim(); } catch { tier = ""; } }
+    if (request.method === "POST") {
+      return new Response(null, {
+        status: 204,
+        headers: { "Cache-Control": "no-store", "Set-Cookie": "tt_left_plan=; Path=/; Max-Age=0; Secure; SameSite=Lax" },
+      });
+    }
+    const out = json({ plan: TIERS[tier] ? tier : null });
+    out.headers.set("Cache-Control", "no-store");
+    return out;
+  }
   if (p === "/api/pay/portal") {
     const account = await currentAccount(request, env);
     if (!account && googleReady(env)) {

@@ -4,6 +4,7 @@ import content from "@/content/home.json";
 import { siteConfig as config } from "@/lib/site-config";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import TranscriptTool from "./TranscriptTool";
+import RecoveryOffer from "./RecoveryOffer";
 import { uiStringsFor } from "@/lib/ui-strings";
 
 const ui = uiStringsFor("en");
@@ -125,6 +126,7 @@ export default function HomePage() {
             <div className="tt-hero-intro"><p>{renderCopy(content.heroText)}</p></div>
           </div>
         </div>
+        <RecoveryOffer />
 
         {body.map((section, i) => (
           <SectionBlock
