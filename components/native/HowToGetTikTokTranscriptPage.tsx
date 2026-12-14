@@ -3,6 +3,7 @@ import { siteConfig as config } from "@/lib/site-config";
 import type { PageContent, PageSection } from "@/lib/content";
 import { PageIntro, DocBody, FaqList, BackToTool } from "@/components/site/DocPage";
 import type { ReactNode } from "react";
+import { SiteChrome } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 
 const ui = uiStringsFor("en");
@@ -30,6 +31,7 @@ export default function HowToGetTikTokTranscriptPage({ content: c }: { content?:
   const page = (c ?? (content as unknown)) as PageContent;
   const sections = (page.sections ?? []) as unknown as PageSection[];
   return (
+    <SiteChrome config={config} path="/how-to-get-tiktok-transcript/">
     <div className="page doc-page">
       <PageIntro content={page} />
       <GuideCtas ctas={page.ctas} />
@@ -46,5 +48,6 @@ export default function HowToGetTikTokTranscriptPage({ content: c }: { content?:
         </ul>
       </nav>
     </div>
+    </SiteChrome>
   );
 }
