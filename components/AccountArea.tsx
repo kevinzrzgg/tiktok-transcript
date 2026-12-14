@@ -112,6 +112,8 @@ export function useAccount(): Account {
 export type AccountAreaLabels = {
   signIn: string;
   comingSoon: string;
+  /** The signed-out restore line, e.g. "Bought a plan? Restore a purchase". */
+  restore: string;
   signOut: string;
   manage: string;
   upgrade: string;
@@ -122,7 +124,7 @@ export type AccountAreaLabels = {
 };
 
 const ENGLISH: AccountAreaLabels = {
-  signIn: "Sign in", comingSoon: "Sign-in coming soon", signOut: "Sign out", manage: "Manage subscription", upgrade: "Upgrade",
+  signIn: "Sign in", comingSoon: "Sign-in coming soon", restore: "Bought a plan? Restore a purchase", signOut: "Sign out", manage: "Manage subscription", upgrade: "Upgrade",
   account: "Account", plan: (name) => `Plan: ${name}`,
 };
 
@@ -199,6 +201,11 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
         {ready
           ? <a href={`/api/auth/google/start?returnTo=${encodeURIComponent(here)}`} data-shipsite-google-login="true" className="ss-signin" style={look.signIn}>{words.signIn}</a>
           : <button type="button" disabled data-shipsite-google-login="true" className="ss-signin" style={{ ...look.signIn, ...look.disabled }}>{account.status === "loading" ? words.signIn : words.comingSoon}</button>}
+        {/* Guests who bought without an account: signing in with the paid email is the
+            restore path — the callback matches purchases by the Google-verified email. */}
+        {ready && layout === "list"
+          ? <a href={`/api/auth/google/start?returnTo=${encodeURIComponent(here)}`} data-shipsite-restore-purchase="true" style={look.item}>{words.restore}</a>
+          : null}
       </div>
     );
   }

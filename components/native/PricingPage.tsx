@@ -36,6 +36,7 @@ export default function PricingPage() {
       rows: [
         {
           tier: "pro",
+          benefit: "No more waiting on your own device — long videos go to the cloud and the transcript comes back in minutes.",
           label: ui.planMonthly,
           minutes: minutes(120),
           price: "$1.29 first month, then $9 a month",
@@ -45,6 +46,7 @@ export default function PricingPage() {
         },
         {
           tier: "pro-annual",
+          benefit: "The same cloud speed as monthly Pro, with one checkout a year instead of a monthly bill.",
           label: ui.planYearly,
           minutes: minutes(120),
           price: "$7.50 a month, billed $90 a year",
@@ -59,6 +61,7 @@ export default function PricingPage() {
       rows: [
         {
           tier: "studio",
+          benefit: "For the weeks when everything uploads at once — four times the Pro allowance, so the minute counter never slows you down.",
           label: ui.planMonthly,
           minutes: minutes(480),
           price: "$24 a month",
@@ -67,6 +70,7 @@ export default function PricingPage() {
         },
         {
           tier: "studio-annual",
+          benefit: "All of Studio's headroom with one checkout a year — no monthly bill to think about.",
           label: ui.planYearly,
           minutes: minutes(480),
           price: "$20 a month, billed $240 a year",
@@ -81,6 +85,7 @@ export default function PricingPage() {
       rows: [
         {
           tier: "pack-120",
+          benefit: "Buy the minutes once and use them whenever you need — they never expire, so there is no subscription.",
           label: ui.planOnce,
           minutes: fill(ui.planMinutesOnce, { minutes: "120" }),
           price: "$12 once",
@@ -129,6 +134,9 @@ export default function PricingPage() {
         {sellable ? <PaywallShown moment="page" reason="choose-plan" offer="pro-intro" /> : null}
         <p className="manage-note">
           Already subscribed? <a data-shipsite-billing-portal href="/api/pay/portal">Manage or cancel your subscription</a> (also in your account menu).
+        </p>
+        <p className="manage-note">
+          Bought a plan as a guest? <a data-shipsite-restore-purchase href="/api/auth/google/start?returnTo=%2Fpricing%2F">Restore your purchase</a> — sign in with the same Google account you paid from and your plan returns on this device.
         </p>
       </section>
       <DocBody sections={rest} />
