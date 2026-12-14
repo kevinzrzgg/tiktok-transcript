@@ -8,8 +8,9 @@ const id = () => crypto.randomUUID();
 // A small on-site page for a flow the owner has not connected yet (billing, Google
 // sign-in): a browser following a link must never land on bare JSON it cannot read.
 const friendlyPage = (request, env, title, message, backHref) => {
-  const base = baseUrl({ url: "https://x/" }, env);
-  const back = new URL(backHref, base).toString();
+  // The back link must point at the host the visitor is actually on, or it strands
+  // them on an unreachable host (the "https://x/" placeholder was unreachable).
+  const back = new URL(backHref, baseUrl(request, env)).toString();
   return new Response(
     `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title}</title><style>body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:#faf9f7;color:#1a1a1a;display:grid;place-items:center;min-height:100vh}main{max-width:32rem;padding:2rem;text-align:center}h1{font-size:1.4rem;margin:0 0 .75rem}p{margin:0 0 1.5rem;line-height:1.6;color:#444}a{color:#1a1a1a;font-weight:600}</style></head><body><main><h1>${title}</h1><p>${message}</p><a href="${back}">Back to the site</a></main></body></html>`,
     { status: 200, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } }
@@ -346,7 +347,7 @@ async function handlePay(request, env, url) {
     const product = productIdFor(cfg, tier);
     if (!product) return json({ error: "price_missing", plan: tier }, 503);
     const firstTime = Boolean(INTRO[tier]) && !(account ? await hasEverPaid(env, account.id) : false);
-    const couponId = firstTime ? introCouponFor(cfg, tier) : null;
+    let couponId = firstTime ? introCouponFor(cfg, tier) : null;
     const metadata = {
       shipsite_project_id: env.SHIPSITE_PROJECT_ID ?? "",
       shipsite_tier_id: tier,
@@ -357,20 +358,38 @@ async function handlePay(request, env, url) {
     const successUrl = `${baseUrl(request, env)}/api/pay/return?plan=${encodeURIComponent(tier)}`;
     const client = waffoClient(cfg);
     let session;
+    const sessionParams = (withCoupon) => ({
+      ...(account
+        ? { storeId: cfg.storeId, buyerIdentity: account.id, buyerEmail: account.email, lockBuyerEmail: true }
+        : {}),
+      productId: product, currency: "USD", successUrl, metadata, ...(withCoupon && couponId ? { couponId } : {}),
+    });
     try {
       session = account
-        ? await client.checkout.authenticated.create({
-            storeId: cfg.storeId, productId: product, currency: "USD",
-            buyerIdentity: account.id, buyerEmail: account.email, lockBuyerEmail: true,
-            successUrl, metadata, ...(couponId ? { couponId } : {}),
-          })
-        : await client.checkout.anonymous.create({
-            productId: product, currency: "USD", successUrl, metadata, ...(couponId ? { couponId } : {}),
-          });
+        ? await client.checkout.authenticated.create(sessionParams(true))
+        : await client.checkout.anonymous.create(sessionParams(true));
     } catch (err) {
-      console.error("checkout session failed", err?.message ?? err);
-      if (wantsHtml) return friendlyPage(request, env, "Checkout could not start", "The payment provider did not open a checkout page. Try again in a moment.", "/pricing/");
-      return json({ error: "checkout_failed", detail: err?.message ?? null }, 502);
+      // The intro coupon must never block checkout: if the provider rejects the
+      // session while the entry offer's coupon was attached (a missing, expired or
+      // invalid coupon at the provider), retry once without it before giving up.
+      if (couponId) {
+        try {
+          session = account
+            ? await client.checkout.authenticated.create(sessionParams(false))
+            : await client.checkout.anonymous.create(sessionParams(false));
+          couponId = null;
+        } catch (retryErr) {
+          console.error("checkout session failed (retry without coupon too)", retryErr?.message ?? retryErr);
+          await recordCheckoutEvent(env, "checkout_error", url.pathname, { reason: "session_create_failed", plan: tier, mode: cfg.mode, coupon_removed: true, detail: String(retryErr?.message ?? retryErr).slice(0, 300) });
+          if (wantsHtml) return friendlyPage(request, env, "Checkout could not start", "The payment provider did not open a checkout page. Try again in a moment.", "/pricing/");
+          return json({ error: "checkout_failed", detail: retryErr?.message ?? null }, 502);
+        }
+      } else {
+        console.error("checkout session failed", err?.message ?? err);
+        await recordCheckoutEvent(env, "checkout_error", url.pathname, { reason: "session_create_failed", plan: tier, mode: cfg.mode, detail: String(err?.message ?? err).slice(0, 300) });
+        if (wantsHtml) return friendlyPage(request, env, "Checkout could not start", "The payment provider did not open a checkout page. Try again in a moment.", "/pricing/");
+        return json({ error: "checkout_failed", detail: err?.message ?? null }, 502);
+      }
     }
     const checkoutUrl = session?.checkoutUrl ?? session?.url ?? null;
     if (!checkoutUrl) {
