@@ -1,9 +1,10 @@
 import content from "@/content/pricing.json";
-import config from "@/lib/site-config.json";
+import { siteConfig as config } from "@/lib/site-config";
 import { Prose } from "@/components/site/Prose";
 import { PageIntro, DocBody, FaqList, BackToTool } from "@/components/site/DocPage";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { OfferNote } from "@/components/OfferNote";
+import { SiteChrome } from "@/components/site/SiteChrome";
 import PlanSizes, { type PlanSizeRow } from "@/components/native/PlanSizes";
 import { PaywallShown } from "@/components/native/PaywallShown";
 import RecoveryOffer from "@/components/native/RecoveryOffer";
@@ -91,6 +92,7 @@ export default function PricingPage() {
   ];
 
   return (
+    <SiteChrome config={config} path="/pricing/">
     <div className="page pricing-page">
       <PageIntro content={content} />
       <section className="plans-block" id={plans?.id} aria-labelledby="plans-h">
@@ -133,5 +135,6 @@ export default function PricingPage() {
       {content.faq?.length ? <FaqList faq={content.faq} /> : null}
       <BackToTool href="/#tool">{ui.closingAction}</BackToTool>
     </div>
+    </SiteChrome>
   );
 }

@@ -2,6 +2,8 @@ import { Fragment } from "react";
 import content from "@/content/methodology.json";
 import { Prose, SectionBody } from "@/components/site/Prose";
 import { PageIntro, FaqList, BackToTool } from "@/components/site/DocPage";
+import { SiteChrome } from "@/components/site/SiteChrome";
+import { siteConfig as config } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
 
 const ui = uiStringsFor("en");
@@ -43,6 +45,7 @@ export default function MethodologyPage() {
       : undefined,
   });
   return (
+    <SiteChrome config={config} path="/methodology/">
     <div className="page">
       <PageIntro content={content} />
       <section id={first.id} className="method-lead" aria-labelledby={`${first.id}-h`}>
@@ -60,5 +63,6 @@ export default function MethodologyPage() {
       ))}
       <BackToTool>{ui.closingAction}</BackToTool>
     </div>
+    </SiteChrome>
   );
 }

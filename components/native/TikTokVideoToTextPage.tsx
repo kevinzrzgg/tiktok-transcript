@@ -4,6 +4,7 @@ import type { PageContent } from "@/lib/content";
 import { PageIntro, DocBody, FaqList, BackToTool } from "@/components/site/DocPage";
 import { SectionBody } from "@/components/site/Prose";
 import TranscriptTool from "./TranscriptTool.tsx";
+import { SiteChrome } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import PlanSizesFromCatalog from "./PlanSizesFromCatalog.tsx";
 
@@ -30,6 +31,7 @@ export default function TikTokVideoToTextPage({ content: c }: { content?: PageCo
   const rest = sections.filter((s) => s.id !== "tool" && !leadIds.has(s.id) && !afterToolIds.includes(s.id));
   const sellable = config.publicSalesAllowed !== false;
   return (
+    <SiteChrome config={config} path="/tiktok-video-to-text/">
     <div className="page doc-page">
       <PageIntro content={page} />
       {lead.map((section) => (
@@ -78,5 +80,6 @@ export default function TikTokVideoToTextPage({ content: c }: { content?: PageCo
         </ul>
       </nav>
     </div>
+    </SiteChrome>
   );
 }
