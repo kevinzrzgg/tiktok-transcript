@@ -16,13 +16,15 @@
 .doc-index ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; border-left: 3px solid var(--line); }
 .doc-index a { display: block; padding: 8px 12px; text-decoration: none; color: var(--text-quiet); }
 .doc-index a:hover { color: var(--text); background: var(--surface-alt); }
-.doc-body { max-width: 78ch; }
+.doc-body { max-width: 65ch; }
 .doc-section { padding: 56px 0; }
 .doc-section + .doc-section { border-top: 0; }
 .doc-section[data-tone="step"] { background: var(--surface-alt); border-radius: var(--radius); padding: 32px; margin: 16px 0; }
 .doc-list { margin: 0; display: grid; gap: 16px; }
 .doc-list dt { font-weight: 600; margin-bottom: 4px; }
 .doc-list dd { margin: 0; }
+/* reading measure: body copy reads at ~45-90 characters a line, never a full-width sweep */
+.doc-steps li, .doc-bullets li, .doc-list > div, .doc-list dd { max-width: 65ch; }
 .doc-bullets, .doc-steps { margin: 0 0 8px; padding-left: 22px; display: grid; gap: 8px; }
 .doc-steps li::marker { font-weight: 600; color: var(--text-quiet); font-variant-numeric: tabular-nums; }
 .about-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 48px; }
@@ -32,7 +34,7 @@
 .faq-item { background: var(--surface-alt); border-radius: var(--radius-btn); padding: 4px 16px; }
 .faq-item summary { font-weight: 600; cursor: pointer; padding: 14px 0; min-height: 44px; box-sizing: border-box; list-style-position: inside; }
 .faq-item summary:hover { text-decoration: underline; }
-.faq-item p { margin: 0 0 16px; color: var(--text-quiet); }
+.faq-item p { margin: 0 0 16px; color: var(--text-quiet); max-width: 65ch; }
 .page-close { background: var(--surface); border-radius: var(--radius); padding: 32px; display: grid; gap: 16px; justify-items: start; margin: 24px 0 64px; text-align: left; }
 
 /* one button style site-wide (home uses .tt-btn-primary, .ss-btn-primary) */
@@ -45,7 +47,7 @@
 
 /* pricing */
 .plans-block { margin-bottom: 24px; }
-.plans-lede { max-width: 70ch; }
+.plans-lede { max-width: 65ch; }
 /* the free card and the three paid columns side by side on one screen */
 .plan-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin: 24px 0; }
 .plan-grid-paid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -108,7 +110,7 @@
   .page-close { padding: 20px 16px; }
 }
 .offer-notes { display: grid; gap: 8px; margin: 16px 0 24px; }
-.offer-note { margin: 0; max-width: 76ch; font-size: 15px; color: var(--text-quiet); }
+.offer-note { margin: 0; max-width: 65ch; font-size: 15px; color: var(--text-quiet); }
 
 /* pricing: per-plan size rows (one selected row, one buy button per column) */
 .plan-sizes { display: flex; flex-direction: column; gap: var(--space-3, 12px); }
@@ -129,4 +131,4 @@
 .plan-intro-then { font-size: 0.875rem; color: var(--text-quiet); }
 .plan-intro-regular { text-decoration: line-through; color: var(--text); }
 .plan-intro-rate { font-size: 0.875rem; color: var(--text-quiet); }
-.page-close-line { margin: 0 0 12px; }
+.page-close-line { margin: 0 0 12px; max-width: 65ch; }

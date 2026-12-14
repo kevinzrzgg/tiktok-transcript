@@ -94,17 +94,20 @@ function SectionBlock({ section, index, media }: { section: Section; index: numb
           </figure>
         ) : null}
         {section.id === "paid" ? <OfferNote /> : null}
-        {section.table ? (
+        {section.table ? (() => {
+          const table = section.table;
+          return (
           <div className="ss-table-wrap">
             <table className="ss-table">
-              <caption>{section.table.caption}</caption>
-              <thead><tr>{section.table.columns.map((column) => <th key={column} scope="col">{column}</th>)}</tr></thead>
-              <tbody>{section.table.rows.map((row) => (
-                <tr key={row.cells[0]}>{row.cells.map((cell, i) => (i === 0 ? <th scope="row" key={i}>{cell}</th> : <td key={i}>{cell}</td>))}</tr>
+              <caption>{table.caption}</caption>
+              <thead><tr>{table.columns.map((column) => <th key={column} scope="col">{column}</th>)}</tr></thead>
+              <tbody>{table.rows.map((row) => (
+                <tr key={row.cells[0]}>{row.cells.map((cell, i) => (i === 0 ? <th scope="row" key={i}>{cell}</th> : <td key={i} data-label={table.columns[i]}>{cell}</td>))}</tr>
               ))}</tbody>
             </table>
           </div>
-        ) : null}
+          );
+        })() : null}
       </div>
     </section>
   );
@@ -122,6 +125,14 @@ export default function HomePage() {
         <div className="tt-band">
           <div className="ss-container tt-stage">
             <h1 className="tt-h1">{content.h1}</h1>
+            {content.updated ? (
+              <p className="tt-updated">
+                Last updated{" "}
+                <time dateTime={content.updated}>
+                  {new Date(`${content.updated}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}
+                </time>
+              </p>
+            ) : null}
             <TranscriptTool ui={ui} language="en" />
             <div className="tt-hero-intro"><p>{renderCopy(content.heroText)}</p></div>
           </div>

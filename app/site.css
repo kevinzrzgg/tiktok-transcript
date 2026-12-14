@@ -66,7 +66,7 @@ h1, h2 { text-wrap: balance; }
 .ss-footer-group a { color: var(--text-quiet); text-decoration: none; padding: 4px 0; display: inline-block; min-height: 24px; }
 .ss-footer-group a:hover { text-decoration: underline; color: var(--text); }
 .ss-footer-small { margin-top: 40px; padding-top: 16px; font-size: 15px; color: var(--text-quiet); display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
-.ss-footer-small p { margin: 0; max-width: 720px; }
+.ss-footer-small p { margin: 0; max-width: 65ch; }
 .ss-footer-small a { color: var(--text-quiet); font-weight: 600; }
 .ss-footer-small a:hover { color: var(--text); }
 
@@ -148,7 +148,7 @@ button.tt-time:hover { color: var(--text); }
 .ss-section-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px; align-items: start; }
 .ss-section-main h2 { font: 700 30px/1.2 var(--font-display); margin: 0 0 12px; }
 .ss-section-main h3 { font-size: 18px; margin: 0 0 4px; }
-.ss-lede { margin: 0 0 20px; max-width: 70ch; }
+.ss-lede { margin: 0 0 20px; max-width: 65ch; }
 .ss-steps, .ss-cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
 .ss-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); counter-reset: step; }
 .ss-steps li { counter-increment: step; background: var(--surface-alt); border-radius: var(--radius-btn); padding: 16px 20px; }
@@ -176,10 +176,10 @@ button.tt-time:hover { color: var(--text); }
 .ss-faq details { background: var(--surface-alt); border-radius: var(--radius-btn); padding: 4px 16px; }
 .ss-faq summary { font-weight: 600; cursor: pointer; padding: 10px 0; min-height: 44px; box-sizing: border-box; }
 .ss-faq summary:hover { text-decoration: underline; }
-.ss-faq p { margin: 0 0 8px; max-width: 70ch; }
+.ss-faq p { margin: 0 0 8px; max-width: 65ch; }
 .ss-closing { background: var(--surface); }
 .ss-closing h2 { font: 700 30px var(--font-display); margin: 0 0 8px; }
-.ss-closing p { margin: 0 0 20px; }
+.ss-closing p { margin: 0 0 20px; max-width: 65ch; }
 .ss-btn { font: 600 17px var(--font-text); border-radius: var(--radius-btn); min-height: 48px; padding: 10px 24px; display: inline-flex; align-items: center; text-decoration: none; cursor: pointer; }
 .ss-btn-primary { background: var(--accent); color: var(--on-accent); border: 2px solid var(--accent); }
 .ss-btn-primary:hover { background: #57c68e; border-color: #57c68e; }
@@ -211,6 +211,15 @@ button.tt-time:hover { color: var(--text); }
   .ss-nav a, .ss-nav-menu summary { padding: 8px 8px; font-size: 15px; }
   .ss-account .ss-signin { white-space: normal; padding: 6px 10px; font-size: 14px; text-align: center; }
   .ss-footer-columns { grid-template-columns: 1fr; }
+  /* Narrow screens: the comparison table's label column is too narrow for its words
+     ("Your video file" wrapped to 3 lines in an 80px column). Stack each row instead:
+     column names above their values. */
+  .ss-table thead { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .ss-table, .ss-table tbody, .ss-table tr, .ss-table th, .ss-table td { display: block; width: 100%; }
+  .ss-table th { padding-bottom: 2px; border-bottom: none; font-weight: 700; }
+  .ss-table td { padding: 2px 12px 10px; }
+  .ss-table td::before { content: attr(data-label) ": "; color: var(--text-quiet); font-weight: 400; }
+  .ss-table tr { padding: 6px 0 2px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .tt-line, .tt-result, .tt-progress-fill, .tt-btn { animation: none; transition: none; }
