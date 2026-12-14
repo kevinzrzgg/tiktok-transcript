@@ -2,7 +2,7 @@
   "title": "Tiktok Transcript — Turn a TikTok Video into Text, Free",
   "description": "Upload a TikTok video (MP4, MOV, WEBM, M4A or WAV) and get a searchable transcript with timestamps, free and without sign-up. Copy it or download TXT, SRT or VTT.",
   "h1": "TikTok Transcript",
-  "heroText": "Upload the video, get the words. Tiktok Transcript turns a TikTok video you have on your device into a full, searchable transcript with timestamps — free, with no sign-up. It accepts MP4, MOV, WEBM, M4A and WAV files, runs on your own device, and never uploads your file, so a video you would rather keep to yourself stays that way. Copy the transcript straight away or download it as TXT, SRT or VTT.",
+  "heroText": "Upload the video file you saved, get the words. Tiktok Transcript works on a TikTok video that is already on your device — no public link needed. Even when the link is dead, the captions are missing or the video is private, the audio track still plays on your device, and that is all the tool reads: it turns that sound into a full, searchable transcript with timestamps — free, with no sign-up. It accepts MP4, MOV, WEBM, M4A and WAV files and never uploads your file, so a video you would rather keep to yourself stays that way. Copy the transcript straight away or download it as TXT, SRT or VTT.",
   "ctas": [
     {
       "label": "Transcribe my TikTok video",
@@ -23,7 +23,38 @@
       "steps": [
         {
           "title": "Save the video to your device",
-          "body": "In TikTok, tap Share and save the video to your camera roll or downloads folder, the same way you would send it to a friend. The tool works on the file itself, so this works even when the video is not publicly visible. Not sure where the save button is? The [step-by-step guide](/how-to-get-tiktok-transcript/) walks through it."
+          "body": "In TikTok, tap Share, then Save video — the file lands in your camera roll or downloads folder. A saved file works even when the video is not publicly visible. The [step-by-step guide](/how-to-get-tiktok-transcript/) has the details."
+        },
+        {
+          "title": "Drop the file into the tool",
+          "body": "Pick the MP4, MOV, WEBM, M4A or WAV file you saved. On the free plan nothing is uploaded — the transcription runs in your browser."
+        },
+        {
+          "title": "Read, search, download",
+          "body": "Copy the transcript or download it as TXT, SRT or VTT, timestamps included."
+        }
+      ]
+    },
+    {
+      "id": "file-not-link",
+      "title": "A saved file beats a public link",
+      "body": "Most transcript tools start by asking for a public TikTok link, and that breaks exactly when you need them most. This tool never asks for a link: it reads the audio track of the video file you already saved.",
+      "items": [
+        {
+          "title": "Dead links fail — your file does not",
+          "body": "A link-based tool has nothing to read once TikTok removes the video or the link stops working. If the video is still saved on your device, its words are still here to transcribe."
+        },
+        {
+          "title": "No captions, no problem",
+          "body": "Tools that ride on TikTok's own captions come back empty when captions are missing or wrong. This tool listens to the audio track itself, so it does not care whether captions exist."
+        },
+        {
+          "title": "Private videos work",
+          "body": "A private video has no public link to hand over. It is already a file on your device, so this tool transcribes it the same as any other."
+        },
+        {
+          "title": "Your file stays yours",
+          "body": "The free run works on the audio track in your browser and never uploads the video, so a private clip stays private."
         }
       ]
     },
@@ -43,14 +74,6 @@
       "title": "What it does not do",
       "body": "Said plainly, so you know before you start.",
       "items": [
-        {
-          "title": "No link pasting",
-          "body": "The tool works on a video file you upload, not on a TikTok link. If you can save the video, you can transcribe it; a link alone is not enough."
-        },
-        {
-          "title": "Private videos are fine, links are not the way",
-          "body": "A private video works as long as you have the file — there is no public link for the tool to read, and none is needed."
-        },
         {
           "title": "Long files take their time",
           "body": "The free transcription runs on your device, so a long video takes longer than a cloud service would. Close other heavy browser tabs while it works."
@@ -86,6 +109,10 @@
     {
       "question": "What do people use a TikTok transcript for?",
       "answer": "Mostly for the words they would otherwise retype: writers reuse a script as a blog post or newsletter, marketers quote a competitor ad word for word, and researchers feed the text to ChatGPT for summaries and translations. TikTok itself relies on transcription to make sense of spoken audio — its own systems have used human transcription for that job, as The Intercept reported in 2021."
+    },
+    {
+      "question": "Do I need a public TikTok link?",
+      "answer": "No — and that is the difference. Link-based tools stop when the video is private, deleted or has no captions. This tool transcribes the audio track of the video file you saved to your device, so the file is all it needs, and the free run never uploads it."
     },
     {
       "question": "How accurate are the transcripts?",
@@ -165,6 +192,14 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Mostly for the words they would otherwise retype: writers reuse a script as a blog post or newsletter, marketers quote a competitor ad word for word, and researchers feed the text to ChatGPT for summaries and translations."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need a public TikTok link?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No — and that is the difference. Link-based tools stop when the video is private, deleted or has no captions. This tool transcribes the audio track of the video file you saved to your device, so the file is all it needs, and the free run never uploads it."
             }
           },
           {

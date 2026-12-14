@@ -28,17 +28,16 @@ export type SiteHeaderProps = {
 };
 
 /**
- * Site header: brand, config.nav with aria-current from the route, the Guides
- * menu (config.navGroups) and the account — one row at every width (the owner,
- * 2026-12-13: the header stays slim; the inner pages live in the footer).
+ * Site header: brand, config.nav with aria-current from the route, and the
+ * account — one row at every width (the owner, 2026-12-14: only the primary
+ * links stay in the top bar; every inner page lives in the footer, so the
+ * Sign in control never wraps to a second row).
  */
 export function SiteHeader({ config, currentPath, path }: SiteHeaderProps) {
   // The native pages render their own chrome, not the kit Header that mounts the watcher, so the
   // measurement kit (page_view, tool steps, paywall_shown) starts here. One mount watches the page.
   const pathname = usePathname();
   const links: { label: string; href: string }[] = config.nav ?? [];
-  const groups: { label: string; items: { label: string; href: string }[] }[] =
-    config.navGroups ?? [];
   const here = currentPath ?? path ?? pathname ?? "/";
   const linkFor = (href: string) => (href === "/" ? here === "/" : here === href || here.startsWith(href));
   return (
@@ -53,19 +52,6 @@ export function SiteHeader({ config, currentPath, path }: SiteHeaderProps) {
         <nav className="ss-nav" aria-label="Main">
           {links.map((link) => (
             <a key={link.href} href={link.href} aria-current={linkFor(link.href) ? "page" : undefined}>{link.label}</a>
-          ))}
-          {groups.map((group) => (
-            <details key={group.label} className="ss-nav-menu">
-              <summary>
-                {group.label}
-                <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3 L5 7 L9 3" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
-              </summary>
-              <div className="ss-nav-panel">
-                {group.items.map((link) => (
-                  <a key={link.href} href={link.href} aria-current={linkFor(link.href) ? "page" : undefined}>{link.label}</a>
-                ))}
-              </div>
-            </details>
           ))}
         </nav>
         <div className="ss-account"><AccountArea /></div>
