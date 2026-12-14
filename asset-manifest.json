@@ -4,18 +4,15 @@
     "/images/hero-saved-clip.png",
     "/images/save-and-record.png",
     "/images/vision-manifest.json",
-    "/images/entities/sample-line-1.svg",
-    "/images/entities/sample-line-2.svg",
-    "/images/entities/sample-line-3.svg",
-    "/images/entities/sample-line-4.svg",
     "/images/entities/format-txt.svg",
     "/images/entities/format-srt.svg",
     "/images/entities/format-vtt.svg",
-    "/images/entities/cloud-video-minutes.svg",
-    "/images/entities/where-the-transcript-is-made.svg",
-    "/images/entities/unused-minutes.svg",
-    "/images/entities/sign-in.svg",
-    "/images/entities/renewal.svg"
+    "/images/entities/format-clipboard.svg",
+    "/images/entities/plan-minutes.svg",
+    "/images/entities/plan-expiry.svg",
+    "/images/entities/plan-intro.svg",
+    "/images/entities/plan-yearly.svg",
+    "/images/entities/plan-fit.svg"
   ],
   "missing": []
 }

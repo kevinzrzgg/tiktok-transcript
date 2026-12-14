@@ -1,55 +1,39 @@
 {
-  "title": "Tiktok Transcript: how transcripts are made",
-  "description": "How Tiktok Transcript turns a video into text with timestamps: auto captions when the video has them, speech to text on your device, and a stronger cloud model with speaker labels on paid plans.",
-  "h1": "How transcripts are made",
-  "heroText": "A TikTok transcript here is made one of two ways, and the video decides which: its own auto captions when they exist, or speech to text made from the audio. A paid plan uses a stronger cloud model for a faster, cleaner result.",
-  "ctas": [
-    {
-      "label": "Get a transcript now",
-      "href": "/",
-      "primary": true
-    }
-  ],
+  "title": "How Our Transcripts Are Made — Tiktok Transcript",
+  "description": "The two ways a Tiktok Transcript transcript is made: in your browser on your own device, or on our server with a stronger cloud model. No file is kept.",
+  "h1": "How our transcripts are made",
+  "heroText": "Every transcript on this site comes from one of two paths. This page says what each does, so you can judge the result you are holding.",
+  "ctas": [],
   "sections": [
     {
-      "id": "two-sources",
-      "title": "Two sources of text",
-      "body": "The tool reads the video's own audio track. It does not read TikTok's burned-in captions and it does not read a caption file from the video, so the transcript is the same for a video with captions and one without.",
-      "items": [
-        "Audio track: decoded in your browser to 16 kHz mono and read by the speech model",
-        "Burned-in captions: ignored; they are pixels, and reading them would duplicate the speech",
-        "On-screen text (titles, prices, names): not in the transcript; read those from the video"
-      ]
+      "id": "device-path",
+      "title": "In your browser",
+      "body": "The free tool transcribes entirely in your browser, on your own device's processor. The audio never leaves your machine, which is why it is free, unmetered and private. The accuracy of speech to text here is good for clear speech and weaker for music-heavy clips, accents and overlapping voices, because a device model is smaller than a data-center model."
     },
     {
-      "id": "two-places",
-      "title": "Two places it runs",
-      "body": "On the free tool everything runs in your browser with a small speech model. The paid service, when it opens, will run the same job on larger models in the cloud, with longer files.",
-      "items": [
-        "In your browser: Whisper tiny, the smallest of the open Whisper models, quantised to run on a phone; about 35 MB fetched once and cached",
-        "In the cloud (paid, not yet open): the larger Whisper models, which keep names and fast speech better and handle files over 10 minutes",
-        "Both write the same output: lines with start and end times, in TXT, SRT and VTT"
-      ]
+      "id": "cloud-path",
+      "title": "On our server",
+      "body": "Paid plans sell cloud audio minutes. A minute sends your input to our server, where a stronger cloud model transcribes it with higher accuracy on hard audio and returns the same timestamped transcript. The input is not kept once the job finishes, and the transcript belongs to you."
     },
     {
-      "id": "reading-the-output",
-      "title": "Reading the output",
-      "body": "The model listens in 30-second windows with a 5-second overlap and writes the words it hears with the time each one starts. Consecutive words are then joined into lines at the model's sentence punctuation, so a line is one sentence or clause and its times are the first and last word's. Key passages are the lines that carry the most of the video's words in the least repetition, chosen by counting word overlap across the whole transcript, not by another model. When a line looks wrong, check it against the video: the times are reliable to about a quarter of a second, the words less so on noisy speech."
+      "id": "timestamps",
+      "title": "Timestamps and formats",
+      "body": "Both paths produce the same output shape: one line per utterance with its start time. You can copy the text or export TXT, SRT or VTT. If a result looks wrong, the [contact page](/contact/) takes correction reports with the input and the lines you expected."
+    },
+    {
+      "id": "testing",
+      "title": "How we test",
+      "body": "Before a change ships, the tool is checked end to end with real files in each accepted format, including a long file and a noisy one, in the browser and on the server. A change that breaks a working state does not ship."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "Article",
-    "headline": "How transcripts are made",
-    "author": {
-      "@type": "Organization",
-      "name": "Tiktok Transcript",
-      "url": "https://site.example/"
-    },
+    "headline": "How Our Transcripts Are Made",
     "publisher": {
       "@type": "Organization",
       "name": "Tiktok Transcript",
-      "url": "https://site.example/"
+      "url": "https://tiktok-transcript.com/"
     }
   }
 }

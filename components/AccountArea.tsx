@@ -140,7 +140,7 @@ export type AccountAreaProps = {
 const look: Record<string, CSSProperties> = {
   area: { position: "relative", display: "inline-flex", alignItems: "center", marginInlineStart: "auto" },
   list: { display: "grid", gap: "8px", width: "100%" },
-  signIn: { display: "inline-flex", alignItems: "center", minHeight: "40px", padding: "8px 16px", border: "1px solid var(--accent, currentColor)", borderRadius: "var(--radius-control, 10px)", background: "var(--accent, transparent)", color: "var(--on-accent, inherit)", font: "inherit", fontWeight: 600, textDecoration: "none", whiteSpace: "nowrap", cursor: "pointer" },
+  signIn: { display: "inline-flex", alignItems: "center", minHeight: "40px", border: "1px solid var(--accent, currentColor)", borderRadius: "var(--radius-control, 10px)", background: "var(--accent, transparent)", color: "var(--on-accent, inherit)", font: "inherit", fontWeight: 600, textDecoration: "none", cursor: "pointer", maxWidth: "100%" },
   disabled: { opacity: 0.6, cursor: "not-allowed" },
   trigger: { display: "inline-grid", gridTemplateColumns: "28px minmax(0, 1fr)", alignItems: "center", columnGap: "8px", height: "40px", padding: 0, color: "var(--text, inherit)", font: "inherit", maxWidth: "168px" },
   avatar: { flex: "0 0 auto", display: "inline-grid", placeItems: "center", width: "28px", height: "28px", borderRadius: "999px", overflow: "hidden", background: "var(--accent, CanvasText)", color: "var(--on-accent, Canvas)", fontWeight: 700, fontSize: "0.8125rem", lineHeight: 1 },
@@ -197,8 +197,8 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
     return (
       <div ref={root} className={className} data-shipsite-account="signed-out" style={layout === "list" ? look.list : look.area}>
         {ready
-          ? <a href={`/api/auth/google/start?returnTo=${encodeURIComponent(here)}`} data-shipsite-google-login="true" style={look.signIn}>{words.signIn}</a>
-          : <button type="button" disabled data-shipsite-google-login="true" style={{ ...look.signIn, ...look.disabled }}>{account.status === "loading" ? words.signIn : words.comingSoon}</button>}
+          ? <a href={`/api/auth/google/start?returnTo=${encodeURIComponent(here)}`} data-shipsite-google-login="true" className="ss-signin" style={look.signIn}>{words.signIn}</a>
+          : <button type="button" disabled data-shipsite-google-login="true" className="ss-signin" style={{ ...look.signIn, ...look.disabled }}>{account.status === "loading" ? words.signIn : words.comingSoon}</button>}
       </div>
     );
   }

@@ -24,6 +24,8 @@ NEXT_PUBLIC_SITE_URL = "https://tiktok-transcript.com"
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_f12daeaa-d3b"
 SHIPSITE_ANALYTICS_MODE = "aggregate"
+WAFFO_STORE_ID = "STO_3zKdrwqOu0gCvxjuqqXvbR"
+PAYMENT_PROVIDER = "waffo"
 
 [env.preview]
 name = "shipsite-site-prj-f12daeaa-d3b-tiktok-transcri-preview"
@@ -43,11 +45,18 @@ binding = "CF_VERSION_METADATA"
 
 [env.preview.vars]
 PUBLIC_SALES_ALLOWED = "true"
-PAYMENT_TEST_PRICES = '{"pro":{"price":"price_1Ul3ujRw4ltPabws7RLxFqV2","intro_coupon":"intro_pro_100_v2"},"pro-annual":{"price":"price_1Ul3ujRw4ltPabwsuV0kk8qL"},"studio":{"price":"price_1Ul3ukRw4ltPabwsMOvd9I0V"},"studio-annual":{"price":"price_1Ul3ukRw4ltPabwsDqC4Lnm4"},"pack-100":{"price":"price_1Ul3ulRw4ltPabwsUhyyrTen"}}'
+PAYMENT_TEST_PRICES = '{"pro":{"product":"PROD_6aptQbEa4CKQ8ijc9Kl4ox","intro_coupon":"CPN_1KdfvEGdSI9yE60hH2mq33"},"pro-annual":{"product":"PROD_3x2Xtmg9sKCtZEZVPDo9Ut"},"studio":{"product":"PROD_56dppK3fdCdla67HftvMkX"},"studio-annual":{"product":"PROD_4uoh2PoKpuaHRBWhXJtCFj"},"pack-120":{"product":"PROD_59dDOmwqvdGWSPSamKwVD5"}}'
 NEXT_PUBLIC_SITE_URL = "https://prj-f12daeaa-d3b-tiktok-transcri.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
 SHIPSITE_PROJECT_ID = "prj_f12daeaa-d3b"
 SHIPSITE_ANALYTICS_MODE = "aggregate"
+WAFFO_STORE_ID = "STO_3zKdrwqOu0gCvxjuqqXvbR"
+PAYMENT_PROVIDER = "waffo"
+
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "tiktok-transcript-preview-db"
+database_id = "61200377-7cc1-4a0b-a7cb-aff057247d98"
 
 [env.production]
 name = "shipsite-site-prj-f12daeaa-d3b-tiktok-transcri"
@@ -67,16 +76,13 @@ binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
 PUBLIC_SALES_ALLOWED = "true"
-PAYMENT_PRICES = '{"pro":{"price":"price_1Ul3ulRw4ltPabwsF5NrmIrK","intro_coupon":"intro_pro_100_v2"},"pro-annual":{"price":"price_1Ul3umRw4ltPabws2soHeEgY"},"studio":{"price":"price_1Ul3umRw4ltPabwsNwKpMlgY"},"studio-annual":{"price":"price_1Ul3unRw4ltPabwsFCXUlfqM"},"pack-100":{"price":"price_1Ul3unRw4ltPabwsVjXNWZEM"}}'
-NEXT_PUBLIC_SITE_URL = "https://prj-f12daeaa-d3b-tiktok-transcri.shipsite-preview.dev"
+PAYMENT_PRICES = '{"pro":{"product":"PROD_6aptQbEa4CKQ8ijc9Kl4ox","intro_coupon":"CPN_4Q30BKqmrT5bztxTaoYSsF"},"pro-annual":{"product":"PROD_3x2Xtmg9sKCtZEZVPDo9Ut"},"studio":{"product":"PROD_56dppK3fdCdla67HftvMkX"},"studio-annual":{"product":"PROD_4uoh2PoKpuaHRBWhXJtCFj"},"pack-120":{"product":"PROD_59dDOmwqvdGWSPSamKwVD5"}}'
+NEXT_PUBLIC_SITE_URL = "https://tiktok-transcript.com"
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_f12daeaa-d3b"
 SHIPSITE_ANALYTICS_MODE = "aggregate"
-
-[[env.preview.d1_databases]]
-binding = "DB"
-database_name = "tiktok-transcript-preview-db"
-database_id = "61200377-7cc1-4a0b-a7cb-aff057247d98"
+WAFFO_STORE_ID = "STO_3zKdrwqOu0gCvxjuqqXvbR"
+PAYMENT_PROVIDER = "waffo"
 
 [[env.production.d1_databases]]
 binding = "DB"

@@ -1,58 +1,59 @@
 {
-  "title": "Tiktok Transcript refunds and cancellations",
-  "description": "How to cancel a Tiktok Transcript plan, what happens to your minutes after you cancel, when a one-time pack can be refunded, and how to report a wrong charge.",
-  "h1": "Refunds and cancellations",
-  "heroText": "You can cancel a Tiktok Transcript plan at any time. This page says what cancelling keeps, what is not refunded, and how to report a charge that should not have happened.",
-  "ctas": [
-    {
-      "label": "Ask us to cancel your plan",
-      "href": "/contact/",
-      "primary": true
-    }
-  ],
+  "title": "Refund Policy — Tiktok Transcript",
+  "description": "Tiktok Transcript's refund terms: when a paid plan or a credit pack can be refunded, what is not covered, and how to request one.",
+  "h1": "Refund Policy",
+  "heroText": "",
+  "ctas": [],
   "sections": [
     {
-      "id": "cancelling",
-      "title": "Cancelling",
-      "body": "Cancelling stops the next charge. It does not switch you to a cheaper plan automatically.",
+      "id": "when-we-refund",
+      "title": "When we refund",
+      "body": "Tiktok Transcript sells paid plans that transcribe audio in the cloud, and we refund them on plain terms. If a cloud minute produced nothing usable — a failed transcription with no transcript, no SRT or VTT export, nothing at all — that minute is refunded. If a plan does not work for you in the first 7 days of a new monthly subscription, we refund that first month in full. Yearly subscriptions can be refunded within 7 days of purchase; after that, the unused months are refunded pro rata. One-time packs of 120 cloud audio minutes are refundable for any unused minutes within 30 days of purchase.",
       "items": [
         {
-          "title": "Monthly and yearly plans",
-          "body": "After you cancel, the plan's minutes stay available until the end of the period you already paid for. It then ends and nothing more is charged."
+          "title": "Monthly plans",
+          "body": "Pro ($9 a month, 120 cloud audio minutes) and Studio ($24 a month, 480 cloud audio minutes) carry a 7-day full refund on the first month of a new subscription."
         },
         {
-          "title": "The first-month offer",
-          "body": "The $1 first month applies once. Cancelling during that month means no further charge at all. After it, Pro renews at $9 a month until you cancel."
+          "title": "Yearly plans",
+          "body": "Pro yearly ($90 a year) and Studio yearly ($240 a year) carry a 7-day full refund, then pro rata for unused whole months."
         },
         {
-          "title": "Minutes used up",
-          "body": "Minutes that reset each month are not carried over. The one-time pack is different: its minutes never expire, so cancelling is not needed to keep them."
-        },
-        {
-          "title": "Changing plan",
-          "body": "To move between plans, cancel the current one and buy the other. See the [pricing page](/pricing/) for what each holds."
+          "title": "Credit packs",
+          "body": "A $12 pack of 120 cloud audio minutes is refunded for the unused minutes within 30 days. Minutes you have already used are not refunded."
         }
       ]
     },
     {
-      "id": "refunds",
-      "title": "Refunds",
-      "body": "Charges stand for periods and minutes already delivered. Two cases are refunded after review: a duplicate or mistaken charge, and a paid period in which the cloud transcript did not work at all. Report either through the [contact form](/contact/) with the plan name, the date of the charge and what happened."
+      "id": "what-is-not-refundable",
+      "title": "What is not refundable",
+      "body": "Cloud minutes that already produced a transcript are not refunded: the work was done, and the transcript is yours. A first-month intro price ($1.29 for new customers, then $9 a month) is refunded under the same 7-day rule as the regular first month, at what you actually paid. Renewal months are not refunded after they start, so if you do not want the next month, cancel from your account first. Your purchase does not include any license to the underlying videos; using auto captions or a transcript from a video you do not own is your responsibility."
+    },
+    {
+      "id": "how-long",
+      "title": "How long a refund takes",
+      "body": "We review every request and answer within 2 business days. Approved refunds go back to the original payment method and typically appear on your statement within 5 to 10 business days, depending on your bank. We never keep a cancellation or refund request waiting behind an upsell."
+    },
+    {
+      "id": "how-to-request",
+      "title": "How to request a refund",
+      "body": "Write to us through the form on the contact page with the email on the account and the date of the charge. That is all we need; no proof, screenshots or support calls. If you bought a pack and minutes are still unused, say so in the same message and we will check the balance before refunding. Full terms live in the [terms of service](/terms/); this page is the part about money."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does cancelling a subscription refund the current month?",
+      "answer": "No. Cancelling stops the next charge and keeps the plan active to the end of the period you paid for, so unused cloud minutes stay usable until then. A refund of the current month is covered by the 7-day rule above."
+    },
+    {
+      "question": "Can I get a refund on the free tool?",
+      "answer": "There is nothing to refund. The free tool runs on your own device, needs no account and no payment, and we do not charge for it."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Refunds and cancellations",
-    "author": {
-      "@type": "Organization",
-      "name": "Tiktok Transcript",
-      "url": "https://site.example/"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "Tiktok Transcript",
-      "url": "https://site.example/"
-    }
+    "@type": "WebPage",
+    "name": "Refund Policy — Tiktok Transcript",
+    "url": "https://tiktok-transcript.com/refunds/"
   }
 }
