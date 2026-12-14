@@ -87,6 +87,8 @@ h1, h2 { text-wrap: balance; }
 .tt-form { display: grid; }
 .tt-heading { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; }
 .tt-drop { border: 2px dashed var(--line-strong); border-radius: var(--radius-btn); padding: 22px; text-align: center; transition: border-color .15s, background .15s; cursor: pointer; }
+.ss-dz-icon { display: block; width: 32px; height: 32px; margin: 0 auto 10px; color: var(--text-quiet); }
+.ss-dz-icon svg { display: block; width: 100%; height: 100%; }
 .tt-drop.is-dragging, .tt-drop:focus-within { border-color: var(--accent); background: var(--accent-soft); border-style: solid; }
 .tt-file { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .tt-choose { display: inline-block; border: 1.5px solid var(--line-strong); border-radius: var(--radius-btn); padding: 10px 18px; font-weight: 600; cursor: pointer; background: transparent; color: var(--text); min-height: 44px; box-sizing: border-box; transition: border-color .15s, background .15s; }
