@@ -11,6 +11,7 @@ An owner decision that relays your words reads `- date · intent — owner's wor
 _(none yet)_
 
 ## Never do
+- 2026-12-14 · The 2026-12-12 stop of the result-side strong entry-price Pro card (result-offer-card-2026-12-12) is superseded: the owner re-requested it (orq_rnyubwc1u5, 结果后强付费卡). OfferCard with offer={waitOffer}, moment="result" at t — why: Owner's new chat request orq_rnyubwc1u5 asks for the strong paywall card after the result; the earlier stop only covered the 2026-12-12 experiment variant. (from run_75e39176-8e7)
 - 2026-12-12 · Do not ship the result-side entry-price strong card experiment result-offer-card-2026-12-12. The owner stopped it on 2026-12-12. (from dijiang:turn_2b350194f88d4817bce7)
 - 2026-12-12 · Do not add a strong entry-price Pro checkout card next to the transcript result. — why: Owner asked to stop experiment result-offer-card-2026-12-12. (from dijiang:turn_2b350194f88d4817bce7)
 

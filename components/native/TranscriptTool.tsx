@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ChangeEvent, ty
 import { createMediaTranscriber, type MediaSegment } from "@/lib/media-transcription";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 import { track } from "@/lib/shipsite-events";
-import { LimitCard, PaywallMoments, WaitCompare, type PaywallOffer } from "@/components/Paywall";
+import { LimitCard, OfferCard, PaywallMoments, WaitCompare, type PaywallOffer } from "@/components/Paywall";
 
 export type TranscriptToolStrings = UiStrings;
 
@@ -161,7 +161,7 @@ export default function TranscriptTool({ ui, language = "en" }: { ui: Transcript
   useEffect(() => {
     if (status !== "success" || paywallSeen.current) return;
     paywallSeen.current = true;
-    track("paywall_shown", { moment: "export", reason: "better-quality", offer: "cloud-minutes" });
+    track("paywall_shown", { moment: "result", reason: "faster", offer: "pro-intro" });
   }, [status]);
 
   useEffect(() => {
@@ -345,7 +345,7 @@ export default function TranscriptTool({ ui, language = "en" }: { ui: Transcript
                     freeLabel="Free, on this device"
                     paidLabel="Pro, on our server"
                     lang={language}
-                    strong
+                    dismissLabel="Hide"
                   />
                 </div>
               </PaywallMoments>
@@ -401,18 +401,19 @@ export default function TranscriptTool({ ui, language = "en" }: { ui: Transcript
           <p className="tool-hint">{ui.toolMoreProA} <a href="/pricing/">{ui.toolMoreLink}</a>.</p>
         </div>
       </details>
-      {status === "success" && (
-        <aside
-          className="tt-paywall"
-          data-shipsite-paywall=""
-          data-shipsite-moment="export"
-          data-shipsite-reason="better-quality"
-          data-shipsite-offer="cloud-minutes"
-          aria-label="Faster cloud transcription"
-        >
-          <p>Want this back faster, on a longer clip? Cloud minutes run the same job off your device. Prices are on the plans page.</p>
-          <a className="tt-btn tt-btn-quiet" href="/pricing/" data-shipsite-cta="" data-shipsite-moment="export" data-shipsite-reason="better-quality">See plans</a>
-        </aside>
+      {status === "success" && waitOffer && (
+        <PaywallMoments>
+          <OfferCard
+            offer={waitOffer}
+            moment="result"
+            title="Your transcript is ready — keep this speed for the next one"
+            bullets={[
+              "Cloud transcription on a larger Whisper model — clearer on music, noise and accents",
+              "Videos up to 60 minutes (free is 10)",
+              "Your result back in about 45 seconds instead of the on-device wait",
+            ]}
+          />
+        </PaywallMoments>
       )}
       <span className="tt-lang" hidden data-language={language} />
     </section>
