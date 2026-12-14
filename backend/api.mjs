@@ -130,7 +130,7 @@ async function handleAuth(request, env, url) {
         prompt: "select_account",
         login_hint: url.searchParams.get("hint") ?? "",
       }).toString();
-      const next = url.searchParams.get("next") ?? "/";
+      const next = url.searchParams.get("next") ?? url.searchParams.get("returnTo") ?? "/";
       // A redirect built by hand: Response.redirect() hands back a Response
       // whose headers are immutable, so the cookie could never be set and the
       // route threw on production (2026-12-10).
@@ -190,14 +190,12 @@ async function handleAuth(request, env, url) {
   ]);
   // Only a path on this site is followed after sign-in, never another host.
   const dest = new URL(next, baseUrl(request, env));
-  return new Response(null, {
-    status: 302,
-    headers: {
-      Location: dest.toString(),
-      "Cache-Control": "no-store",
-      "Set-Cookie": `${cookieName}=${token}; Path=/; Max-Age=2592000; HttpOnly; Secure; SameSite=Lax`,
-    },
-  });
+  // The readable hint cookie is what makes the page sign-in returns to show the
+  // account at once: the header reads /api/auth/me only while it is set.
+  const signedInHeaders = new Headers({ Location: dest.toString(), "Cache-Control": "no-store" });
+  signedInHeaders.append("Set-Cookie", `${cookieName}=${token}; Path=/; Max-Age=2592000; HttpOnly; Secure; SameSite=Lax`);
+  signedInHeaders.append("Set-Cookie", "shipsite_session_hint=1; Path=/; Max-Age=2592000; Secure; SameSite=Lax");
+  return new Response(null, { status: 302, headers: signedInHeaders });
 }
 
 // ----- payments (Waffo Pancake — the owner's payment platform) -----
@@ -267,6 +265,16 @@ async function hasEverPaid(env, accountId) {
   return Boolean(row);
 }
 
+// Every step of the checkout funnel is measured by the Worker itself: the open, each
+// error, a sign-in the flow still needs, the provider accepting the session, and the
+// buyer coming back — the client-side funnel only sees the click.
+async function recordCheckoutEvent(env, name, path, props) {
+  try {
+    await env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid, visitor) VALUES (?, ?, ?, ?, ?, NULL, NULL)")
+      .bind("co_" + id().replace(/-/g, "").slice(0, 20), name, path, JSON.stringify(props ?? {}).slice(0, 2000), new Date().toISOString()).run();
+  } catch (err) { console.error(name + " not stored", err?.message ?? err); }
+}
+
 async function handlePay(request, env, url) {
   const p = url.pathname;
   const cfg = paymentConfig(env);
@@ -312,28 +320,29 @@ async function handlePay(request, env, url) {
     // friendly page — never a bare JSON error the browser cannot show.
     const rawTier = url.searchParams.get("plan") ?? "";
     const tier = TIERS[rawTier] ? rawTier : TIER_ALIASES[rawTier] ?? null;
+    const account = await currentAccount(request, env);
+    // The open of the checkout step itself is measured (owner request): which plan was
+    // asked for, in which mode, and whether the visitor is signed in.
+    await recordCheckoutEvent(env, "checkout_opened", url.pathname, { plan: rawTier || null, mode: cfg.mode, signed_in: Boolean(account) });
     if (!cfg.publicSales) {
+      await recordCheckoutEvent(env, "checkout_error", url.pathname, { reason: "sales_paused", plan: rawTier || null, mode: cfg.mode });
       if (wantsHtml) return friendlyPage(request, env, "Sales are paused", "Paid plans are not open right now. The free tool still works without an account.", "/pricing/");
       return json({ error: "sales_paused" }, 402);
     }
     if (!tier) {
+      await recordCheckoutEvent(env, "checkout_error", url.pathname, { reason: "plan_not_for_sale", plan: rawTier || null, mode: cfg.mode });
       if (wantsHtml) return friendlyPage(request, env, "Plan not found", "That plan is not on the menu. Pick a plan on the pricing page.", "/pricing/");
       return json({ error: "plan_not_for_sale", plan: rawTier }, 402);
     }
     if (!cfg.merchantId || !cfg.privateKey || !cfg.storeId) {
+      await recordCheckoutEvent(env, "checkout_error", url.pathname, { reason: "payment_not_connected", plan: tier, mode: cfg.mode });
       if (wantsHtml) return friendlyPage(request, env, "Checkout is not open yet", "Billing is being connected. The free tool still works without an account.", "/pricing/");
       return json({ error: "payment_not_connected" }, 503);
     }
-    const account = await currentAccount(request, env);
-    // With Google sign-in bound, a buyer signs in first (the identity checkpoint) and
-    // comes straight back to this checkout; without it, the hosted checkout takes the
-    // buyer's email itself, so the purchase is kept by that email.
-    const guest = !account && !googleReady(env);
-    if (!account && !guest) {
-      const next = encodeURIComponent(`/api/pay/checkout?plan=${encodeURIComponent(rawTier)}`);
-      if (wantsHtml) return new Response(null, { status: 302, headers: { Location: new URL(`/api/auth/google/start?next=${next}`, baseUrl(request, env)).toString(), "Cache-Control": "no-store" } });
-      return json({ error: "sign_in_required" }, 401);
-    }
+    // Buy goes straight to the hosted checkout (owner request: 点购买直接进付款页):
+    // the provider takes the buyer's email itself, so a guest purchase is kept by that
+    // email and joins the account at the next sign-in. Sign-in is not put in front of
+    // payment; where an account is genuinely needed (plan management) it still is.
     const product = productIdFor(cfg, tier);
     if (!product) return json({ error: "price_missing", plan: tier }, 503);
     const firstTime = Boolean(INTRO[tier]) && !(account ? await hasEverPaid(env, account.id) : false);
@@ -364,30 +373,46 @@ async function handlePay(request, env, url) {
       return json({ error: "checkout_failed", detail: err?.message ?? null }, 502);
     }
     const checkoutUrl = session?.checkoutUrl ?? session?.url ?? null;
-    if (!checkoutUrl) return json({ error: "checkout_failed", detail: session?.error?.message ?? null }, 502);
+    if (!checkoutUrl) {
+      await recordCheckoutEvent(env, "checkout_error", url.pathname, { reason: "no_checkout_url", plan: tier, mode: cfg.mode, detail: String(session?.error?.message ?? "").slice(0, 300) });
+      if (wantsHtml) return friendlyPage(request, env, "Checkout could not start", "The payment provider did not open a checkout page. Try again in a moment.", "/pricing/");
+      return json({ error: "checkout_failed", detail: session?.error?.message ?? null }, 502);
+    }
     // checkout_started is recorded by the Worker only, after the provider accepted the
     // session (the funnel's tags live in the event's props).
     try {
       await env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid, visitor) VALUES (?, 'checkout_started', ?, ?, ?, NULL, NULL)")
         .bind("co_" + id().replace(/-/g, "").slice(0, 20), url.pathname, JSON.stringify({ tier, offer: couponId ? "pro-intro" : null, mode: cfg.mode }).slice(0, 2000), new Date().toISOString()).run();
     } catch (err) { console.error("checkout_started not stored", err?.message ?? err); }
-    return new Response(null, { status: 303, headers: { Location: checkoutUrl, "Cache-Control": "no-store" } });
+    // Recovery: a readable cookie remembers which plan's checkout this browser
+    // opened, so a returning visitor can be asked once, with consent, to continue.
+    return new Response(null, {
+      status: 303,
+      headers: {
+        Location: checkoutUrl,
+        "Cache-Control": "no-store",
+        "Set-Cookie": `tt_left_plan=${tier}; Path=/; Max-Age=2592000; Secure; SameSite=Lax`,
+      },
+    });
   }
   if (p === "/api/pay/return") {
     // The buyer is back from the hosted checkout: mark the order on the pricing page,
     // which shows the paid state once the webhook has recorded the purchase.
     const plan = url.searchParams.get("plan") ?? "";
-    return new Response(null, {
-      status: 302,
-      headers: {
-        Location: new URL("/pricing/?paid=1", baseUrl(request, env)).toString(),
-        ...(plan ? { "Set-Cookie": `tt_order=${encodeURIComponent(plan)}; Path=/; Max-Age=31536000; HttpOnly; Secure; SameSite=Lax` } : {}),
-      },
-    });
+    const headers = { Location: new URL("/pricing/?paid=1", baseUrl(request, env)).toString(), "Cache-Control": "no-store" };
+    // The abandoned-checkout cookie has done its job once the buyer is back; the
+    // recovery ask is not repeated for a plan that was just paid for.
+    headers["Set-Cookie"] = `tt_order=${encodeURIComponent(plan)}; Path=/; Max-Age=31536000; HttpOnly; Secure; SameSite=Lax`;
+    headers.append ? null : null;
+    const out = new Headers(headers);
+    out.append("Set-Cookie", "tt_left_plan=; Path=/; Max-Age=0; Secure; SameSite=Lax");
+    return new Response(null, { status: 302, headers: out });
   }
   if (p === "/api/pay/portal") {
     const account = await currentAccount(request, env);
     if (!account && googleReady(env)) {
+      // A gated flow that asks for sign-in is measured too (conversion step 7).
+      await recordCheckoutEvent(env, "signin_required", url.pathname, { flow: "portal", mode: cfg.mode });
       if (wantsHtml) return new Response(null, { status: 302, headers: { Location: new URL(`/api/auth/google/start?next=${encodeURIComponent("/api/pay/portal")}`, baseUrl(request, env)).toString(), "Cache-Control": "no-store" } });
       return json({ error: "sign_in_required" }, 401);
     }

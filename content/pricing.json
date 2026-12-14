@@ -17,21 +17,21 @@
       "product": "pro"
     },
     {
-      "label": "Get Pro yearly",
+      "label": "Get Pro yearly — $90 a year",
       "href": "/pricing/",
       "primary": false,
       "action": "checkout",
       "product": "pro_yearly"
     },
     {
-      "label": "Get Studio",
+      "label": "Get Studio — $24 a month",
       "href": "/pricing/",
       "primary": false,
       "action": "checkout",
       "product": "studio"
     },
     {
-      "label": "Get Studio yearly",
+      "label": "Get Studio yearly — $240 a year",
       "href": "/pricing/",
       "primary": false,
       "action": "checkout",
