@@ -10,6 +10,8 @@ export type PlanSizeRow = {
   minutes: string;
   price: string;
   perMinute: string;
+  /** The change the visitor feels first, in their words; specs sit in small print under it. */
+  benefit?: string;
   note?: string;
   /** Intro offer: the deal figure is the large price; renewal is secondary. */
   intro?: { amount: string; badge: string; then: string; regular: string };
@@ -29,11 +31,12 @@ export default function PlanSizes({
   name: string;
 }) {
   const [selected, setSelected] = useState(rows[0]?.tier ?? "");
-  // Every paid button leads with a price: the entry offer when the tier has
-  // one, the contract price otherwise (owner ask, conversion step 4).
+  // The contract price leads on the button. The entry offer is said once on the
+  // page — the deal figure is the picked card's lead, right above this button —
+  // so the button carries the plan name (finding: one price per plan on the page).
   const chosen = rows.find((r) => r.tier === selected);
   const ctaLabel = chosen?.intro
-    ? `${buyLabel} — ${chosen.intro.amount} first month, then ${chosen.intro.regular} a month`
+    ? buyLabel
     : chosen
       ? `${buyLabel} — ${chosen.price}`
       : buyLabel;
@@ -53,8 +56,11 @@ export default function PlanSizes({
                 data-product={r.tier}
               />
               <span className="plan-size-main">
-                <strong>{r.label}</strong>
-                <span>{r.minutes}</span>
+                {r.benefit ? <span className="plan-size-benefit">{r.benefit}</span> : null}
+                <span className="plan-size-specs">
+                  <strong>{r.label}</strong> · {r.minutes}
+                  {r.intro ? null : <> · {r.price} · {r.perMinute}</>}
+                </span>
                 {r.intro ? (
                   <span className="plan-intro">
                     <span className="plan-intro-figure">
@@ -66,11 +72,7 @@ export default function PlanSizes({
                     </span>
                     <span className="plan-intro-rate">{r.perMinute}</span>
                   </span>
-                ) : (
-                  <span>
-                    {r.price} · {r.perMinute}
-                  </span>
-                )}
+                ) : null}
               </span>
               {r.note ? <span className="plan-size-note">{r.note}</span> : null}
             </label>

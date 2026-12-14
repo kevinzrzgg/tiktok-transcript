@@ -17,7 +17,7 @@
 .doc-index a { display: block; padding: 8px 12px; text-decoration: none; color: var(--text-quiet); }
 .doc-index a:hover { color: var(--text); background: var(--surface-alt); }
 .doc-body { max-width: 78ch; }
-.doc-section { padding: 32px 0; }
+.doc-section { padding: 56px 0; }
 .doc-section + .doc-section { border-top: 0; }
 .doc-section[data-tone="step"] { background: var(--surface-alt); border-radius: var(--radius); padding: 32px; margin: 16px 0; }
 .doc-list { margin: 0; display: grid; gap: 16px; }
@@ -26,7 +26,7 @@
 .doc-bullets, .doc-steps { margin: 0 0 8px; padding-left: 22px; display: grid; gap: 8px; }
 .doc-steps li::marker { font-weight: 600; color: var(--text-quiet); font-variant-numeric: tabular-nums; }
 .about-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 48px; }
-.about-grid .doc-section { padding: 56px 0; }
+
 
 .faq { max-width: 78ch; margin: 24px 0 48px; display: grid; gap: 10px; }
 .faq-item { background: var(--surface-alt); border-radius: var(--radius-btn); padding: 4px 16px; }
@@ -118,6 +118,9 @@
 .plan-size-row.is-selected { border-color: var(--accent); background: var(--accent-soft); }
 .plan-size-row input { accent-color: var(--accent); width: 18px; height: 18px; margin: 3px 0 0; }
 .plan-size-main { display: flex; flex-direction: column; gap: 2px; }
+.plan-size-benefit { font-size: 15px; line-height: 1.45; }
+.plan-size-specs { font-size: 0.875rem; color: var(--text-quiet); }
+.plan-size-specs strong { color: var(--text); }
 .plan-size-note { grid-column: 2; font-size: 0.875rem; color: var(--text-quiet); }
 .plan-intro { display: flex; flex-direction: column; gap: 2px; align-items: flex-start; }
 .plan-intro-figure { display: flex; align-items: baseline; gap: 8px; }
