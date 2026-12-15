@@ -239,9 +239,15 @@ function paymentConfig(env) {
   const prod = env.SHIPSITE_ENVIRONMENT === "production";
   return {
     mode: prod ? "live" : "test",
-    // The provider is the environment's decision (PAYMENT_PROVIDER), never a key
-    // sniff: production must charge with its declared provider's live keys.
-    provider: (env.PAYMENT_PROVIDER ?? "waffo") === "stripe" ? "stripe" : "waffo",
+    // Stripe is the primary provider (owner: keep Stripe if Waffo won't work): it runs
+    // whenever THIS environment's own Stripe key is bound — production checks the live
+    // key, preview the test key, so neither ever charges with the other's keys. Only
+    // when Stripe is unconfigured does PAYMENT_PROVIDER's fallback (Waffo) take over.
+    provider: (prod ? env.PAYMENT_SECRET_KEY : env.PAYMENT_TEST_SECRET_KEY)
+      ? "stripe"
+      : (env.PAYMENT_PROVIDER ?? "waffo") === "stripe"
+        ? "stripe"
+        : "waffo",
     merchantId: prod ? env.PAYMENT_MERCHANT_ID : env.PAYMENT_TEST_MERCHANT_ID,
     privateKey: prod ? env.PAYMENT_PRIVATE_KEY : env.PAYMENT_TEST_PRIVATE_KEY,
     storeId: env.WAFFO_STORE_ID ?? null,
@@ -379,7 +385,7 @@ async function handlePay(request, env, url) {
       return json({ error: "sales_paused" }, 402);
     }
     if (!tier) {
-      await recordCheckoutEvent(env, "checkout_error", url.pathname, { reason: "plan_not_for_sale", plan: rawTier || null, mode: cfg.mode });
+      await recordCheckoutEvent(env, "checkout_error", url.pathname, { reason: "plan_not_for_sale", plan: rawTier || null, mode: cfg.mode, provider: cfg.provider });
       if (wantsHtml) return friendlyPage(request, env, "Plan not found", "That plan is not on the menu. Pick a plan on the pricing page.", "/pricing/");
       return json({ error: "plan_not_for_sale", plan: rawTier }, 402);
     }
@@ -393,7 +399,7 @@ async function handlePay(request, env, url) {
       });
     }
     if (!cfg.merchantId || !cfg.privateKey || !cfg.storeId) {
-      await recordCheckoutEvent(env, "checkout_error", url.pathname, { reason: "payment_not_connected", plan: tier, mode: cfg.mode });
+      await recordCheckoutEvent(env, "checkout_error", url.pathname, { reason: "payment_not_connected", plan: tier, mode: cfg.mode, provider: cfg.provider });
       if (wantsHtml) return friendlyPage(request, env, "Checkout is not open yet", "Billing is being connected. The free tool still works without an account.", "/pricing/");
       return json({ error: "payment_not_connected" }, 503);
     }
@@ -437,20 +443,20 @@ async function handlePay(request, env, url) {
           couponId = null;
         } catch (retryErr) {
           console.error("checkout session failed (retry without coupon too)", retryErr?.message ?? retryErr);
-          await recordCheckoutEvent(env, "checkout_error", url.pathname, { reason: "session_create_failed", plan: tier, mode: cfg.mode, coupon_removed: true, detail: String(retryErr?.message ?? retryErr).slice(0, 300) });
+          await recordCheckoutEvent(env, "checkout_error", url.pathname, { reason: "session_create_failed", plan: tier, mode: cfg.mode, provider: cfg.provider, coupon_removed: true, detail: String(retryErr?.message ?? retryErr).slice(0, 300) });
           if (wantsHtml) return friendlyPage(request, env, "Checkout could not start", "The payment provider did not open a checkout page. Try again in a moment.", "/pricing/");
           return json({ error: "checkout_failed", detail: retryErr?.message ?? null }, 502);
         }
       } else {
         console.error("checkout session failed", err?.message ?? err);
-        await recordCheckoutEvent(env, "checkout_error", url.pathname, { reason: "session_create_failed", plan: tier, mode: cfg.mode, detail: String(err?.message ?? err).slice(0, 300) });
+        await recordCheckoutEvent(env, "checkout_error", url.pathname, { reason: "session_create_failed", plan: tier, mode: cfg.mode, provider: cfg.provider, detail: String(err?.message ?? err).slice(0, 300) });
         if (wantsHtml) return friendlyPage(request, env, "Checkout could not start", "The payment provider did not open a checkout page. Try again in a moment.", "/pricing/");
         return json({ error: "checkout_failed", detail: err?.message ?? null }, 502);
       }
     }
     const checkoutUrl = session?.checkoutUrl ?? session?.url ?? null;
     if (!checkoutUrl) {
-      await recordCheckoutEvent(env, "checkout_error", url.pathname, { reason: "no_checkout_url", plan: tier, mode: cfg.mode, detail: String(session?.error?.message ?? "").slice(0, 300) });
+      await recordCheckoutEvent(env, "checkout_error", url.pathname, { reason: "no_checkout_url", plan: tier, mode: cfg.mode, provider: cfg.provider, detail: String(session?.error?.message ?? "").slice(0, 300) });
       if (wantsHtml) return friendlyPage(request, env, "Checkout could not start", "The payment provider did not open a checkout page. Try again in a moment.", "/pricing/");
       return json({ error: "checkout_failed", detail: session?.error?.message ?? null }, 502);
     }
@@ -458,7 +464,7 @@ async function handlePay(request, env, url) {
     // session (the funnel's tags live in the event's props).
     try {
       await env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid, visitor) VALUES (?, 'checkout_started', ?, ?, ?, NULL, NULL)")
-        .bind("co_" + id().replace(/-/g, "").slice(0, 20), url.pathname, JSON.stringify({ tier, offer: couponId ? "pro-intro" : null, mode: cfg.mode }).slice(0, 2000), new Date().toISOString()).run();
+        .bind("co_" + id().replace(/-/g, "").slice(0, 20), url.pathname, JSON.stringify({ tier, offer: couponId ? "pro-intro" : null, mode: cfg.mode, provider: cfg.provider }).slice(0, 2000), new Date().toISOString()).run();
     } catch (err) { console.error("checkout_started not stored", err?.message ?? err); }
     // Recovery: a readable cookie remembers which plan's checkout this browser
     // opened, so a returning visitor can be asked once, with consent, to continue.

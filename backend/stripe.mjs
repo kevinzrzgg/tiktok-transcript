@@ -23,10 +23,14 @@ function stripeEnv(env, cfg) {
 async function stripeCall(env, cfg, method, path, params) {
   const { key } = stripeEnv(env, cfg);
   if (!key) return { error: { message: "stripe_key_missing" } };
-  const res = await fetch(`${STRIPE_API}${path}`, {
+  // GET/HEAD must carry their params in the query string — a body on a GET is
+  // refused by the runtime ("Request with a GET or HEAD method cannot have a
+  // body") and the call never reaches Stripe.
+  const asQuery = params && /^(GET|HEAD)$/.test(method) ? `?${new URLSearchParams(params).toString()}` : "";
+  const res = await fetch(`${STRIPE_API}${path}${asQuery}`, {
     method,
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/x-www-form-urlencoded" },
-    body: params ? new URLSearchParams(params).toString() : undefined,
+    body: asQuery || !params ? undefined : new URLSearchParams(params).toString(),
   });
   const data = await res.json().catch(() => null);
   if (!res.ok || data?.error) console.error("stripe_api", method, path, res.status, data?.error?.message ?? "");
@@ -160,7 +164,7 @@ export async function handleStripeCheckout(request, env, url, ctx) {
   };
   const price = (await ensureStripeCatalog(env, cfg, TIERS, tier).catch(() => ({})))[tier] ?? null;
   if (!price) {
-    await recordCheckoutEvent(env, "checkout_error", url.pathname, { reason: "price_missing", plan: tier, mode: cfg.mode });
+    await recordCheckoutEvent(env, "checkout_error", url.pathname, { reason: "price_missing", plan: tier, mode: cfg.mode, provider: "stripe" });
     if (wantsHtml) return friendlyPage(request, env, "Checkout is not open yet", "Billing is being connected. The free tool still works without an account.", "/pricing/");
     return json({ error: "price_missing", plan: tier }, 503);
   }
@@ -189,6 +193,7 @@ export async function handleStripeCheckout(request, env, url, ctx) {
   if (account?.email) form.customer_email = account.email;
   if (account?.id) form.client_reference_id = account.id;
   let couponId = null;
+  let couponRejected = false;
   if (firstTime && INTRO[tier]) {
     couponId = await ensureIntroCoupon(env, cfg, tier, INTRO[tier], t.amount);
     if (couponId) form["discounts[0][coupon]"] = couponId;
@@ -199,15 +204,16 @@ export async function handleStripeCheckout(request, env, url, ctx) {
     // the entry offer's coupon was attached, retry once without it before giving up.
     delete form["discounts[0][coupon]"];
     couponId = null;
+    couponRejected = true;
     session = await stripeCall(env, cfg, "POST", "/checkout/sessions", form);
   }
   if (!session?.url) {
-    await recordCheckoutEvent(env, "checkout_error", url.pathname, { reason: "session_create_failed", plan: tier, mode: cfg.mode, detail: String(session?.error?.message ?? "").slice(0, 300) });
+    await recordCheckoutEvent(env, "checkout_error", url.pathname, { reason: "session_create_failed", plan: tier, mode: cfg.mode, provider: "stripe", detail: String(session?.error?.message ?? "").slice(0, 300) });
     return couldNotStart(session?.error?.message ?? null);
   }
   // checkout_started is recorded by the Worker only, after the provider accepted the
   // session; recovery then knows which plan's checkout this browser opened.
-  await recordCheckoutEvent(env, "checkout_started", url.pathname, { tier, offer: couponId ? "pro-intro" : null, mode: cfg.mode });
+  await recordCheckoutEvent(env, "checkout_started", url.pathname, { tier, offer: couponId ? "pro-intro" : null, mode: cfg.mode, provider: "stripe", coupon_retry: couponRejected || undefined });
   return new Response(null, {
     status: 303,
     headers: {
