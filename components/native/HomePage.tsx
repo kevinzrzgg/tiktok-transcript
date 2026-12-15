@@ -123,9 +123,14 @@ export default function HomePage() {
           <div className="ss-container tt-stage">
             <h1 className="tt-h1">{content.h1}</h1>
             <TranscriptTool ui={ui} language="en" />
-            <div className="tt-hero-intro"><p>{renderCopy(content.heroText)}</p></div>
           </div>
         </div>
+
+        <div className="tt-hero-intro">
+          <p>{renderCopy(content.heroText)}</p>
+          <p className="tt-updated">Last updated {content.updated}.</p>
+        </div>
+
         <RecoveryOffer />
 
         {body.map((section, i) => (

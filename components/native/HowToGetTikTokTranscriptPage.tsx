@@ -38,7 +38,7 @@ export default function HowToGetTikTokTranscriptPage({ content: c }: { content?:
       <DocBody sections={sections} />
       {page.faq?.length ? <FaqList faq={page.faq} /> : null}
       <BackToTool line={ui.closingLineHome}>{ui.closingAction}</BackToTool>
-      <nav className="ss-container" aria-label="Related pages">
+      <nav className="related-pages" aria-label="Related pages">
         <ul className="tt-export">
           {related.map(({ href, route: r }) => (
             <li key={href}>

@@ -2,6 +2,7 @@
   "title": "Tiktok Transcript — Turn a TikTok Video into Text, Free",
   "description": "Upload a TikTok video (MP4, MOV, WEBM, M4A or WAV) and get a searchable transcript with timestamps, free and without sign-up. Copy it or download TXT, SRT or VTT.",
   "h1": "TikTok Transcript",
+  "updated": "13 December 2026",
   "heroText": "Upload the video file you saved, get the words. Tiktok Transcript works on a TikTok video that is already on your device — no public link needed. Even when the link is dead, the captions are missing or the video is private, the audio track still plays on your device, and that is all the tool reads: it turns that sound into a full, searchable transcript with timestamps — free, with no sign-up. It accepts MP4, MOV, WEBM, M4A and WAV files and never uploads your file, so a video you would rather keep to yourself stays that way. Copy the transcript straight away or download it as TXT, SRT or VTT.",
   "ctas": [
     {
@@ -86,7 +87,7 @@
       "items": [
         {
           "title": "Long files take their time",
-          "body": "The free transcription runs on your device, so a long video takes longer than a cloud service would. Close other heavy browser tabs while it works."
+          "body": "TikTok Transcript runs its free transcription in your browser, so a long video takes longer than a cloud service would. Close other heavy browser tabs while it works."
         },
         {
           "title": "Noisy audio is harder",
@@ -126,7 +127,7 @@
     {
       "id": "start-now",
       "title": "Get your first transcript now",
-      "body": "The tool above is ready when you are: save the video, upload it here, and read the words instead of replaying them."
+      "body": "TikTok Transcript is ready when you are: save the video, upload it here, and read the words instead of replaying them — no account needed, and nothing is uploaded."
     }
   ],
   "faq": [
@@ -136,11 +137,11 @@
     },
     {
       "question": "Do I need a public TikTok link?",
-      "answer": "No — and that is the difference. Link-based tools stop when the video is private, deleted or has no captions. This tool transcribes the audio track of the video file you saved to your device, so the file is all it needs, and the free run never uploads it."
+      "answer": "No — and that is the difference. Link-based tools stop when the video is private, deleted or has no captions. TikTok Transcript transcribes the audio track of the video file you saved to your device, so the file is all it needs, and the free run never uploads it."
     },
     {
       "question": "How accurate are the transcripts?",
-      "answer": "Clear, quiet speech comes out very well. Loud background music, strong accents and people talking over each other cause errors, and the timestamps can drift slightly on noisy audio. For best results, use a version of the video where the speech is what you hear most."
+      "answer": "Run the free tool on your clip and compare the transcript with what you hear — that is the quickest accuracy check. Loud background music, strong accents and people talking over each other cause errors, and the timestamps can drift slightly on noisy audio. For best results, use a version of the video where the speech is what you hear most."
     },
     {
       "question": "Do you keep my video or my transcript?",
@@ -223,7 +224,7 @@
             "name": "Do I need a public TikTok link?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No — and that is the difference. Link-based tools stop when the video is private, deleted or has no captions. This tool transcribes the audio track of the video file you saved to your device, so the file is all it needs, and the free run never uploads it."
+              "text": "No — and that is the difference. Link-based tools stop when the video is private, deleted or has no captions. TikTok Transcript transcribes the audio track of the video file you saved to your device, so the file is all it needs, and the free run never uploads it."
             }
           },
           {
@@ -231,7 +232,7 @@
             "name": "How accurate are the transcripts?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Clear, quiet speech comes out very well. Loud background music, strong accents and people talking over each other cause errors, and the timestamps can drift slightly on noisy audio."
+              "text": "Run the free tool on your clip and compare the transcript with what you hear — that is the quickest accuracy check. Loud background music, strong accents and people talking over each other cause errors, and the timestamps can drift slightly on noisy audio."
             }
           },
           {

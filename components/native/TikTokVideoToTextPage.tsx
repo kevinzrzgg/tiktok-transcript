@@ -70,7 +70,7 @@ export default function TikTokVideoToTextPage({ content: c }: { content?: PageCo
       />
       {page.faq?.length ? <FaqList faq={page.faq} /> : null}
       <BackToTool line={ui.closingLineOwn}>{ui.closingAction}</BackToTool>
-      <nav className="ss-container" aria-label="Related pages">
+      <nav className="related-pages" aria-label="Related pages">
         <ul className="tt-export">
           {related.map(({ href, route: r }) => (
             <li key={href}>

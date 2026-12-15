@@ -301,13 +301,30 @@ async function handlePay(request, env, url) {
     const stripePrices = cfg.provider === "stripe"
       ? await ensureStripeCatalog(env, cfg, TIERS).catch(() => ({}))
       : null;
+    // The free tier's limits, and the caller's own limits from the same numbers the
+    // routes below enforce (TIERS for a purchase, the free tier otherwise) — every
+    // visitor, signed out or signed in, gets a real limits object, never null.
+    const freeLimits = { minutes: 10, max_video_minutes: 10, transcriptions_per_day: 10 };
+    const caller = await planFor(request, env);
+    const callerTier = TIERS[caller.plan];
     return json({
       plans: Object.entries(TIERS).map(([tier, t]) => ({
         id: tier, tier, name: t.name, amount: t.amount, period: t.period, minutes: t.minutes,
         max_video_minutes: t.max_video_minutes, one_time: Boolean(t.one_time),
         intro: INTRO[tier]?.amount ?? null,
       })),
-      free: { minutes: 10, max_video_minutes: 10, transcriptions_per_day: 10 },
+      free: freeLimits,
+      you: {
+        plan: caller.plan,
+        signed_in: Boolean(caller.account),
+        limits: callerTier
+          ? {
+              minutes: callerTier.minutes,
+              max_video_minutes: callerTier.max_video_minutes,
+              ...(callerTier.batch_files ? { batch_files: callerTier.batch_files } : {}),
+            }
+          : freeLimits,
+      },
       mode: cfg.mode,
       public_sales: cfg.publicSales,
       offers: Object.keys(INTRO).filter((tier) => cfg.provider === "stripe" ? Boolean(stripePrices?.[tier]) : Boolean(productIdFor(cfg, tier))).map((tier) => ({
