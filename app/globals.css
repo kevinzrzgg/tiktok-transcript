@@ -50,19 +50,12 @@
   --radius-control: var(--radius-control);
 }
 
-/* Home sections: a section with a table is two columns; otherwise the content takes the full width. */
-.ss-section-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--spacing-group, 32px); }
-.ss-section-grid:has(.ss-table-wrap) { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: start; }
-.ss-section-main .ss-cards, .ss-section-main .ss-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.ss-section-main .ss-cards-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.ss-section-grid:has(.ss-table-wrap) .ss-cards,
-.ss-section-grid:has(.ss-table-wrap) .ss-steps { grid-template-columns: minmax(0, 1fr); }
+/* Home sections: reading text keeps one measure (70ch) across the page; a section with a table or figure gets a narrow rail beside it. */
+.ss-section-grid { display: grid; grid-template-columns: minmax(0, 70ch); gap: var(--spacing-group, 32px); }
+.ss-section-grid:has(.ss-table-wrap) { grid-template-columns: minmax(0, 70ch) minmax(0, 1fr); align-items: start; }
 @media (max-width: 900px) {
   .ss-section-grid:has(.ss-table-wrap) { grid-template-columns: minmax(0, 1fr); }
-  .ss-section-main .ss-cards, .ss-section-main .ss-steps { grid-template-columns: minmax(0, 1fr); }
-  .ss-section-main .ss-cards-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@media (max-width: 560px) { .ss-section-main .ss-cards-3 { grid-template-columns: minmax(0, 1fr); } }
 
 .manage-note { margin: 12px 0 0; font-size: 15px; }
 .manage-note a { font-weight: 600; text-decoration: underline; }

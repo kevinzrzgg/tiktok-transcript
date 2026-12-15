@@ -25,11 +25,11 @@ SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_f12daeaa-d3b"
 SHIPSITE_ANALYTICS_MODE = "aggregate"
 WAFFO_STORE_ID = "STO_3zKdrwqOu0gCvxjuqqXvbR"
-# Stripe is the payment provider (owner's fallback, orq_r9rwlb3z6l / orq_rrx8jk311y):
-# the Waffo store's hosted checkout could not be opened, so checkout runs on Stripe
-# (backend/stripe.mjs) with the live key from PAYMENT_SECRET_KEY. The Waffo store id
-# and price vars stay in place for the day the store opens.
-PAYMENT_PROVIDER = "stripe"
+# Waffo is the payment provider (owner's choice, orq_r1uskb0w3f / orq_r9rwlb3z6l:
+# "要是改不了waffo那就保留stripe" — the fallback is void because the Waffo store's
+# hosted checkout at pancake.waffo.ai opens and answers 200). The Stripe price vars
+# stay in place only as a fallback; the provider var decides, not which keys exist.
+PAYMENT_PROVIDER = "waffo"
 
 [env.preview]
 name = "shipsite-site-prj-f12daeaa-d3b-tiktok-transcri-preview"
@@ -55,7 +55,7 @@ SHIPSITE_ENVIRONMENT = "preview"
 SHIPSITE_PROJECT_ID = "prj_f12daeaa-d3b"
 SHIPSITE_ANALYTICS_MODE = "aggregate"
 WAFFO_STORE_ID = "STO_3zKdrwqOu0gCvxjuqqXvbR"
-PAYMENT_PROVIDER = "stripe"
+PAYMENT_PROVIDER = "waffo"
 PAYMENT_TEST_STRIPE_PRICES = '{"pro":"price_1Ul3ujRw4ltPabws7RLxFqV2","pro-annual":"price_1Ul3ujRw4ltPabwsuV0kk8qL"}'
 
 [[env.preview.d1_databases]]
@@ -87,7 +87,7 @@ SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_f12daeaa-d3b"
 SHIPSITE_ANALYTICS_MODE = "aggregate"
 WAFFO_STORE_ID = "STO_3zKdrwqOu0gCvxjuqqXvbR"
-PAYMENT_PROVIDER = "stripe"
+PAYMENT_PROVIDER = "waffo"
 PAYMENT_STRIPE_PRICES = '{"pro":"price_1Ul3ulRw4ltPabwsF5NrmIrK","pro-annual":"price_1Ul3umRw4ltPabws2soHeEgY"}'
 
 [[env.production.d1_databases]]

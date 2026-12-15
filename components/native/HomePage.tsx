@@ -73,7 +73,7 @@ function SectionBlock({ section, index, media }: { section: Section; index: numb
             ))}</ol>
           ) : null}
           {section.items ? (
-            <ul className={`ss-cards ss-cards-${Math.min(count, 3)}`}>{section.items.map((item, i) => (
+            <ul className={`ss-cards ss-cards-${Math.min(count, 3)}`} data-columns="1">{section.items.map((item, i) => (
               <li key={i}><h3>{typeof item === "string" ? "" : item.title}</h3><p><Rich text={typeof item === "string" ? item : item.body} /></p></li>
             ))}</ul>
           ) : null}
