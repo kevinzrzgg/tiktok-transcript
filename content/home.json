@@ -23,11 +23,11 @@
       "steps": [
         {
           "title": "Save the video to your device",
-          "body": "In TikTok, tap Share, then Save video — the file lands in your camera roll or downloads folder. A saved file works even when the video is not publicly visible. The [step-by-step guide](/how-to-get-tiktok-transcript/) has the details."
+          "body": "In TikTok, tap Share, then Save video — the file lands on your device. The [step-by-step guide](/how-to-get-tiktok-transcript/) has the details."
         },
         {
           "title": "Drop the file into the tool",
-          "body": "Pick the MP4, MOV, WEBM, M4A or WAV file you saved. On the free plan nothing is uploaded — the transcription runs in your browser."
+          "body": "Pick the MP4, MOV, WEBM, M4A or WAV file you saved — on the free plan nothing is uploaded."
         },
         {
           "title": "Read, search, download",
@@ -39,22 +39,32 @@
       "id": "file-not-link",
       "title": "A saved file beats a public link",
       "body": "Most transcript tools start by asking for a public TikTok link, and that breaks exactly when you need them most. This tool never asks for a link: it reads the audio track of the video file you already saved.",
+      "table": {
+        "caption": "Where each kind of tool stops",
+        "columns": ["", "A link-based tool", "This tool — file-based"],
+        "rows": [
+          { "cells": ["What it reads", "A public TikTok link", "The video file you saved"] },
+          { "cells": ["Removed video", "Nothing left to read", "Your saved file still transcribes"] },
+          { "cells": ["Missing captions", "Empty result", "Listens to the audio track itself"] },
+          { "cells": ["Private video", "No link to hand over", "Already a file — works like any other"] }
+        ]
+      },
       "items": [
         {
           "title": "Dead links fail — your file does not",
-          "body": "A link-based tool has nothing to read once TikTok removes the video or the link stops working. If the video is still saved on your device, its words are still here to transcribe."
+          "body": "A link-based tool has nothing to read once TikTok removes the video. Your saved file — and its words — stay on your device."
         },
         {
           "title": "No captions, no problem",
-          "body": "Tools that ride on TikTok's own captions come back empty when captions are missing or wrong. This tool listens to the audio track itself, so it does not care whether captions exist."
+          "body": "Tools riding on TikTok's own captions come back empty when captions are missing or wrong. This tool listens to the audio track itself."
         },
         {
           "title": "Private videos work",
-          "body": "A private video has no public link to hand over. It is already a file on your device, so this tool transcribes it the same as any other."
+          "body": "A private video has no public link to hand over. It is already a file — this tool transcribes it like any other."
         },
         {
           "title": "Your file stays yours",
-          "body": "The free run works on the audio track in your browser and never uploads the video, so a private clip stays private."
+          "body": "The free run works in your browser and never uploads the video — a private clip stays private."
         }
       ]
     },
@@ -87,7 +97,21 @@
     {
       "id": "free-and-paid",
       "title": "Free on your device, cloud when you need it",
-      "body": "The free tool costs nothing and has no daily count. When a file is too long to wait for, or you want the speed and accuracy of a stronger cloud model, the Pro plan sells cloud audio minutes: $9 a month for 120 minutes, bought on checkout, with no free cloud trial — cloud minutes are what the plans sell. Competitors in this space charge for the same job: TranscriptClip sells transcription by the minute through plans and credit packs (as of 8 Dec 2026). See the [pricing page](/pricing/) for every plan, or read [how our transcripts are made](/methodology/).",
+      "body": "The free tool costs nothing and has no daily count. When a file is too long to wait for — or you want the speed and accuracy of a stronger cloud model like [OpenAI Whisper](https://github.com/openai/whisper) — the Pro plan sells cloud minutes.",
+      "items": [
+        {
+          "title": "What Pro sells",
+          "body": "Cloud audio minutes: $9 a month buys 120 minutes, bought on checkout, with no free cloud trial — cloud minutes are what the plans sell."
+        },
+        {
+          "title": "What competitors charge",
+          "body": "TranscriptClip sells transcription by the minute through plans and credit packs (as of 8 Dec 2026)."
+        },
+        {
+          "title": "Compare before you buy",
+          "body": "See the [pricing page](/pricing/) for every plan, or read [how our transcripts are made](/methodology/)."
+        }
+      ],
       "table": {
         "caption": "The two ways a transcript is made here",
         "columns": ["", "Free — on your device", "Pro — on our server"],
@@ -108,7 +132,7 @@
   "faq": [
     {
       "question": "What do people use a TikTok transcript for?",
-      "answer": "Mostly for the words they would otherwise retype: writers reuse a script as a blog post or newsletter, marketers quote a competitor ad word for word, and researchers feed the text to ChatGPT for summaries and translations. TikTok itself relies on transcription to make sense of spoken audio — its own systems have used human transcription for that job, as The Intercept reported in 2021."
+      "answer": "Mostly for the words they would otherwise retype: writers reuse a script as a blog post or newsletter, marketers quote a competitor ad word for word, and researchers feed the text to ChatGPT for summaries and translations. TikTok itself relies on transcription to make sense of spoken audio — its own systems have used human transcription for that job, as [The Intercept reported in 2021](https://theintercept.com/2021/10/02/tiktok-bytedance-transcription-brazil/)."
     },
     {
       "question": "Do I need a public TikTok link?",
