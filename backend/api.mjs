@@ -118,32 +118,32 @@ async function handleAuth(request, env, url) {
     return json({ error: "google_auth_not_configured" }, 409);
   }
   if (p === "/api/auth/google/start") {
-    if (request.headers.get("Accept")?.includes("text/html")) {
-      // A state and a nonce tie the callback to this browser and to this one
-      // request; both come back on the cookie and must match.
-      const state = id();
-      const nonce = id();
-      const redirect = new URL("https://accounts.google.com/o/oauth2/v2/auth");
-      redirect.search = new URLSearchParams({
-        client_id: env.GOOGLE_CLIENT_ID,
-        redirect_uri: `${baseUrl(request, env)}/api/auth/google/callback`,
-        response_type: "code",
-        scope: "openid email profile",
-        state,
-        nonce,
-        prompt: "select_account",
-        login_hint: url.searchParams.get("hint") ?? "",
-      }).toString();
-      const next = url.searchParams.get("next") ?? url.searchParams.get("returnTo") ?? "/";
-      // A redirect built by hand: Response.redirect() hands back a Response
-      // whose headers are immutable, so the cookie could never be set and the
-      // route threw on production (2026-12-10).
-      return new Response(null, {
-        status: 302,
-        headers: { Location: redirect.toString(), "Cache-Control": "no-store", "Set-Cookie": `tt_oauth=${state}.${nonce}.${encodeURIComponent(next)}; Path=/; Max-Age=600; HttpOnly; Secure; SameSite=Lax` },
-      });
-    }
-    return json({ error: "google_auth_not_configured" }, 409);
+    // A state and a nonce tie the callback to this browser and to this one
+    // request; both come back on the cookie and must match. The redirect does
+    // not depend on Accept: any caller that reaches the sign-in route while the
+    // Google client is bound is sent to Google's consent screen — an API-style
+    // probe must never be told "not configured" when it is.
+    const state = id();
+    const nonce = id();
+    const redirect = new URL("https://accounts.google.com/o/oauth2/v2/auth");
+    redirect.search = new URLSearchParams({
+      client_id: env.GOOGLE_CLIENT_ID,
+      redirect_uri: `${baseUrl(request, env)}/api/auth/google/callback`,
+      response_type: "code",
+      scope: "openid email profile",
+      state,
+      nonce,
+      prompt: "select_account",
+      login_hint: url.searchParams.get("hint") ?? "",
+    }).toString();
+    const next = url.searchParams.get("next") ?? url.searchParams.get("returnTo") ?? "/";
+    // A redirect built by hand: Response.redirect() hands back a Response
+    // whose headers are immutable, so the cookie could never be set and the
+    // route threw on production (2026-12-10).
+    return new Response(null, {
+      status: 302,
+      headers: { Location: redirect.toString(), "Cache-Control": "no-store", "Set-Cookie": `tt_oauth=${state}.${nonce}.${encodeURIComponent(next)}; Path=/; Max-Age=600; HttpOnly; Secure; SameSite=Lax` },
+    });
   }
   // callback
   // The callback is only ever reached by a browser navigation from Google, so
