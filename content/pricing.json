@@ -153,7 +153,29 @@
     {
       "id": "trust",
       "title": "Trust",
-      "body": "Secure checkout · Cancel anytime · Refunds on the [refund policy page](/refunds/)."
+      "body": "Secure checkout · Cancel anytime · Refunds on the [refund policy page](/refunds/). Where to go when something comes up:",
+      "table": {
+        "caption": "Where to go when something comes up",
+        "columns": ["If…", "Where to go"],
+        "rows": [
+          {
+            "cells": ["Your minutes run out", "Buy a 120-minute pack, which never expires, or wait for the next month's reset on a subscription — the free device path still works"],
+            "status": "working",
+            "recordKey": "trust-minutes"
+          },
+          {
+            "cells": ["You change your mind", "Cancel any time; you keep the plan until the end of the period you paid for"],
+            "status": "working",
+            "recordKey": "trust-cancel"
+          },
+          {
+            "cells": ["A result looks wrong", "Send it through the form on the contact page with the file you used; refunds follow the refund policy page"],
+            "status": "working",
+            "recordKey": "trust-refund"
+          }
+        ],
+        "lastCheckedAt": "2026-12-08"
+      }
     },
     {
       "id": "faq",

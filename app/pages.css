@@ -1,7 +1,10 @@
 /* Inner pages: the document pages, pricing and the contact form. */
 .page { max-width: 1200px; margin: 0 auto; padding: 40px 24px 0; box-sizing: border-box; }
 .page h1 { font: 700 clamp(30px, 4vw, 44px)/1.12 var(--font-display); letter-spacing: -.01em; margin: 0 0 14px; max-width: 20ch; }
-.page-lede { font-size: 20px; line-height: 1.5; max-width: 64ch; margin: 0; color: var(--text-quiet); }
+/* one reading measure on every doc-style page: body, headings and lede share 650px */
+.page h2 { max-width: 650px; }
+.page p { max-width: 650px; }
+.page-lede { font-size: 20px; line-height: 1.5; max-width: 650px; margin: 0; color: var(--text-quiet); }
 .page-intro { margin-bottom: 48px; }
 .page h2 { font: 700 28px/1.2 var(--font-display); margin: 0 0 14px; }
 .page h3 { font-size: 20px; margin: 28px 0 8px; }
@@ -16,7 +19,7 @@
 .doc-index ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; border-left: 3px solid var(--line); }
 .doc-index a { display: block; padding: 8px 12px; text-decoration: none; color: var(--text-quiet); }
 .doc-index a:hover { color: var(--text); background: var(--surface-alt); }
-.doc-body { max-width: 78ch; }
+.doc-body { max-width: 650px; }
 .doc-section { padding: 56px 0; }
 .doc-section + .doc-section { border-top: 0; }
 .doc-section[data-tone="step"] { background: var(--surface-alt); border-radius: var(--radius); padding: 32px; margin: 16px 0; }
@@ -28,7 +31,7 @@
 .about-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 48px; }
 
 
-.faq { max-width: 78ch; margin: 24px 0 48px; display: grid; gap: 10px; }
+.faq { max-width: 650px; margin: 24px 0 48px; display: grid; gap: 10px; }
 .faq-item { background: var(--surface-alt); border-radius: var(--radius-btn); padding: 4px 16px; }
 .faq-item summary { font-weight: 600; cursor: pointer; padding: 14px 0; min-height: 44px; box-sizing: border-box; list-style-position: inside; }
 .faq-item summary:hover { text-decoration: underline; }
@@ -45,7 +48,7 @@
 
 /* pricing */
 .plans-block { margin-bottom: 24px; }
-.plans-lede { max-width: 70ch; }
+.plans-lede { max-width: 650px; }
 /* the free card and the three paid columns side by side on one screen */
 .plan-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin: 24px 0; }
 .plan-grid-paid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -108,7 +111,7 @@
   .page-close { padding: 20px 16px; }
 }
 .offer-notes { display: grid; gap: 8px; margin: 16px 0 24px; }
-.offer-note { margin: 0; max-width: 76ch; font-size: 15px; color: var(--text-quiet); }
+.offer-note { margin: 0; max-width: 650px; font-size: 15px; color: var(--text-quiet); }
 
 /* pricing: per-plan size rows (one selected row, one buy button per column) */
 .plan-sizes { display: flex; flex-direction: column; gap: var(--space-3, 12px); }

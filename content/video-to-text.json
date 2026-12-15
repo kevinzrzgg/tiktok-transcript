@@ -52,7 +52,39 @@
           "title": "Very long videos are slow",
           "body": "A long video takes about as long to transcribe as it took to speak, because your own processor does the work. For hour-long files the paid cloud minutes finish in minutes."
         }
-      ]
+      ],
+      "table": {
+        "caption": "Free on-device transcription and paid cloud minutes side by side",
+        "columns": ["", "Free, on your device", "Paid cloud minutes"],
+        "rows": [
+          {
+            "cells": ["Where it runs", "In your browser, on the device you are using", "On the site's server"],
+            "status": "working",
+            "recordKey": "limit-where"
+          },
+          {
+            "cells": ["Your file", "Never leaves your device", "Sent only for the paid job, not kept after it finishes"],
+            "status": "working",
+            "recordKey": "limit-file"
+          },
+          {
+            "cells": ["Accuracy", "Lower on heavy accents, music beds and fast speech", "A stronger cloud model"],
+            "status": "working",
+            "recordKey": "limit-accuracy"
+          },
+          {
+            "cells": ["Speed", "Roughly as long as the video took to speak", "Minutes, even for hour-long files"],
+            "status": "working",
+            "recordKey": "limit-speed"
+          },
+          {
+            "cells": ["Cost", "$0, no count", "Cloud audio minutes from a plan or a pack"],
+            "status": "working",
+            "recordKey": "limit-cost"
+          }
+        ],
+        "lastCheckedAt": "2026-12-08"
+      }
     },
     {
       "id": "outputs",
@@ -71,7 +103,29 @@
           "title": "VTT",
           "body": "The web caption format for players on your own site. Same timing, slightly different headers, one download away."
         }
-      ]
+      ],
+      "table": {
+        "caption": "What each export format contains",
+        "columns": ["Format", "What it contains", "Use it for"],
+        "rows": [
+          {
+            "cells": ["TXT", "Plain text, timestamps kept as prefixes", "Notes, a blog draft, a ChatGPT prompt, a search box"],
+            "status": "working",
+            "recordKey": "fmt-txt"
+          },
+          {
+            "cells": ["SRT", "Numbered blocks with start and end timestamps", "Subtitles in most video editors"],
+            "status": "working",
+            "recordKey": "fmt-srt"
+          },
+          {
+            "cells": ["VTT", "Same timing, different headers", "Web players on your own site"],
+            "status": "working",
+            "recordKey": "fmt-vtt"
+          }
+        ],
+        "lastCheckedAt": "2026-12-08"
+      }
     },
     {
       "id": "extract-full-script",

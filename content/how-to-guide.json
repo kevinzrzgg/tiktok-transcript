@@ -123,7 +123,34 @@
     {
       "id": "next",
       "title": "Get your transcript now",
-      "body": "The free tool is on the home page, ready for your file."
+      "body": "The free tool is on the home page, ready for your file. Pick the way that fits your video:",
+      "table": {
+        "caption": "Which way fits your video",
+        "columns": ["", "Way 1: app captions", "Way 2: browser tool", "Way 3: typed by hand"],
+        "rows": [
+          {
+            "cells": ["Costs", "$0", "$0", "$0"],
+            "status": "working",
+            "recordKey": "way-cost"
+          },
+          {
+            "cells": ["Needs", "Captions on the video", "The file saved to your device", "A clip under a minute"],
+            "status": "working",
+            "recordKey": "way-needs"
+          },
+          {
+            "cells": ["Gives you", "Screenshots of the text", "A timestamped transcript: TXT, SRT or VTT", "Whatever you type"],
+            "status": "working",
+            "recordKey": "way-gives"
+          },
+          {
+            "cells": ["Best for", "Skimming a short clip", "Every word, reusable", "Quoting a very short clip"],
+            "status": "working",
+            "recordKey": "way-best"
+          }
+        ],
+        "lastCheckedAt": "2026-12-08"
+      }
     }
   ],
   "faq": [
