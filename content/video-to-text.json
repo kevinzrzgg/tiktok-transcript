@@ -130,12 +130,32 @@
     {
       "id": "extract-full-script",
       "title": "Extract the full script, not just captions",
-      "body": "Captions on TikTok are optional, auto-generated and often paraphrased, so they are a poor stand-in for what was actually said. This page works as a free TikTok script extractor instead: save the video to your device first (in the TikTok app, tap **Share**, then **Save video**), then drop the file in the tool above. The extractor reads the audio track itself and pulls out the complete spoken script as timestamped text — no public link and no reliance on existing captions, so a private video you saved earlier works too. Copy the script in one click for scripts, repurposing or an AI tool, or download it as TXT, SRT or VTT. [Back to the tool](/tiktok-video-to-text/#tool)."
+      "body": "Captions on TikTok are optional, auto-generated and often paraphrased, so they are a poor stand-in for what was actually said. This page works as a free TikTok script extractor instead: save the video to your device first (in the TikTok app, tap **Share**, then **Save video**), then drop the file in the tool above. The extractor reads the audio track itself and pulls out the complete spoken script as timestamped text — no public link and no reliance on existing captions, so a private video you saved earlier works too. Copy the script in one click for scripts, repurposing or an AI tool, or download it as TXT, SRT or VTT. [Back to the tool](/tiktok-video-to-text/#tool).",
+      "table": {
+        "caption": "Captions vs the extracted script",
+        "columns": ["", "TikTok captions", "The extracted script"],
+        "rows": [
+          { "cells": ["Where the text comes from", "The caption track the creator or TikTok added", "The video's audio track, read by the extractor"] },
+          { "cells": ["Coverage", "Optional, auto-generated and often paraphrased", "The complete spoken script"] },
+          { "cells": ["Timestamps", "Burned into the picture, not selectable", "One beside every line, ready for TXT, SRT or VTT"] },
+          { "cells": ["Private videos", "Only if captions already exist on it", "Works from the saved file, no public link needed"] }
+        ]
+      }
     },
     {
       "id": "why-local",
       "title": "Why the free transcription runs on your device",
-      "body": "Because your browser does the work, no file is ever uploaded and there is no sign-up wall, no queue and no daily count. You can run ten clips in a row and nobody counts them. This is also why the free result is genuinely free: it costs the site nothing per use, so there is nothing to meter. The trade is accuracy and speed, and the paid cloud minutes exist exactly for the jobs where that trade hurts."
+      "body": "Because your browser does the work, no file is ever uploaded and there is no sign-up wall, no queue and no daily count. You can run ten clips in a row and nobody counts them. This is also why the free result is genuinely free: it costs the site nothing per use, so there is nothing to meter. The trade is accuracy and speed, and the paid cloud minutes exist exactly for the jobs where that trade hurts.",
+      "table": {
+        "caption": "Free on-device transcription vs paid cloud minutes",
+        "columns": ["", "Free, on this device", "Paid cloud minutes"],
+        "rows": [
+          { "cells": ["Where the audio is read", "In your browser — the file is never uploaded", "On the site's server, not kept after the job"] },
+          { "cells": ["Counting", "No daily count — run ten clips in a row", "Metered per video minute"] },
+          { "cells": ["Speed", "About as long as the video itself", "Finishes far faster"] },
+          { "cells": ["Best at", "Short, clear clips and private files", "Music-heavy clips, strong accents, long files"] }
+        ]
+      }
     },
     {
       "id": "close",
