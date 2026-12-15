@@ -332,7 +332,20 @@ async function handlePay(request, env, url) {
       products: Object.fromEntries(Object.entries(TIERS).map(([tier]) => [tier, productIdFor(cfg, tier)]).filter(([, v]) => Boolean(v))),
     });
   }
-  if (p === "/api/pay/webhook") return cfg.provider === "stripe" ? handleStripeWebhook(request, env, cfg) : handleWaffoWebhook(request, env, cfg);
+  if (p === "/api/pay/webhook") {
+    // The provider's signature check runs before anything else, so a wrong signature
+    // is a 400 refusal the provider does not retry — never a throw (a thrown handler
+    // surfaces as 500 handler_error and looks like an outage).
+    const webhookCtx = { TIERS, json, recordCheckoutEvent };
+    try {
+      return cfg.provider === "stripe"
+        ? await handleStripeWebhook(request, env, cfg, webhookCtx)
+        : await handleWaffoWebhook(request, env, cfg);
+    } catch (err) {
+      console.error("webhook handler failed", err?.message ?? err);
+      return json({ error: "webhook_failed" }, 500);
+    }
+  }
   if (p === "/api/pay/checkout") {
     // A browser coming from a pricing CTA lands on Waffo's own hosted checkout page
     // (303 to session.checkoutUrl) or, when billing is not connected yet, on a small

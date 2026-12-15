@@ -25,10 +25,9 @@ SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_f12daeaa-d3b"
 SHIPSITE_ANALYTICS_MODE = "aggregate"
 WAFFO_STORE_ID = "STO_3zKdrwqOu0gCvxjuqqXvbR"
-# Stripe is the payment provider (owner's fallback, 2026-12-14): the Waffo store is
-# not approved for production payments, so checkout runs on the owner's Stripe
-# account until Waffo launches the store.
-PAYMENT_PROVIDER = "stripe"
+# Waffo is the payment provider (owner's platform): checkout runs on the owner's
+# Waffo store, priced from PAYMENT_PRICES (live) / PAYMENT_TEST_PRICES (test).
+PAYMENT_PROVIDER = "waffo"
 
 [env.preview]
 name = "shipsite-site-prj-f12daeaa-d3b-tiktok-transcri-preview"
@@ -54,7 +53,7 @@ SHIPSITE_ENVIRONMENT = "preview"
 SHIPSITE_PROJECT_ID = "prj_f12daeaa-d3b"
 SHIPSITE_ANALYTICS_MODE = "aggregate"
 WAFFO_STORE_ID = "STO_3zKdrwqOu0gCvxjuqqXvbR"
-PAYMENT_PROVIDER = "stripe"
+PAYMENT_PROVIDER = "waffo"
 PAYMENT_TEST_STRIPE_PRICES = '{"pro":"price_1Ul3ujRw4ltPabws7RLxFqV2","pro-annual":"price_1Ul3ujRw4ltPabwsuV0kk8qL"}'
 
 [[env.preview.d1_databases]]
@@ -86,7 +85,7 @@ SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_f12daeaa-d3b"
 SHIPSITE_ANALYTICS_MODE = "aggregate"
 WAFFO_STORE_ID = "STO_3zKdrwqOu0gCvxjuqqXvbR"
-PAYMENT_PROVIDER = "stripe"
+PAYMENT_PROVIDER = "waffo"
 PAYMENT_STRIPE_PRICES = '{"pro":"price_1Ul3ulRw4ltPabwsF5NrmIrK","pro-annual":"price_1Ul3umRw4ltPabws2soHeEgY"}'
 
 [[env.production.d1_databases]]
