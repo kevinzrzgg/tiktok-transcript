@@ -72,6 +72,11 @@ h1, h2 { text-wrap: balance; }
 
 /* first screen */
 .tt-band { background: var(--background); padding: 24px 0 40px; }
+/* owner (要放在中间): the tool band is one centered workbench — card, heading and
+   the paragraph below it share a ~900px centered measure instead of hugging the
+   container's left edge on a wide background. */
+.tt-band .ss-container { max-width: 948px; margin-left: auto; margin-right: auto; }
+.tt-band .ss-container .tt-h1 { text-align: center; }
 .tt-grid { display: grid; grid-template-columns: 7fr 5fr; gap: 32px; align-items: start; }
 .tt-h1 { font: 700 clamp(30px, 3.4vw, 40px)/1.15 var(--font-display); letter-spacing: -.01em; margin: 0 0 12px; }
 .tt-lede { max-width: 640px; margin: 0 0 8px; }
