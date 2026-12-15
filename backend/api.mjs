@@ -1,5 +1,8 @@
 // The site's own API routes, imported by worker.mjs. Every route answers
 import { handleEvents, handleResultsCount } from "./events.mjs";
+// Stripe — the owner's fallback payment provider (the Waffo store is not approved for
+// production payments, so the owner kept Stripe: orq_r9rwlb3z6l).
+import { handleStripeCheckout, handleStripeWebhook, handleStripePortal, ensureStripeCatalog, stripeStatus } from "./stripe.mjs";
 import { WaffoPancake, verifyWebhook } from "@waffo/pancake-ts";
 // honestly when the owner has not connected its service yet.
 const json = (body, status = 200, headers = {}) =>
@@ -236,10 +239,19 @@ function paymentConfig(env) {
   const prod = env.SHIPSITE_ENVIRONMENT === "production";
   return {
     mode: prod ? "live" : "test",
+    // The provider is the environment's decision (PAYMENT_PROVIDER), never a key
+    // sniff: production must charge with its declared provider's live keys.
+    provider: (env.PAYMENT_PROVIDER ?? "waffo") === "stripe" ? "stripe" : "waffo",
     merchantId: prod ? env.PAYMENT_MERCHANT_ID : env.PAYMENT_TEST_MERCHANT_ID,
     privateKey: prod ? env.PAYMENT_PRIVATE_KEY : env.PAYMENT_TEST_PRIVATE_KEY,
     storeId: env.WAFFO_STORE_ID ?? null,
     prices: safeParse(prod ? env.PAYMENT_PRICES : env.PAYMENT_TEST_PRICES) ?? {},
+    // Stripe side: the live key on production, the test key on preview, each
+    // environment's pinned price ids, and the webhook's signing secret.
+    stripeKey: prod ? env.PAYMENT_SECRET_KEY : env.PAYMENT_TEST_SECRET_KEY,
+    stripePrices: safeParse(prod ? env.PAYMENT_STRIPE_PRICES : env.PAYMENT_TEST_STRIPE_PRICES) ?? {},
+    stripeWebhookSecret: env.PAYMENT_WEBHOOK_SECRET ?? null,
+    project: env.SHIPSITE_PROJECT_ID ?? null,
     publicSales: env.PUBLIC_SALES_ALLOWED === "true",
   };
 }
@@ -284,6 +296,11 @@ async function handlePay(request, env, url) {
     // The payment catalog: every plan's limits, the free tier's, the offers and the
     // entry offer the wait / limit / result cards render. Amounts come from TIERS and
     // INTRO — the contract — never from copy typed on a page.
+    // With Stripe the catalog lives in Stripe itself: resolve every tier's price id
+    // once here (cached in D1) so offers only list tiers a checkout can charge.
+    const stripePrices = cfg.provider === "stripe"
+      ? await ensureStripeCatalog(env, cfg, TIERS).catch(() => ({}))
+      : null;
     return json({
       plans: Object.entries(TIERS).map(([tier, t]) => ({
         id: tier, tier, name: t.name, amount: t.amount, period: t.period, minutes: t.minutes,
@@ -293,7 +310,7 @@ async function handlePay(request, env, url) {
       free: { minutes: 10, max_video_minutes: 10, transcriptions_per_day: 10 },
       mode: cfg.mode,
       public_sales: cfg.publicSales,
-      offers: Object.keys(INTRO).filter((tier) => productIdFor(cfg, tier)).map((tier) => ({
+      offers: Object.keys(INTRO).filter((tier) => cfg.provider === "stripe" ? Boolean(stripePrices?.[tier]) : Boolean(productIdFor(cfg, tier))).map((tier) => ({
         id: `${tier}-intro`, tier, label: INTRO[tier].label, amount_usd: INTRO[tier].amount, first_time_only: true,
       })),
       entry_offer: {
@@ -307,6 +324,7 @@ async function handlePay(request, env, url) {
     });
   }
   if (p === "/api/pay/status") {
+    if (cfg.provider === "stripe") return stripeStatus(env, cfg, TIERS, json);
     const bound = Boolean(cfg.merchantId && cfg.privateKey);
     return json({
       keysBound: bound, mode: cfg.mode, provider: "waffo", store: cfg.storeId,
@@ -314,7 +332,20 @@ async function handlePay(request, env, url) {
       products: Object.fromEntries(Object.entries(TIERS).map(([tier]) => [tier, productIdFor(cfg, tier)]).filter(([, v]) => Boolean(v))),
     });
   }
-  if (p === "/api/pay/webhook") return handleWaffoWebhook(request, env, cfg);
+  if (p === "/api/pay/webhook") {
+    // The provider's signature check runs before anything else, so a wrong signature
+    // is a 400 refusal the provider does not retry — never a throw (a thrown handler
+    // surfaces as 500 handler_error and looks like an outage).
+    const webhookCtx = { TIERS, json, recordCheckoutEvent };
+    try {
+      return cfg.provider === "stripe"
+        ? await handleStripeWebhook(request, env, cfg, webhookCtx)
+        : await handleWaffoWebhook(request, env, cfg);
+    } catch (err) {
+      console.error("webhook handler failed", err?.message ?? err);
+      return json({ error: "webhook_failed" }, 500);
+    }
+  }
   if (p === "/api/pay/checkout") {
     // A browser coming from a pricing CTA lands on Waffo's own hosted checkout page
     // (303 to session.checkoutUrl) or, when billing is not connected yet, on a small
@@ -334,6 +365,15 @@ async function handlePay(request, env, url) {
       await recordCheckoutEvent(env, "checkout_error", url.pathname, { reason: "plan_not_for_sale", plan: rawTier || null, mode: cfg.mode });
       if (wantsHtml) return friendlyPage(request, env, "Plan not found", "That plan is not on the menu. Pick a plan on the pricing page.", "/pricing/");
       return json({ error: "plan_not_for_sale", plan: rawTier }, 402);
+    }
+    // Stripe (the owner's fallback provider) runs its own hosted checkout: 303 to the
+    // session's hosted page, or the friendly page when billing is not connected.
+    if (cfg.provider === "stripe") {
+      return handleStripeCheckout(request, env, url, {
+        cfg, wantsHtml, tier, account,
+        firstTime: Boolean(INTRO[tier]) && !(account ? await hasEverPaid(env, account.id) : false),
+        TIERS, INTRO, json, friendlyPage, baseUrl, recordCheckoutEvent,
+      });
     }
     if (!cfg.merchantId || !cfg.privateKey || !cfg.storeId) {
       await recordCheckoutEvent(env, "checkout_error", url.pathname, { reason: "payment_not_connected", plan: tier, mode: cfg.mode });
