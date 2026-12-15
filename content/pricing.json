@@ -1,5 +1,5 @@
 {
-  "title": "Pricing — Tiktok Transcript",
+  "title": "TikTok Transcription Pricing — Tiktok Transcript",
   "description": "Free transcription on your device; paid plans add cloud audio minutes on a stronger cloud model. Pro from $1.29 for your first month, then $9/mo. Cancel anytime.",
   "h1": "Tiktok Transcript pricing",
   "heroText": "Transcribing on your own device is free for everyone, always, and the plans below are only for jobs that need the cloud. See the free side first on [the tool's home page](/), or learn the task in [how to get a TikTok transcript](/how-to-get-tiktok-transcript/).",
@@ -72,7 +72,7 @@
           "body": "$20/mo, billed $240 yearly. Save about 17% against monthly. Same 480 cloud audio minutes a month, charged once a year."
         },
         {
-          "title": "120-minute pack",
+          "title": "120 cloud minutes",
           "body": "$12 once. 120 cloud audio minutes that never expire — no monthly reset, no subscription. For a one-off project or to top up a month that ran short."
         }
       ]
@@ -88,7 +88,7 @@
           "Free",
           "Pro",
           "Studio",
-          "120-minute pack"
+          "120 cloud minutes"
         ],
         "rows": [
           {
@@ -168,7 +168,7 @@
     },
     {
       "question": "What happens when my minutes run out?",
-      "answer": "The tool says so plainly — no half-finished result. You can buy a 120-minute pack, which never expires, or wait for the next month's reset on a subscription. The free device path still works in the meantime."
+      "answer": "The tool says so plainly — no half-finished result. You can buy the 120 cloud minutes pack, which never expires, or wait for the next month's reset on a subscription. The free device path still works in the meantime."
     },
     {
       "question": "Can I cancel?",

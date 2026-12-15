@@ -89,7 +89,7 @@ const PLANS: Record<string, RecoveryPlan> = {
     ],
   },
   "pack-120": {
-    name: "120-minute pack",
+    name: "120 cloud minutes",
     title: "Finish your pack checkout",
     offer: {
       id: "pack-120-recovery",

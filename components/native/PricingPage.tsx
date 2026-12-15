@@ -80,7 +80,7 @@ export default function PricingPage() {
       ],
     },
     {
-      title: "120 minutes",
+      title: "120 cloud minutes",
       buy: ui.planChoosePack,
       rows: [
         {
@@ -90,7 +90,7 @@ export default function PricingPage() {
           minutes: fill(ui.planMinutesOnce, { minutes: "120" }),
           price: "$12 once",
           perMinute: perMinute("$0.10"),
-          note: bodyFor("120-minute pack"),
+          note: bodyFor("120 cloud minutes"),
         },
       ],
     },

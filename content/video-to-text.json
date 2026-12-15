@@ -92,7 +92,7 @@
   "faq": [
     {
       "question": "How long can my video be?",
-      "answer": "There is no set limit, but a free transcription runs on your own processor and takes roughly as long as the video itself. A ten-minute clip takes about ten minutes. For long files, the paid cloud minutes finish far faster."
+      "answer": "There is no set limit, but a free transcription runs on your own processor and takes roughly as long as the video itself. A ten-minute clip takes about ten minutes. Cloud minutes are sold as a one-off $12 pack, so one long video does not need a monthly plan."
     },
     {
       "question": "Will my video be uploaded anywhere?",
@@ -104,7 +104,7 @@
     },
     {
       "question": "Can I transcribe a video from a link?",
-      "answer": "No. This converter reads a file you upload, not a URL. Save the TikTok video to your device first; the guide on how to get a transcript walks through the three ways to get the file."
+      "answer": "No. Save the TikTok video to your device first; the guide on how to get a transcript walks through the three ways to get the file."
     }
   ],
   "schema": {
@@ -130,7 +130,7 @@
             "name": "How long can my video be?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "There is no set limit, but a free transcription runs on your own processor and takes roughly as long as the video itself. For long files, the paid cloud minutes finish far faster."
+              "text": "There is no set limit, but a free transcription runs on your own processor and takes roughly as long as the video itself. Cloud minutes are sold as a one-off $12 pack, so one long video does not need a monthly plan."
             }
           },
           {
@@ -146,7 +146,7 @@
             "name": "Can I transcribe a video from a link?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. This converter reads a file you upload, not a URL."
+              "text": "No. Save the TikTok video to your device first, then drop the file into the tool."
             }
           }
         ]

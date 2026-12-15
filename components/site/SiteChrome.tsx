@@ -105,7 +105,8 @@ export function SiteChrome({ config, path, children }: SiteChromeProps) {
   return (
     <>
       <SiteHeader config={config} path={path} />
-      {children}
+      {/* The skip link points at #main; this wrapper gives every chrome page the target. */}
+      <main id="main">{children}</main>
       <SiteFooter config={config} />
     </>
   );

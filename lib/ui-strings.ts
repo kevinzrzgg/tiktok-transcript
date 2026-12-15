@@ -83,7 +83,7 @@ const primary = {
   pricingPaused: "Paid plans are not open for purchase right now. The free tool on this site keeps working.",
   planComingSoon: "Coming soon",
   planChoose: "Choose",
-  planChoosePack: "Buy 120 minutes",
+  planChoosePack: "Buy 120 cloud minutes",
   planFree: "Start free",
   planPopular: "Most popular",
   planMonthly: "Monthly",
