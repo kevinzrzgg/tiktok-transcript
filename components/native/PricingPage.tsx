@@ -28,11 +28,12 @@ export default function PricingPage() {
   // Column data: each row's note is the frozen plan copy it describes; the
   // prices here are the ones checkout charges (the $1.29 first month is the
   // contract's pro-intro offer for new customers).
-  const columns: { title: string; buy: string; popular?: boolean; rows: PlanSizeRow[] }[] = [
+  const columns: { title: string; buy: string; popular?: boolean; variant?: "period"; rows: PlanSizeRow[] }[] = [
     {
       title: "Pro",
       buy: `${ui.planChoose} Pro`,
       popular: true,
+      variant: "period",
       rows: [
         {
           tier: "pro",
@@ -47,17 +48,20 @@ export default function PricingPage() {
         {
           tier: "pro-annual",
           benefit: "The same cloud speed as monthly Pro, with one checkout a year instead of a monthly bill.",
-          label: ui.planYearly,
+          label: "Annual",
           minutes: minutes(120),
           price: "$7.50 a month, billed $90 a year",
           perMinute: perMinute("$0.0625"),
           note: bodyFor("Pro yearly — best value"),
+          save: "Save ~17%",
+          ctaPrice: "$90 a year",
         },
       ],
     },
     {
       title: "Studio",
       buy: `${ui.planChoose} Studio`,
+      variant: "period",
       rows: [
         {
           tier: "studio",
@@ -71,11 +75,13 @@ export default function PricingPage() {
         {
           tier: "studio-annual",
           benefit: "All of Studio's headroom with one checkout a year — no monthly bill to think about.",
-          label: ui.planYearly,
+          label: "Annual",
           minutes: minutes(480),
           price: "$20 a month, billed $240 a year",
           perMinute: perMinute("$0.042"),
           note: bodyFor("Studio yearly"),
+          save: "Save ~17%",
+          ctaPrice: "$240 a year",
         },
       ],
     },
@@ -120,7 +126,7 @@ export default function PricingPage() {
                 <article className={"plan-card" + (c.popular ? " plan-card-popular" : "")} key={c.title} data-plan={c.title} data-shipsite-paywall="" data-shipsite-moment="page" data-shipsite-reason="choose-plan">
                   {c.popular ? <p className="plan-popular">{ui.planPopular}</p> : null}
                   <h3>{c.title}</h3>
-                  <PlanSizes rows={c.rows} buyLabel={c.buy} groupLabel={`${c.title} sizes`} name={`plan-size-${c.title}`.replace(/\s+/g, "-").toLowerCase()} />
+                  <PlanSizes rows={c.rows} buyLabel={c.buy} variant={c.variant} groupLabel={`${c.title} sizes`} name={`plan-size-${c.title}`.replace(/\s+/g, "-").toLowerCase()} />
                 </article>
               ))
             : columns.map((c) => (

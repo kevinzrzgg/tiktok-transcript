@@ -10,7 +10,8 @@
 //     one secondary line (the free workaround).
 //   - WaitCompare (the wait moment): directly under the progress indicator from the start of the wait, the free path's
 //     estimate beside the paid path's typical time. Soft by default (owner, 2026-12-07: 「等待的过程中可以加付费墙，接受
-//     做弱一点，然后出结果后的付费墙做强一点」): one light line with the comparison and a text link, dismissible, shown on
+//     做弱一点，然后出结果后的付费墙做强一点」): one light comparison line with the standard filled checkout button under it
+//     (owner, 2026-12-15, orq_rdl8ix1x7h: the text link was not noticeable — "要加按钮"), dismissible, shown on
 //     the first free run too; `strong` makes it the full card. The strong card belongs after the result (OfferCard).
 //     It renders nothing while either number is unknown, or when the paid path is not faster.
 //   - LimitCard (the limit moment): inside or right under the control that met the free plan's allowance, the free
@@ -306,15 +307,18 @@ export function WaitCompare({ offer: source, title, freeSeconds, paidSeconds, fr
   const paid = paidSeconds as number;
   const say = formatSeconds ?? ((seconds: number) => formatWait(seconds, lang));
   if (!strong) {
-    // The light line: the pain and the comparison in one row, a text link to the same checkout, never over the tool.
+    // The light card: the pain and the comparison in one line, the standard filled checkout button under it
+    // (same button the strong cards use), dismissible, never over the tool.
     const hide = () => setHidden(true);
     return (
-      <p id={titleId} {...cardMarks("wait", offer, marks)} style={look.line}>
-        <span>{title} · {freeLabel} {say(free)} · {paidLabel} {say(paid)}</span>
-        <a href={offer.href} rel="nofollow" {...ctaMarks("wait", offer, marks)} style={look.link}>{offer.button}</a>
-        {offer.terms ? <span>{offer.terms}</span> : null}
-        {dismissLabel ? <button type="button" style={look.close} aria-label={dismissLabel} onClick={hide}>×</button> : null}
-      </p>
+      <div id={titleId} {...cardMarks("wait", offer, marks)} style={{ boxSizing: "border-box", width: "100%", display: "grid", gap: "8px" }}>
+        <p style={look.line}>
+          <span>{title} · {freeLabel} {say(free)} · {paidLabel} {say(paid)}</span>
+          {offer.terms ? <span>{offer.terms}</span> : null}
+          {dismissLabel ? <button type="button" style={look.close} aria-label={dismissLabel} onClick={hide}>×</button> : null}
+        </p>
+        <a href={offer.href} rel="nofollow" {...ctaMarks("wait", offer, marks)} style={look.button}>{offer.button}</a>
+      </div>
     );
   }
   return (

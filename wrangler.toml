@@ -25,10 +25,11 @@ SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_f12daeaa-d3b"
 SHIPSITE_ANALYTICS_MODE = "aggregate"
 WAFFO_STORE_ID = "STO_3zKdrwqOu0gCvxjuqqXvbR"
-# Waffo is the payment provider (owner's choice, orq_r1uskb0w3f / orq_r9rwlb3z6l:
-# "要是改不了waffo那就保留stripe" — the fallback is void because the Waffo store's
-# hosted checkout at pancake.waffo.ai opens and answers 200). The Stripe price vars
-# stay in place only as a fallback; the provider var decides, not which keys exist.
+# Stripe is the primary payment provider (owner: checkout still failed on Waffo's
+# hosted page, orq_r1nb6r8qwx, and "要是改不了waffo那就保留stripe"): the Worker routes
+# to Stripe whenever this environment's own Stripe key is bound (live key in
+# production, test key in preview). PAYMENT_PROVIDER names the fallback (Waffo,
+# store STO_3zKdrwqOu0gCvxjuqqXvbR) used only when no Stripe key is bound.
 PAYMENT_PROVIDER = "waffo"
 
 [env.preview]
@@ -56,6 +57,8 @@ SHIPSITE_PROJECT_ID = "prj_f12daeaa-d3b"
 SHIPSITE_ANALYTICS_MODE = "aggregate"
 WAFFO_STORE_ID = "STO_3zKdrwqOu0gCvxjuqqXvbR"
 PAYMENT_PROVIDER = "waffo"
+# The fallback provider's var. Stripe is primary: PAYMENT_TEST_SECRET_KEY (bound as a
+# secret on this Worker) routes checkout to Stripe with PAYMENT_TEST_STRIPE_PRICES.
 PAYMENT_TEST_STRIPE_PRICES = '{"pro":"price_1Ul3ujRw4ltPabws7RLxFqV2","pro-annual":"price_1Ul3ujRw4ltPabwsuV0kk8qL"}'
 
 [[env.preview.d1_databases]]
