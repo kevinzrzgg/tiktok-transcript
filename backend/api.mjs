@@ -118,32 +118,32 @@ async function handleAuth(request, env, url) {
     return json({ error: "google_auth_not_configured" }, 409);
   }
   if (p === "/api/auth/google/start") {
-    if (request.headers.get("Accept")?.includes("text/html")) {
-      // A state and a nonce tie the callback to this browser and to this one
-      // request; both come back on the cookie and must match.
-      const state = id();
-      const nonce = id();
-      const redirect = new URL("https://accounts.google.com/o/oauth2/v2/auth");
-      redirect.search = new URLSearchParams({
-        client_id: env.GOOGLE_CLIENT_ID,
-        redirect_uri: `${baseUrl(request, env)}/api/auth/google/callback`,
-        response_type: "code",
-        scope: "openid email profile",
-        state,
-        nonce,
-        prompt: "select_account",
-        login_hint: url.searchParams.get("hint") ?? "",
-      }).toString();
-      const next = url.searchParams.get("next") ?? url.searchParams.get("returnTo") ?? "/";
-      // A redirect built by hand: Response.redirect() hands back a Response
-      // whose headers are immutable, so the cookie could never be set and the
-      // route threw on production (2026-12-10).
-      return new Response(null, {
-        status: 302,
-        headers: { Location: redirect.toString(), "Cache-Control": "no-store", "Set-Cookie": `tt_oauth=${state}.${nonce}.${encodeURIComponent(next)}; Path=/; Max-Age=600; HttpOnly; Secure; SameSite=Lax` },
-      });
-    }
-    return json({ error: "google_auth_not_configured" }, 409);
+    // A state and a nonce tie the callback to this browser and to this one
+    // request; both come back on the cookie and must match. The redirect does
+    // not depend on Accept: any caller that reaches the sign-in route while the
+    // Google client is bound is sent to Google's consent screen — an API-style
+    // probe must never be told "not configured" when it is.
+    const state = id();
+    const nonce = id();
+    const redirect = new URL("https://accounts.google.com/o/oauth2/v2/auth");
+    redirect.search = new URLSearchParams({
+      client_id: env.GOOGLE_CLIENT_ID,
+      redirect_uri: `${baseUrl(request, env)}/api/auth/google/callback`,
+      response_type: "code",
+      scope: "openid email profile",
+      state,
+      nonce,
+      prompt: "select_account",
+      login_hint: url.searchParams.get("hint") ?? "",
+    }).toString();
+    const next = url.searchParams.get("next") ?? url.searchParams.get("returnTo") ?? "/";
+    // A redirect built by hand: Response.redirect() hands back a Response
+    // whose headers are immutable, so the cookie could never be set and the
+    // route threw on production (2026-12-10).
+    return new Response(null, {
+      status: 302,
+      headers: { Location: redirect.toString(), "Cache-Control": "no-store", "Set-Cookie": `tt_oauth=${state}.${nonce}.${encodeURIComponent(next)}; Path=/; Max-Age=600; HttpOnly; Secure; SameSite=Lax` },
+    });
   }
   // callback
   // The callback is only ever reached by a browser navigation from Google, so
@@ -301,13 +301,30 @@ async function handlePay(request, env, url) {
     const stripePrices = cfg.provider === "stripe"
       ? await ensureStripeCatalog(env, cfg, TIERS).catch(() => ({}))
       : null;
+    // The free tier's limits, and the caller's own limits from the same numbers the
+    // routes below enforce (TIERS for a purchase, the free tier otherwise) — every
+    // visitor, signed out or signed in, gets a real limits object, never null.
+    const freeLimits = { minutes: 10, max_video_minutes: 10, transcriptions_per_day: 10 };
+    const caller = await planFor(request, env);
+    const callerTier = TIERS[caller.plan];
     return json({
       plans: Object.entries(TIERS).map(([tier, t]) => ({
         id: tier, tier, name: t.name, amount: t.amount, period: t.period, minutes: t.minutes,
         max_video_minutes: t.max_video_minutes, one_time: Boolean(t.one_time),
         intro: INTRO[tier]?.amount ?? null,
       })),
-      free: { minutes: 10, max_video_minutes: 10, transcriptions_per_day: 10 },
+      free: freeLimits,
+      you: {
+        plan: caller.plan,
+        signed_in: Boolean(caller.account),
+        limits: callerTier
+          ? {
+              minutes: callerTier.minutes,
+              max_video_minutes: callerTier.max_video_minutes,
+              ...(callerTier.batch_files ? { batch_files: callerTier.batch_files } : {}),
+            }
+          : freeLimits,
+      },
       mode: cfg.mode,
       public_sales: cfg.publicSales,
       offers: Object.keys(INTRO).filter((tier) => cfg.provider === "stripe" ? Boolean(stripePrices?.[tier]) : Boolean(productIdFor(cfg, tier))).map((tier) => ({
