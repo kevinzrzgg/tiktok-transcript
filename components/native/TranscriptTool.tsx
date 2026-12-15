@@ -293,7 +293,7 @@ export default function TranscriptTool({ ui, language = "en" }: { ui: Transcript
       <div className="ss-tool-part tt-part-input">
       <form className="tt-form" onSubmit={onSubmit} noValidate>
         <div className={`tt-drop${dragging ? " is-dragging" : ""}${file ? " has-file" : ""}`} role="button" tabIndex={0} aria-label={ui.toolFilePicker} aria-describedby="tt-hint" onClick={() => inputRef.current?.click()} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); inputRef.current?.click(); } }} onDragOver={(e) => { e.preventDefault(); setDragging(true); }} onDragLeave={() => setDragging(false)} onDrop={onDrop}>
-          <input ref={inputRef} data-tool-input="source" id="tt-file" className="tt-file" type="file" accept=".mp4,.mov,.webm,.m4a,.wav,audio/*,video/mp4" onChange={onPick} tabIndex={-1} />
+          <input ref={inputRef} data-tool-input="source" id="tt-file" className="tt-file" type="file" accept=".mp4,.mov,.webm,.m4a,.wav,audio/*,video/mp4" onChange={onPick} tabIndex={-1} aria-label={ui.toolFilePicker} />
           <span className="ss-dz-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3v10" /><path d="m8 9 4 4 4-4" /><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" /></svg></span>
           <span className="tt-drop-title">{file ? formatMessage(ui.toolFileNamed, { name: file.name, size: `${(file.size / (1024 * 1024)).toFixed(file.size > 10 * 1024 * 1024 ? 0 : 1)} MB` }) : ui.toolDropTitle}</span>
           <span className="ss-drop-small" id="tt-hint">{ui.toolDropHint}. {ui.toolFormats}</span>

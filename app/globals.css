@@ -51,11 +51,11 @@
 }
 
 /* Home sections: reading text keeps one measure (70ch) across the page; a section with a table or figure gets a narrow rail beside it. */
-.ss-section-grid { display: grid; grid-template-columns: minmax(0, 70ch); gap: var(--spacing-group, 32px); }
-.ss-section-grid:has(.ss-table-wrap) { grid-template-columns: minmax(0, 70ch) minmax(0, 1fr); align-items: start; }
+.ss-section-grid { display: grid; grid-template-columns: minmax(0, 700px); gap: var(--spacing-group, 32px); }
+.ss-section-grid:has(.ss-table-wrap) { grid-template-columns: minmax(0, 700px) minmax(0, 1fr); align-items: start; }
 @media (max-width: 900px) {
   .ss-section-grid:has(.ss-table-wrap) { grid-template-columns: minmax(0, 1fr); }
 }
 
-.manage-note { margin: 12px 0 0; font-size: 15px; }
+.manage-note { margin: 12px 0 0; font-size: 15px; max-width: 650px; }
 .manage-note a { font-weight: 600; text-decoration: underline; }
