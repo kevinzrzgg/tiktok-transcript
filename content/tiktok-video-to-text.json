@@ -23,7 +23,7 @@
     {
       "id": "save-then-transcribe",
       "title": "Save the video, then transcribe it",
-      "body": "TikTok does not hand this page a link it can open. Save the video in the TikTok app, then transcribe it here from that file. The steps are the same every time: save, choose the file, start the free run, read the lines, then copy or export. A link paste is not a path this tool offers, and it does not pretend to download the video for you."
+      "body": "TikTok does not hand this page a link it can open. Save the video in the TikTok app, then transcribe it here from that file. The steps are the same every time: save, choose the file, start the free run, read the lines, then copy or export. A link paste is not a path this tool offers, and it does not pretend to download the video for you. If what you want is the spoken script alone — the words a creator says, ready to reuse — the [TikTok script extractor](/tiktok-script-extractor/) runs the same speech engine preset for exactly that job."
     },
     {
       "id": "tool",

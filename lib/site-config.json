@@ -350,6 +350,17 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-13"
+    },
+    {
+      "path": "/tiktok-script-extractor/",
+      "contentKey": "tiktok-script-extractor",
+      "role": "tool_variant",
+      "title": "TikTok Script Extractor — From a Saved Video File",
+      "description": "Extract the spoken script from a saved TikTok video file — MP4, MOV, WEBM, M4A or WAV. Timestamped, searchable text. Free, no sign-up, runs on your device.",
+      "index": true,
+      "navLabel": "Script Extractor",
+      "lastModified": "2026-12-16",
+      "canonical": "/tiktok-script-extractor/"
     }
   ],
   "nav": [
@@ -1267,6 +1278,10 @@
         {
           "label": "Video to text",
           "href": "/tiktok-video-to-text/"
+        },
+        {
+          "label": "Script Extractor",
+          "href": "/tiktok-script-extractor/"
         },
         {
           "label": "Pricing",

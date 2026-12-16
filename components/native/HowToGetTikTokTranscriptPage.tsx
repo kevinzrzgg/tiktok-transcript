@@ -22,7 +22,7 @@ function GuideCtas({ ctas }: { ctas?: { label: string; href: string; primary?: b
 }
 
 // Neighbours the reader needs next: labels come from the routes' own nav copy.
-const related = ["/", "/tiktok-video-to-text/", "/methodology/"]
+const related = ["/", "/tiktok-script-extractor/", "/tiktok-video-to-text/", "/methodology/"]
   .map((href) => ({ href, route: config.routes.find((r) => r.path === href) }))
   .filter((r) => r.route);
 

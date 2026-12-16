@@ -12,7 +12,7 @@ const ui = uiStringsFor("en");
 const fill = (t: string, values: Record<string, string>) => t.replace(/\{(\w+)\}/g, (_, k: string) => values[k] ?? "");
 
 // Neighbours the reader needs next: labels come from the routes' own nav copy.
-const related = ["/", "/how-to-get-tiktok-transcript/", "/pricing/", "/methodology/"]
+const related = ["/", "/tiktok-script-extractor/", "/how-to-get-tiktok-transcript/", "/pricing/", "/methodology/"]
   .map((href) => ({ href, route: config.routes.find((r) => r.path === href) }))
   .filter((r) => r.route);
 
