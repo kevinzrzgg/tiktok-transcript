@@ -149,6 +149,10 @@
 .plan-period-pill:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
 .plan-period-detail { display: flex; flex-direction: column; gap: 6px; }
 .plan-period-detail p { margin: 0; }
+/* A16: the period row that is not chosen still shows its minutes, total price
+   and per-minute price (compact line; clicking it switches the toggle). */
+.plan-period-alt { display: block; margin: 0; font-size: 0.8125rem; cursor: pointer; }
+.plan-period-alt:hover { color: var(--text); }
 .plan-price-line { display: flex; align-items: baseline; gap: 8px; }
 .plan-price-main { font-size: 1.75rem; font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; color: var(--text); }
 .plan-price-save { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.02em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; background: var(--accent); color: var(--on-accent); }
