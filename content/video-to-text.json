@@ -130,7 +130,7 @@
     {
       "id": "extract-full-script",
       "title": "Extract the full script, not just captions",
-      "body": "Captions on TikTok are optional, auto-generated and often paraphrased, so they are a poor stand-in for what was actually said. This page works as a free TikTok script extractor instead: save the video to your device first (in the TikTok app, tap **Share**, then **Save video**), then drop the file in the tool above. The extractor reads the audio track itself and pulls out the complete spoken script as timestamped text — no public link and no reliance on existing captions, so a private video you saved earlier works too. Copy the script in one click for scripts, repurposing or an AI tool, or download it as TXT, SRT or VTT. [Back to the tool](/tiktok-video-to-text/#tool).",
+      "body": "Captions on TikTok are optional, auto-generated and often paraphrased, so they are a poor stand-in for what was actually said. This page works as a free [TikTok script extractor](/tiktok-script-extractor/) instead: save the video to your device first (in the TikTok app, tap **Share**, then **Save video**), then drop the file in the tool above. The extractor reads the audio track itself and pulls out the complete spoken script as timestamped text — no public link and no reliance on existing captions, so a private video you saved earlier works too. Copy the script in one click for scripts, repurposing or an AI tool, or download it as TXT, SRT or VTT. [Back to the tool](/tiktok-video-to-text/#tool).",
       "table": {
         "caption": "Captions vs the extracted script",
         "columns": ["", "TikTok captions", "The extracted script"],

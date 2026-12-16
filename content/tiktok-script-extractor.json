@@ -1,0 +1,76 @@
+{
+  "title": "TikTok Script Extractor — From a Saved Video File",
+  "description": "Extract the spoken script from a saved TikTok video file — MP4, MOV, WEBM, M4A or WAV. Timestamped, searchable text. Free, no sign-up, runs on your device.",
+  "h1": "TikTok Script Extractor",
+  "heroText": "You saved a TikTok video to your device — now get the words out of it. Drop the file in below (MP4, MOV, WEBM, M4A or WAV) and the extractor pulls out the complete spoken script as timestamped text. No public link is needed, so it works even when the original link is dead or the video is private.",
+  "ctas": [
+    {
+      "label": "Extract my script",
+      "href": "/tiktok-script-extractor/#tool",
+      "primary": true
+    },
+    {
+      "label": "Not sure how to save the video first?",
+      "href": "/how-to-get-tiktok-transcript/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "save-once",
+      "title": "Save the video once, then the file does the rest",
+      "body": "Paste-a-link tools have to fetch the video from TikTok every time, which only works while the video is public and the link still resolves. This extractor works the other way around: save the video from TikTok once (Share, then Save video in the app), and everything after that happens on the file itself. That one step is exactly why a private video you saved earlier, or a clip whose link has since died, still produces a full script — the file on your device is all the tool ever reads. If you are stuck on the saving part, the guide to getting a TikTok transcript walks through the ways to get the clip onto your phone or computer."
+    },
+    {
+      "id": "what-comes-out",
+      "title": "What comes out of the extractor",
+      "body": "One file in, one script out. Here is what a real result looks like — this is from a saved clip about writing hooks:",
+      "items": [
+        {
+          "title": "Timestamped, searchable text",
+          "body": "Every spoken line lands with its timestamp, so \"00:00 If your videos die after three seconds, this is the fix — 00:04 The hook is a line, not a frame — 00:09 Say the payoff early, then earn it back\" is the shape of what you get. A search box above the script finds any phrase and jumps you to the moment it was said."
+        },
+        {
+          "title": "Copy or download it",
+          "body": "Copy the whole script to your clipboard, or download it as TXT for plain text, or SRT and VTT if you need timed files for an editor or a player."
+        },
+        {
+          "title": "One tap to your AI",
+          "body": "A copy-to-ChatGPT button hands the full script to a fresh chat, so you can go straight to rewriting the hooks, mapping the structure or picking the wording apart without copy-paste gymnastics."
+        }
+      ]
+    },
+    {
+      "id": "private-and-free",
+      "title": "Free, no sign-up, nothing leaves your device",
+      "body": "The transcription runs in your browser with on-device speech-to-text. Your video is never uploaded anywhere, and neither is the script until you copy or download it yourself. There is no account to make, no email to give, and no count ticking down — the extractor costs the site nothing to run on your device, so it stays free to use as often as you like."
+    },
+    {
+      "id": "the-wait",
+      "title": "An honest wait, with the estimate on screen",
+      "body": "Your own processor does the transcription, so expect the wait to be roughly as long as the video took to speak — we will not pretend the free lane is fast. What you get instead is a progress bar with an estimated time remaining, and a page that stays usable while it runs: keep reading, open another tab, queue up the next file. The free tier promises a finish, not a speed."
+    },
+    {
+      "id": "get-your-script",
+      "title": "Extract your script now",
+      "body": "The tool at the top of this page is preset for exactly this job: drop in the video you saved, watch the estimate, and read the script as it appears. If what you need is any saved video turned into text — not a creator's spoken script specifically — the [video-to-text converter](/tiktok-video-to-text/) is the general version of this same tool. [Extract your script](/tiktok-script-extractor/#tool)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What can I actually do with the extracted script?",
+      "answer": "Three things it is built for. Break down a video's structure — hook, beats, payoff — line by line with the timestamps as your map. Quote a creator's exact words with a timestamp to point at. Or repurpose the script into your own posts, carousel text or newsletter, and hand it to an AI with the copy button when you want a rewrite or an analysis."
+    },
+    {
+      "question": "Does a music bed or a heavy accent ruin the result?",
+      "answer": "It makes it rougher, not useless. On-device transcription trades some accuracy for privacy and zero cost, so fast speech, strong accents and loud background music come out with more errors than a studio service would leave. If you need cleaner text on hard audio, the paid plans run a stronger cloud model."
+    },
+    {
+      "question": "Will the TikTok watermark on the video cause problems?",
+      "answer": "None. The extractor reads the video's audio track, and the watermark is picture, not sound — a saved file with any overlay extracts exactly the same as a clean one."
+    },
+    {
+      "question": "Does this work on a phone?",
+      "answer": "Yes. The extractor runs in the phone's browser the same as on a computer, and the on-device transcription is built to work on phones, so you can go from the TikTok app to the saved file to the script without ever touching a desktop."
+    }
+  ]
+}

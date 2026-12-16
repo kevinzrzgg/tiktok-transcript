@@ -1,9 +1,10 @@
-// backend/stripe.mjs — Stripe, the owner's payment platform (P33), restored per the
-// owner's fallback (2026-12-14, orq_r9rwlb3z6l): the Waffo store cannot be launched
-// yet, so checkout runs on Stripe again and only PAYMENT_PROVIDER="waffo" selects
-// Waffo. Keys come from the environment (PAYMENT_SECRET_KEY live on production,
-// PAYMENT_TEST_SECRET_KEY on the preview), never from code. Tiers the pricing
-// contract repriced (Studio, Studio yearly, the minutes pack) have no Stripe price
+// backend/stripe.mjs — Stripe path, kept as the explicit fallback. The platform's
+// selected integration is Waffo: paymentConfig() selects Waffo whenever its
+// credentials for this environment are present (or PAYMENT_PROVIDER="waffo"), so the
+// checkout opens Waffo's hosted checkout. This file runs only when
+// PAYMENT_PROVIDER="stripe" or Waffo credentials are absent. Keys come from the
+// environment, never from code. Tiers the pricing contract repriced (Studio, Studio
+// yearly, the minutes pack) have no Stripe price
 // yet, so ensureStripeCatalog finds or creates them — tagged with this site's
 // shipsite_project_id / shipsite_tier_id — and caches the ids in D1 (pay_catalog),
 // so a checkout never pays for catalog lookups twice. A price is never edited: a

@@ -42,7 +42,7 @@
       "items": [
         {
           "title": "The creator never added captions",
-          "body": "Captions are optional on TikTok. Plenty of videos ship with none, and the app shows nothing to copy. Transcribing the audio file directly is the only way to get text from them."
+          "body": "Captions are optional on TikTok. Plenty of videos ship with none, and the app shows nothing to copy. Transcribing the audio file directly is the only way to get text from them. The [script extractor](/tiktok-script-extractor/) page walks through that path when what you want is the full spoken script, not a caption fix."
         },
         {
           "title": "The automatic captions misheard",

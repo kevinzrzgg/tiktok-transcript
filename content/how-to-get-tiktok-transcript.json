@@ -41,7 +41,7 @@
     {
       "id": "why-upload",
       "title": "Why upload instead of pasting a link",
-      "body": "Link-based transcript tools ask you to tap Share in the TikTok app, choose Copy link (sometimes shown as a short link), and paste it into their site. Their servers then fetch the video from TikTok's servers — which only works for public videos, and which is exactly what TikTok's terms restrict third parties from doing. The upload route here is different: it works from your own saved copy of the video, so there is nothing to fetch and nothing to get blocked. If your starting point is a local file, the [TikTok video to text](/tiktok-video-to-text/) page walks through that flow directly."
+      "body": "Link-based transcript tools ask you to tap Share in the TikTok app, choose Copy link (sometimes shown as a short link), and paste it into their site. Their servers then fetch the video from TikTok's servers — which only works for public videos, and which is exactly what TikTok's terms restrict third parties from doing. The upload route here is different: it works from your own saved copy of the video, so there is nothing to fetch and nothing to get blocked. If your starting point is a local file, the [TikTok video to text](/tiktok-video-to-text/) page walks through that flow directly. And when the deliverable is the spoken script itself rather than a full transcript, the [TikTok script extractor](/tiktok-script-extractor/) pulls it out of a saved file in one run."
     },
     {
       "id": "no-captions",
