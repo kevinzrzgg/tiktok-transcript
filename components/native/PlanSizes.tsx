@@ -61,6 +61,7 @@ export default function PlanSizes({
                   <input
                     type="radio"
                     name={name}
+                    id={`${name}-${r.tier}`}
                     value={r.tier}
                     checked={selected === r.tier}
                     onChange={() => setSelected(r.tier)}
@@ -94,6 +95,19 @@ export default function PlanSizes({
               <p className="plan-size-specs">
                 <strong>{chosen.label}</strong> · {chosen.minutes} · {chosen.perMinute}
               </p>
+              {rows.length > 1
+                ? rows
+                    .filter((r) => r.tier !== selected)
+                    .map((r) => (
+                      <label
+                        key={r.tier}
+                        className="plan-size-specs plan-period-alt"
+                        htmlFor={`${name}-${r.tier}`}
+                      >
+                        <strong>{r.label}</strong> · {r.minutes} · {r.price} · {r.perMinute}
+                      </label>
+                    ))
+                : null}
               {chosen.note ? <p className="plan-size-note">{chosen.note}</p> : null}
             </div>
           ) : null}
