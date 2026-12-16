@@ -237,24 +237,32 @@ const TIER_BY_NAME = {
 
 function paymentConfig(env) {
   const prod = env.SHIPSITE_ENVIRONMENT === "production";
+  const merchantId = prod ? env.PAYMENT_MERCHANT_ID : env.PAYMENT_TEST_MERCHANT_ID;
+  const privateKey = prod ? env.PAYMENT_PRIVATE_KEY : env.PAYMENT_TEST_PRIVATE_KEY;
+  const stripeKey = prod ? env.PAYMENT_SECRET_KEY : env.PAYMENT_TEST_SECRET_KEY;
   return {
     mode: prod ? "live" : "test",
-    // Stripe is the primary provider (owner: keep Stripe if Waffo won't work): it runs
-    // whenever THIS environment's own Stripe key is bound — production checks the live
-    // key, preview the test key, so neither ever charges with the other's keys. Only
-    // when Stripe is unconfigured does PAYMENT_PROVIDER's fallback (Waffo) take over.
-    provider: (prod ? env.PAYMENT_SECRET_KEY : env.PAYMENT_TEST_SECRET_KEY)
+    // The checkout must open the platform-selected integration's hosted checkout.
+    // Waffo (this site's selected payment integration) is primary: it runs whenever
+    // PAYMENT_PROVIDER is "waffo" or unset and this environment's own Waffo
+    // credentials are bound — production checks the live pair, preview the test pair,
+    // so neither ever charges with the other's keys. Stripe runs only as the explicit
+    // fallback: PAYMENT_PROVIDER="stripe", or Waffo credentials absent while a Stripe
+    // key exists. The Stripe code path below stays intact for that case.
+    provider: (env.PAYMENT_PROVIDER ?? "waffo") === "stripe"
       ? "stripe"
-      : (env.PAYMENT_PROVIDER ?? "waffo") === "stripe"
-        ? "stripe"
-        : "waffo",
-    merchantId: prod ? env.PAYMENT_MERCHANT_ID : env.PAYMENT_TEST_MERCHANT_ID,
-    privateKey: prod ? env.PAYMENT_PRIVATE_KEY : env.PAYMENT_TEST_PRIVATE_KEY,
+      : (merchantId && privateKey)
+        ? "waffo"
+        : stripeKey
+          ? "stripe"
+          : "waffo",
+    merchantId,
+    privateKey,
     storeId: env.WAFFO_STORE_ID ?? null,
     prices: safeParse(prod ? env.PAYMENT_PRICES : env.PAYMENT_TEST_PRICES) ?? {},
     // Stripe side: the live key on production, the test key on preview, each
     // environment's pinned price ids, and the webhook's signing secret.
-    stripeKey: prod ? env.PAYMENT_SECRET_KEY : env.PAYMENT_TEST_SECRET_KEY,
+    stripeKey,
     stripePrices: safeParse(prod ? env.PAYMENT_STRIPE_PRICES : env.PAYMENT_TEST_STRIPE_PRICES) ?? {},
     stripeWebhookSecret: env.PAYMENT_WEBHOOK_SECRET ?? null,
     project: env.SHIPSITE_PROJECT_ID ?? null,
