@@ -6,7 +6,9 @@ const SID = /^[a-f0-9]{16}$/;
 const RATE_WINDOW_MS = 10 * 60 * 1000;
 const RATE_MAX = 240;
 // Only the Worker's own code writes these (owner-accounts.md): a payment the page reported is no payment.
-const WORKER_ONLY = new Set(["purchase", "refund", "checkout_started", "checkout_completed"]);
+// trial_task is the server-only production measurement (backend/trial-task.mjs):
+// a browser posting that name is rejected here — 400 bad_event, never stored.
+const WORKER_ONLY = new Set(["purchase", "refund", "checkout_started", "checkout_completed", "trial_task"]);
 
 function hex(n) {
   let out = "";

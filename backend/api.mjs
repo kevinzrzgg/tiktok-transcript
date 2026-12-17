@@ -1,5 +1,7 @@
 // The site's own API routes, imported by worker.mjs. Every route answers
 import { handleEvents, handleResultsCount } from "./events.mjs";
+// The server-only production measurement: one trial_task row per logical job.
+import { settleTrialTask } from "./trial-task.mjs";
 // Stripe — the owner's fallback payment provider (the Waffo store is not approved for
 // production payments, so the owner kept Stripe: orq_r9rwlb3z6l).
 import { handleStripeCheckout, handleStripeWebhook, handleStripePortal, ensureStripeCatalog, stripeStatus } from "./stripe.mjs";
@@ -679,10 +681,13 @@ async function cloudAllowance(env, account) {
   return { grant: subSeconds + packSeconds, remaining: subRemaining + packRemaining, usedRolling };
 }
 
-async function handleTranscribe(request, env, url) {
+// Exported for the settlement tests (scripts run it directly); production reaches it through handleApi.
+export async function handleTranscribe(request, env, url) {
   if (!env.OPENAI_API_KEY) return json({ error: "openai_not_connected", message: "Cloud transcription is not connected yet." }, 503);
   const account = await currentAccount(request, env);
   if (!account) return json({ error: "sign_in_required" }, 401);
+  // The measurement excludes the owner's probes, QA visits and tests: such a request is never a job.
+  const measured = !request.headers.has("x-shipsite-probe") && !request.headers.has("x-shipsite-qa-visit");
   const m = url.pathname.match(/^\/api\/transcribe\/([^/]+)$/);
   if (request.method === "GET" && m) {
     const job = await env.DB.prepare("SELECT id, status, seconds, error, result, created_at FROM jobs WHERE id = ? AND account_id = ?").bind(m[1], account.id).first();
@@ -693,6 +698,23 @@ async function handleTranscribe(request, env, url) {
   // Paid only: the allowance decides, so a free-tier session never consumes anything.
   const allowance = await cloudAllowance(env, account);
   if (allowance.grant === 0 || allowance.remaining <= 0) {
+    // Settlement: the entitlement decided this job, no provider call was made (cost is exactly zero).
+    // The stable job id keeps an Idempotency-Key replay on the same shipsite_events row (INSERT OR IGNORE);
+    // access comes from the entitlement the Worker just enforced — grant > 0 (subscription or pack) is paid.
+    if (measured) {
+      const idemHeader = request.headers.get("Idempotency-Key");
+      const stableJobId = idemHeader ? `${account.id}:${idemHeader}` : `q_${id()}`;
+      await settleTrialTask(env, {
+        projectId: env.SHIPSITE_PROJECT_ID,
+        stableJobId,
+        accountId: allowance.grant === 0 ? account.id : null,
+        access: allowance.grant > 0 ? "paid" : "free",
+        outcome: "error",
+        reason: "quota_exceeded",
+        costMicros: 0,
+        hitReachedFreeLimit: allowance.grant === 0,
+      });
+    }
     return json({ error: "quota_exceeded", upgrade: "/pricing/", minutes_remaining: 0 }, 402);
   }
   // Burst limit: at most 6 cloud jobs per account per rolling minute.
@@ -725,6 +747,19 @@ async function handleTranscribe(request, env, url) {
   if (!res.ok || !out?.text) {
     const errCode = out?.error?.message ?? `whisper_failed_${res.status}`;
     await env.DB.prepare("UPDATE jobs SET status = 'failed', error = ? WHERE id = ?").bind(errCode, jobId).run();
+    // Settlement: the job ran but delivered nothing usable. What a failed provider call actually
+    // billed is unknown, so cost_micros stays null (never invented); the entitlement reserved was
+    // paid (grant > 0 was enforced above, packs included).
+    if (measured) {
+      await settleTrialTask(env, {
+        projectId: env.SHIPSITE_PROJECT_ID,
+        stableJobId: jobId,
+        access: "paid",
+        outcome: "error",
+        reason: String(errCode).slice(0, 200),
+        costMicros: null,
+      });
+    }
     return json({ error: "transcription_failed", job_id: jobId }, 502);
   }
   const duration = Number(out.duration ?? 0);
@@ -734,6 +769,20 @@ async function handleTranscribe(request, env, url) {
     segments: (out.segments ?? []).map((s) => ({ start: fmtStamp(s.start), end: fmtStamp(s.end), text: s.text ?? "" })),
   };
   await env.DB.prepare("UPDATE jobs SET status = 'complete', seconds = ?, result = ? WHERE id = ?").bind(duration || null, JSON.stringify(transcript), jobId).run();
+  // Settlement: usable delivery. cost_micros is the actual provider cost in USD millionths:
+  // whisper-1 bills $0.006 per minute = 100 micros a second, taken from the duration the provider
+  // returned. The provider call is made once (no retry loop in this path), so the total is one call.
+  if (measured) {
+    await settleTrialTask(env, {
+      projectId: env.SHIPSITE_PROJECT_ID,
+      stableJobId: jobId,
+      access: "paid",
+      outcome: "ok",
+      reason: null,
+      costMicros: duration > 0 ? Math.round(duration * 100) : null,
+      seconds: duration > 0 ? duration : null,
+    });
+  }
   const refreshed = await cloudAllowance(env, account);
   return json({
     job_id: jobId, status: "complete", seconds: duration || null,
