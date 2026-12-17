@@ -18,7 +18,7 @@
     {
       "id": "save-once",
       "title": "Save the video once, then the file does the rest",
-      "body": "Everything runs on the file you saved, not on a link. Save the video from TikTok once — Share, then Save video in the app — and it lands in your phone's gallery or your computer's downloads as a normal video file. From that moment the file is all the extractor works with: pick the local file, and the transcription on your device turns the speech inside it into timestamped script text you can search, copy and download as TXT, SRT or VTT. If you are stuck on the saving part, the [guide to getting a TikTok transcript](/how-to-get-tiktok-transcript/) walks through the ways to get the clip onto your phone or computer."
+      "body": "Everything runs on the file you saved, not on a link. Save the video from TikTok once — Share, then Save video in the app, the same taps [TikTok's own guide to saving videos](https://support.tiktok.com/en/using-tiktok/using-tiktok/saving-videos) walks through — and it lands in your phone's gallery or your computer's downloads as a normal video file. From that moment the file is all the extractor works with: pick the local file, and the transcription on your device turns the speech inside it into timestamped script text you can search, copy and download as TXT, SRT or VTT. If you are stuck on the saving part, the [guide to getting a TikTok transcript](/how-to-get-tiktok-transcript/) walks through the ways to get the clip onto your phone or computer."
     },
     {
       "id": "what-comes-out",
@@ -62,7 +62,7 @@
     },
     {
       "question": "Does a music bed or a heavy accent ruin the result?",
-      "answer": "It makes it rougher, not useless. On-device transcription trades some accuracy for privacy and zero cost, so fast speech, strong accents and loud background music come out with more errors than a studio service would leave. If you need cleaner text on hard audio, the paid plans run a stronger cloud model."
+      "answer": "It makes it rougher, not useless. On-device transcription trades some accuracy for privacy and zero cost, so fast speech, strong accents and loud background music come out with more errors than a studio service would leave. If you need cleaner text on hard audio, the paid plans run a stronger cloud model like [OpenAI Whisper](https://github.com/openai/whisper)."
     },
     {
       "question": "Will the TikTok watermark on the video cause problems?",
