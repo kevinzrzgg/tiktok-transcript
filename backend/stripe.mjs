@@ -1,8 +1,7 @@
-// backend/stripe.mjs — Stripe path, the primary provider. paymentConfig() selects
-// Stripe whenever this environment's own Stripe key is bound (PAYMENT_SECRET_KEY on
-// production, PAYMENT_TEST_SECRET_KEY on preview), so the checkout opens Stripe's
-// hosted checkout. The Waffo path in api.mjs stays intact as the fallback when no
-// Stripe key exists in the environment. Keys come from the
+// backend/stripe.mjs — Stripe path, the fallback provider. paymentConfig() selects
+// Stripe only when this environment has no bound Waffo merchantId+privateKey, so the
+// checkout still opens a hosted page before Waffo is connected. Waffo is primary
+// whenever its keys are bound; its path lives in api.mjs. Keys come from the
 // environment, never from code. Tiers the pricing contract repriced (Studio, Studio
 // yearly, the minutes pack) have no Stripe price
 // yet, so ensureStripeCatalog finds or creates them — tagged with this site's

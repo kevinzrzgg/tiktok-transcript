@@ -2,8 +2,9 @@
 import { handleEvents, handleResultsCount } from "./events.mjs";
 // The server-only production measurement: one trial_task row per logical job.
 import { settleTrialTask } from "./trial-task.mjs";
-// Stripe — the primary payment provider when this environment's Stripe key is bound
-// (the owner kept Stripe because Waffo's hosted checkout would not open: orq_r9rwlb3z6l).
+// Stripe — the fallback payment provider, used only when this environment has no
+// bound Waffo merchantId+privateKey (Waffo is the platform-selected integration and
+// runs whenever its keys are bound).
 import { handleStripeCheckout, handleStripeWebhook, handleStripePortal, ensureStripeCatalog, stripeStatus } from "./stripe.mjs";
 import { WaffoPancake, verifyWebhook } from "@waffo/pancake-ts";
 // honestly when the owner has not connected its service yet.
@@ -244,14 +245,14 @@ function paymentConfig(env) {
   const stripeKey = prod ? env.PAYMENT_SECRET_KEY : env.PAYMENT_TEST_SECRET_KEY;
   return {
     mode: prod ? "live" : "test",
-    // Stripe is primary: it runs whenever this environment's own Stripe key is
-    // bound — the live key (PAYMENT_SECRET_KEY) on production, the test key
-    // (PAYMENT_TEST_SECRET_KEY) on preview — so neither environment ever charges
-    // with the other's keys. Waffo is the fallback only when no Stripe key exists
-    // in the environment: Waffo's hosted checkout repeatedly failed to open, and
-    // the owner said to keep Stripe in that case ("要是改不了waffo那就保留stripe").
-    // The Waffo code path below stays intact for that fallback.
-    provider: stripeKey ? "stripe" : "waffo",
+    // Waffo is authoritative: the platform-selected integration runs whenever this
+    // environment's own Waffo merchantId and privateKey are bound — the live pair
+    // (PAYMENT_MERCHANT_ID / PAYMENT_PRIVATE_KEY) on production, the test pair
+    // (PAYMENT_TEST_MERCHANT_ID / PAYMENT_TEST_PRIVATE_KEY) on preview — so the
+    // checkout opens Waffo's hosted checkout and /api/pay/status and the contract's
+    // provider "waffo" agree. Stripe is only the fallback when no Waffo keys exist
+    // in the environment, keeping checkout working before the owner connects Waffo.
+    provider: merchantId && privateKey ? "waffo" : "stripe",
     merchantId,
     privateKey,
     storeId: env.WAFFO_STORE_ID ?? null,
@@ -393,7 +394,7 @@ async function handlePay(request, env, url) {
       if (wantsHtml) return friendlyPage(request, env, "Plan not found", "That plan is not on the menu. Pick a plan on the pricing page.", "/pricing/");
       return json({ error: "plan_not_for_sale", plan: rawTier }, 402);
     }
-    // Stripe (the primary provider) runs its own hosted checkout: 303 to the
+    // Stripe (the fallback provider) runs its own hosted checkout: 303 to the
     // session's hosted page, or the friendly page when billing is not connected.
     if (cfg.provider === "stripe") {
       return handleStripeCheckout(request, env, url, {
