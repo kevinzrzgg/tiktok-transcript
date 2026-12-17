@@ -88,9 +88,10 @@ SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_f12daeaa-d3b"
 SHIPSITE_ANALYTICS_MODE = "aggregate"
 WAFFO_STORE_ID = "STO_3zKdrwqOu0gCvxjuqqXvbR"
-# Stripe is primary on production: PAYMENT_SECRET_KEY (bound as a secret on this
-# Worker) serves Stripe's hosted checkout with these live price ids. Waffo runs
-# only as the fallback when no Stripe key exists in this environment.
+# Waffo is primary on production: PAYMENT_MERCHANT_ID + PAYMENT_PRIVATE_KEY (bound
+# as secrets on this Worker) serve Waffo's hosted checkout with these product ids.
+# Stripe runs only as the fallback when a Stripe secret is bound AND no Waffo keys
+# exist in this environment (backend/api.mjs paymentConfig()).
 PAYMENT_STRIPE_PRICES = '{"pro":"price_1Ul3ulRw4ltPabwsF5NrmIrK","pro-annual":"price_1Ul3umRw4ltPabws2soHeEgY"}'
 
 [[env.production.d1_databases]]
