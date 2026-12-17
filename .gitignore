@@ -7,3 +7,4 @@ shots/
 public/rt/
 public/__shipsite/
 *.tsbuildinfo
+.dev.vars
