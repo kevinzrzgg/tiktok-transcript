@@ -25,13 +25,10 @@ SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_f12daeaa-d3b"
 SHIPSITE_ANALYTICS_MODE = "aggregate"
 WAFFO_STORE_ID = "STO_3zKdrwqOu0gCvxjuqqXvbR"
-# The platform-selected payment integration is Waffo (store
-# STO_3zKdrwqOu0gCvxjuqqXvbR): checkout must open the selected integration's
-# hosted checkout, so PAYMENT_PROVIDER stays "waffo" and the Worker routes to
-# Waffo whenever this environment's own Waffo credentials are bound. Stripe is
-# only the explicit fallback (PAYMENT_PROVIDER="stripe", or no Waffo credentials
-# with a Stripe key present) — its hosted checkout must not serve by default.
-PAYMENT_PROVIDER = "waffo"
+# Provider selection lives in backend/api.mjs paymentConfig(): Stripe is primary
+# whenever this environment's own Stripe key is bound (PAYMENT_SECRET_KEY here on
+# production), and Waffo is the fallback only when no Stripe key exists. The Waffo
+# store and its credentials stay bound for that fallback.
 
 [env.preview]
 name = "shipsite-site-prj-f12daeaa-d3b-tiktok-transcri-preview"
@@ -57,10 +54,9 @@ SHIPSITE_ENVIRONMENT = "preview"
 SHIPSITE_PROJECT_ID = "prj_f12daeaa-d3b"
 SHIPSITE_ANALYTICS_MODE = "aggregate"
 WAFFO_STORE_ID = "STO_3zKdrwqOu0gCvxjuqqXvbR"
-PAYMENT_PROVIDER = "waffo"
-# Stripe is only the explicit fallback: PAYMENT_TEST_SECRET_KEY (bound as a secret
-# on this Worker) serves Stripe's hosted checkout with these price ids only when
-# PAYMENT_PROVIDER="stripe" or Waffo's test credentials are absent.
+# Stripe is primary on preview too: PAYMENT_TEST_SECRET_KEY (bound as a secret on
+# this Worker) serves Stripe's hosted checkout with these price ids. Waffo runs
+# only as the fallback when no Stripe key exists in this environment.
 PAYMENT_TEST_STRIPE_PRICES = '{"pro":"price_1Ul3ujRw4ltPabws7RLxFqV2","pro-annual":"price_1Ul3ujRw4ltPabwsuV0kk8qL"}'
 
 [[env.preview.d1_databases]]
@@ -92,7 +88,9 @@ SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_f12daeaa-d3b"
 SHIPSITE_ANALYTICS_MODE = "aggregate"
 WAFFO_STORE_ID = "STO_3zKdrwqOu0gCvxjuqqXvbR"
-PAYMENT_PROVIDER = "waffo"
+# Stripe is primary on production: PAYMENT_SECRET_KEY (bound as a secret on this
+# Worker) serves Stripe's hosted checkout with these live price ids. Waffo runs
+# only as the fallback when no Stripe key exists in this environment.
 PAYMENT_STRIPE_PRICES = '{"pro":"price_1Ul3ulRw4ltPabwsF5NrmIrK","pro-annual":"price_1Ul3umRw4ltPabws2soHeEgY"}'
 
 [[env.production.d1_databases]]
