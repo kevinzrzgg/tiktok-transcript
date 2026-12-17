@@ -1,6 +1,6 @@
 {
-  "title": "Tiktok Transcript — Turn a TikTok Video into Text, Free",
-  "description": "Upload a TikTok video (MP4, MOV, WEBM, M4A or WAV) and get a searchable transcript with timestamps, free and without sign-up. Copy it or download TXT, SRT or VTT.",
+  "title": "Tiktok Transcript — Download a TikTok Transcript as TXT, SRT or VTT, Free",
+  "description": "Turn the TikTok video file you saved into a transcript with timestamps, free and without sign-up. The TikTok transcript download comes as TXT, SRT or VTT, and nothing is uploaded to a server.",
   "h1": "TikTok Transcript",
   "updated": "13 December 2026",
   "heroText": "Upload the video file you saved, get the words. Tiktok Transcript works on a TikTok video that is already on your device — no public link needed. Even when the link is dead, the captions are missing or the video is private, the audio track still plays on your device, and that is all the tool reads: it turns that sound into a full, searchable transcript with timestamps — free, with no sign-up. It accepts MP4, MOV, WEBM, M4A and WAV files and never uploads your file, so a video you would rather keep to yourself stays that way. Copy the transcript straight away or download it as TXT, SRT or VTT.",
@@ -19,8 +19,8 @@
   "sections": [
     {
       "id": "how-it-works",
-      "title": "How it works",
-      "body": "Three steps, and none of them needs an account.",
+      "title": "Three steps to download a transcript file",
+      "body": "A TikTok transcript download is three steps, and none of them needs an account.",
       "steps": [
         {
           "title": "Save the video to your device",
@@ -33,6 +33,69 @@
         {
           "title": "Read, search, download",
           "body": "Copy the transcript or download it as TXT, SRT or VTT, timestamps included."
+        }
+      ]
+    },
+    {
+      "id": "formats",
+      "title": "TXT, SRT or VTT: which download fits",
+      "body": "Every finished run saves in three formats, and the words are identical in all three — only the timing marks differ. Pick the one the next program expects, then start the [TikTok transcript download](#tool) above.",
+      "table": {
+        "caption": "What each download format is for",
+        "columns": ["Format", "What the file holds", "Best for"],
+        "rows": [
+          { "cells": ["TXT", "Plain text, one line per spoken phrase, each opening with its minute:second timestamp", "Reading, searching and quoting — notes, blog drafts, pasting into ChatGPT"] },
+          { "cells": ["SRT", "Numbered caption blocks, each line given an exact start and end time (00:00:04,000 --> 00:00:08,900)", "Subtitles in editors and players: Premiere, DaVinci Resolve, CapCut, VLC"] },
+          { "cells": ["VTT", "The same caption blocks in WebVTT, opened by a WEBVTT header line", "Captions in the browser: HTML5 video and YouTube's caption upload"] }
+        ]
+      }
+    },
+    {
+      "id": "what-you-get",
+      "title": "What the transcript gives you",
+      "body": "A transcript is more useful than a replay, and each part of it has a job.",
+      "items": [
+        {
+          "title": "Text you can search and paste",
+          "body": "Find a phrase across the whole video, or paste the transcript into ChatGPT and ask it to summarise, translate or rewrite the script. Looking for a walkthrough of converting video to text in general? See the [free TikTok video to text converter](/tiktok-video-to-text/) page."
+        }
+      ]
+    },
+    {
+      "id": "mobile",
+      "title": "How to download a TikTok transcript on your phone",
+      "body": "The same TikTok transcript download works in Safari on the iPhone and Chrome on Android — the tool runs in the mobile browser itself, with nothing to install.",
+      "steps": [
+        {
+          "title": "Save the video in TikTok",
+          "body": "Tap Share, then Save video. The clip lands in Photos on the iPhone or in the Gallery on Android."
+        },
+        {
+          "title": "Open this page and pick the file",
+          "body": "Tap Choose a video, then pick the saved clip from Photos or Files. The transcription still runs on the phone — the file never leaves it."
+        },
+        {
+          "title": "Download the transcript",
+          "body": "Tap TXT, SRT or VTT under the finished transcript — the file saves straight to your device, ready to open in any editor or player."
+        }
+      ]
+    },
+    {
+      "id": "file-contents",
+      "title": "What is in the file you download — and how to use it",
+      "body": "The download is a plain text file you own: no watermark, no account attached, nothing phoning home.",
+      "items": [
+        {
+          "title": "In the TXT file",
+          "body": "Every line of speech on its own row, each opening with its timestamp — so you can jump back to that moment in the video, or search the whole text with Ctrl+F / Cmd+F."
+        },
+        {
+          "title": "In the SRT and VTT files",
+          "body": "Numbered caption blocks with a start and end time per line, so each phrase appears on screen exactly when it is spoken."
+        },
+        {
+          "title": "Ways to use it",
+          "body": "Paste the TXT into notes, a blog draft or ChatGPT for a summary or translation; import the SRT or VTT into your video editor to caption the clip, or into a player to read along."
         }
       ]
     },
@@ -66,17 +129,6 @@
         {
           "title": "Your file stays yours",
           "body": "The free run works in your browser and never uploads the video — a private clip stays private."
-        }
-      ]
-    },
-    {
-      "id": "what-you-get",
-      "title": "What the transcript gives you",
-      "body": "A transcript is more useful than a replay, and each part of it has a job.",
-      "items": [
-        {
-          "title": "Text you can search and paste",
-          "body": "Find a phrase across the whole video, or paste the transcript into ChatGPT and ask it to summarise, translate or rewrite the script. Looking for a walkthrough of converting video to text in general? See the [free TikTok video to text converter](/tiktok-video-to-text/) page."
         }
       ]
     },
