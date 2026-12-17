@@ -26,6 +26,7 @@ const primary = {
   resultEmpty: "Your transcript will appear here, timestamped line by line.",
   resultNoMatch: "No line matches that search.",
   toolMoreLabel: "More options",
+  toolMoreBody: "",
   toolMoreProA: "Cloud minutes on a stronger model are part of Pro — see",
   toolMoreLink: "Pricing",
   toolFormats: "MP4, MOV, WebM, M4A or WAV, up to 1 GB and 10 minutes",
@@ -42,6 +43,12 @@ const primary = {
   elapsed: "{time} elapsed",
   // transcript tool: result
   resultTitle: "Transcript",
+  // /tiktok-script-extractor: that page's own wording for the shared tool's
+  // result heading and export section, naming the timestamped text and the
+  // TXT/SRT/VTT downloads instead of the generic labels
+  extractorResultTitle: "Your script, timestamped and ready to copy",
+  extractorMoreLabel: "Save the script as TXT, SRT or VTT",
+  extractorMoreBody: "Not sure which to pick? TXT is the script alone for reading and quoting, SRT carries the timestamps into a subtitle editor, and VTT does the same job for a web player.",
   resultSummary: "{lines} lines, {duration} of speech",
   noSpeech: "No speech was detected",
   toolCopy: "Copy text",

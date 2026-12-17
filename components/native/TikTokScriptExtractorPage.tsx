@@ -7,7 +7,16 @@ import { SiteChrome } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import TranscriptTool from "./TranscriptTool.tsx";
 
-const ui = uiStringsFor("en");
+// This page's own wording for the shared tool's result heading and its
+// "More options" section: the timestamped script text and the TXT/SRT/VTT
+// exports, not the generic labels the home page uses.
+const base = uiStringsFor("en");
+const ui = {
+  ...base,
+  resultTitle: base.extractorResultTitle,
+  toolMoreLabel: base.extractorMoreLabel,
+  toolMoreBody: base.extractorMoreBody,
+};
 
 function PageCtas({ ctas }: { ctas?: { label: string; href: string; primary?: boolean }[] }): ReactNode {
   if (!ctas?.length) return null;

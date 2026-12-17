@@ -398,6 +398,7 @@ export default function TranscriptTool({ ui, language = "en" }: { ui: Transcript
       <details className="ss-tool-more">
         <summary>{ui.toolMoreLabel}</summary>
         <div className="ss-tool-more-body">
+          {ui.toolMoreBody ? <p className="tool-hint">{ui.toolMoreBody}</p> : null}
           <p className="tool-hint">{ui.toolMoreProA} <a href="/pricing/">{ui.toolMoreLink}</a>.</p>
         </div>
       </details>

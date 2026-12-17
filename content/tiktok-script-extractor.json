@@ -18,7 +18,7 @@
     {
       "id": "save-once",
       "title": "Save the video once, then the file does the rest",
-      "body": "Paste-a-link tools have to fetch the video from TikTok every time, which only works while the video is public and the link still resolves. This extractor works the other way around: save the video from TikTok once (Share, then Save video in the app), and everything after that happens on the file itself. That one step is exactly why a private video you saved earlier, or a clip whose link has since died, still produces a full script — the file on your device is all the tool ever reads. If you are stuck on the saving part, the guide to getting a TikTok transcript walks through the ways to get the clip onto your phone or computer."
+      "body": "Everything runs on the file you saved, not on a link. Save the video from TikTok once — Share, then Save video in the app — and it lands in your phone's gallery or your computer's downloads as a normal video file. From that moment the file is all the extractor works with: pick the local file, and the transcription on your device turns the speech inside it into timestamped script text you can search, copy and download as TXT, SRT or VTT. If you are stuck on the saving part, the [guide to getting a TikTok transcript](/how-to-get-tiktok-transcript/) walks through the ways to get the clip onto your phone or computer."
     },
     {
       "id": "what-comes-out",
