@@ -250,9 +250,12 @@ function paymentConfig(env) {
     // (PAYMENT_MERCHANT_ID / PAYMENT_PRIVATE_KEY) on production, the test pair
     // (PAYMENT_TEST_MERCHANT_ID / PAYMENT_TEST_PRIVATE_KEY) on preview — so the
     // checkout opens Waffo's hosted checkout and /api/pay/status and the contract's
-    // provider "waffo" agree. Stripe is only the fallback when no Waffo keys exist
-    // in the environment, keeping checkout working before the owner connects Waffo.
-    provider: merchantId && privateKey ? "waffo" : "stripe",
+    // provider "waffo" agree. Stripe is only a fallback, and only when a Stripe
+    // secret is actually bound in this environment: with no Stripe key, checkout
+    // stays on Waffo (answering payment_not_connected until billing is connected)
+    // rather than attempting a Stripe session it cannot create — the old
+    // Stripe-first assumption was the cause of "Checkout could not start".
+    provider: (merchantId && privateKey) || !stripeKey ? "waffo" : "stripe",
     merchantId,
     privateKey,
     storeId: env.WAFFO_STORE_ID ?? null,
