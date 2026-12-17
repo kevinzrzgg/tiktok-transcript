@@ -56,9 +56,9 @@
 /* pricing */
 .plans-block { margin-bottom: 24px; }
 .plans-lede { max-width: 650px; }
-/* the free card and the three paid columns side by side on one screen */
+/* two plan cards per row keeps every card's reading text at a comfortable
+   measure (~45-90 characters a line) instead of squeezing it into ~230px */
 .plan-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin: 24px 0; }
-.plan-grid-paid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .plan-card { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px; gap: 8px; }
 .plan-card h3 { margin: 0; font-size: 22px; }
 .plan-card p { margin: 0; color: var(--text-quiet); flex: 1; }
