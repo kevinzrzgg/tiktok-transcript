@@ -19,7 +19,7 @@
     {
       "id": "steps",
       "title": "3 ways, step by step",
-      "body": "Each way takes a few minutes. Way 1 suits a video you only want to skim, way 2 gives you a file you can reuse, and way 3 suits a clip under a minute.",
+      "body": "Each way takes a few minutes. Way 1 suits a video you only want to skim, way 2 gives you a file you can reuse, and way 3 suits a clip under a minute. Picking the way is most of the answer to how to get TikTok transcript text: match the way to what you will do with the words.",
       "steps": [
         {
           "title": "Read the video's own captions",
@@ -56,16 +56,43 @@
           "title": "When your device is not enough",
           "body": "A long video or an older device can make the browser path slow. Paid cloud minutes transcribe the same file on a stronger cloud model; see the [pricing page](/pricing/) for what they cost."
         }
-      ]
+      ],
+      "table": {
+        "caption": "Caption problems and what fixes them",
+        "columns": ["What you see", "The fix"],
+        "rows": [
+          {
+            "cells": ["No captions on the video", "Transcribe the audio file directly"],
+            "status": "working",
+            "recordKey": "cap-none"
+          },
+          {
+            "cells": ["Auto captions dropped or mangled words", "A transcript from the audio, corrected as you read"],
+            "status": "working",
+            "recordKey": "cap-misheard"
+          },
+          {
+            "cells": ["Captions burned into the frames", "Audio transcription returns plain text"],
+            "status": "working",
+            "recordKey": "cap-burned"
+          },
+          {
+            "cells": ["Device too slow for a long file", "Paid cloud minutes on a stronger cloud model"],
+            "status": "working",
+            "recordKey": "cap-slow"
+          }
+        ],
+        "lastCheckedAt": "2026-12-08"
+      }
     },
     {
       "id": "formats",
       "title": "Choosing the export format",
-      "body": "A transcript is only useful in the shape your next step needs. The tool's three download formats map to them directly.",
+      "body": "A transcript is only useful in the shape your next step needs. The tool's three download formats map to them directly, so the last question is never how to get TikTok transcript words out of the tool — it is which format your next step opens.",
       "items": [
         {
           "title": "What the timestamps look like",
-          "body": "SRT and VTT mark each line with its start and end time, so 00:04 means four seconds in. TXT drops the timing and keeps only the words."
+          "body": "SRT and VTT mark each line with its start and end time, so 00:04 means four seconds in. TXT drops the timing and keeps only the words. VTT is the format the W3C standardises for captions on the web — see [the WebVTT standard](https://www.w3.org/TR/webvtt1/) — which is why web players and editors accept it."
         },
         {
           "title": "Fixing a mistake before you reuse it",

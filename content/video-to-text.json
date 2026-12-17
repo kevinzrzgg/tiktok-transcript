@@ -19,11 +19,11 @@
     {
       "id": "how-it-works",
       "title": "How the video to text conversion works",
-      "body": "Three steps, one screen. Your file stays on your device unless you buy cloud minutes.",
+      "body": "Three steps, one screen. This is TikTok video to text conversion inside the browser tab you already have open, and your file stays on your device unless you buy cloud minutes.",
       "steps": [
         {
           "title": "Add your clip",
-          "body": "Pick a TikTok video you saved to your phone or computer. MP4, MOV, WEBM, M4A and WAV all work. To get the clip into your gallery, in the TikTok app tap Share and then Save video; Copy link only copies the video's URL to your clipboard. This converter reads the file you upload, not a URL."
+          "body": "Pick a TikTok video you saved to your phone or computer. MP4, MOV, WEBM, M4A and WAV all work. To get the clip into your gallery, in the TikTok app tap Share and then Save video — [TikTok's own support pages](https://support.tiktok.com/) walk through saving a video to your device. Copy link only copies the video's URL to your clipboard. This converter reads the file you upload, not a URL."
         },
         {
           "title": "Read the transcript as it finishes",
@@ -89,7 +89,7 @@
     {
       "id": "outputs",
       "title": "TXT, SRT and VTT: pick the format that fits",
-      "body": "One transcript, three exports, so you never convert it again.",
+      "body": "One TikTok video to text run gives you one transcript with three exports, so you never convert it again.",
       "items": [
         {
           "title": "TXT",
@@ -101,7 +101,7 @@
         },
         {
           "title": "VTT",
-          "body": "The web caption format for players on your own site. Same timing, slightly different headers, one download away."
+          "body": "The web caption format for players on your own site, defined by the W3C as [WebVTT](https://www.w3.org/TR/webvtt1/). Same timing, slightly different headers, one download away."
         }
       ],
       "table": {
