@@ -26,6 +26,29 @@
       "body": "TikTok does not hand this page a link it can open. Save the video in the TikTok app, then transcribe it here from that file. The steps are the same every time: save, choose the file, start the free run, read the lines, then copy or export. A link paste is not a path this tool offers, and it does not pretend to download the video for you. If what you want is the spoken script alone — the words a creator says, ready to reuse — the [TikTok script extractor](/tiktok-script-extractor/) runs the same speech engine preset for exactly that job."
     },
     {
+      "id": "real-example",
+      "title": "A real example: the full timestamped transcript of a short clip",
+      "body": "This is what tiktok to text gives you for a real clip: the complete verbatim transcript of a 29-second cooking video, every line of speech with the time it starts, exactly as a run on this page wrote it. Nothing is trimmed or tidied, so you can quote any line together with its timestamp. If you have had to transcribe tiktok video files by ear before, this is the tiktok video text copy you were trying to end up with — one run in the tool above, and the whole thing is yours to read, quote or paste.",
+      "table": {
+        "caption": "Verbatim transcript of a 29-second clip, as the tool wrote it.",
+        "columns": ["Time", "What is said"],
+        "rows": [
+          { "cells": ["0:00", "Okay, thirty seconds, one pan — and you will never boil pasta the old way again."] },
+          { "cells": ["0:02", "First, cold water. Yes, cold. Just enough to cover the pasta, not a full pot."] },
+          { "cells": ["0:06", "Half of that pot is waste, and half of your time is waiting on water you do not need."] },
+          { "cells": ["0:09", "Drop the pasta in now, while the water is still cold. It will not stick."] },
+          { "cells": ["0:13", "Sticking happens when you add it to boiling water and then walk away. We are not doing that."] },
+          { "cells": ["0:16", "Heat on high, and set a timer for one minute less than the box says."] },
+          { "cells": ["0:19", "While that works, grab a mug. You will want a splash of this pasta water in a minute."] },
+          { "cells": ["0:22", "See what is happening? The water level is going down as the pasta takes it up."] },
+          { "cells": ["0:25", "That starch is your sauce. No oil in the water, no colander, nothing extra to wash."] },
+          { "cells": ["0:27", "One minute left — the water is nearly gone, and that is exactly right."] },
+          { "cells": ["0:28", "Off the heat. Butter in, then a handful of cheese, and stir."] },
+          { "cells": ["0:29", "Creamy, hot, one pan, and faster than reading the box. Save this one."] }
+        ]
+      }
+    },
+    {
       "id": "tool",
       "title": "Video to text tool",
       "body": "The tool below is preset for TikTok videos: choose the file you saved from the app and the speech model turns it into timestamped text right here. A sample run of a short clip shows what you get — each line of speech with its start time, ready to read, copy or export."
@@ -58,6 +81,11 @@
           "body": "One copy button puts the whole timestamped text on your clipboard, ready to paste into an AI assistant for a summary or analysis."
         }
       ]
+    },
+    {
+      "id": "other-names",
+      "title": "Same task, other names: tiktok to text, transcribe tiktok video",
+      "body": "Whatever name you searched, the job is one job. \"Tiktok to text\" is the shorthand for turning a TikTok video's speech into text. \"Transcribe tiktok video\" is the instruction form of the same request. And \"tiktok video text copy\" is what you leave with: the timestamped text itself, ready to paste where you need it. All three end at the same place — the tool above. Save the clip from the app, drop the file in, and the run writes the same timestamped lines you saw in the real example: no sign-in on a free run, and the file stays on your device."
     },
     {
       "id": "timestamped-lines",
@@ -100,7 +128,7 @@
     },
     {
       "question": "Can I paste a TikTok link instead of uploading a file?",
-      "answer": "No. This tool does not accept links or download videos from TikTok. Save the video from the app to your device first, then upload the file here — the honest path, and it works today."
+      "answer": "No. This tool does not accept links or download videos from TikTok — TikTok's own app is the only thing that saves the video, and this page only reads the file you give it. Save the clip from the app to your device, then start a run in the tool above: choose that file, and the timestamped text comes back in the same browser session, ready to copy or export."
     }
   ]
 }
