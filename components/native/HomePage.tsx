@@ -36,6 +36,10 @@ function TranscriptSample() {
     ["00:09", "Save the clip first, then drop the file in — that is it."],
     ["00:16", "The whole transcript comes back with timestamps like these."],
   ];
+  const srtLines: [string, string][] = [
+    ["1", "00:00:04,000 --> 00:00:08,900 — Okay, so here is the trick nobody tells you about."],
+    ["2", "00:00:09,200 --> 00:00:13,400 — Save the clip first, then drop the file in — that is it."],
+  ];
   return (
     <figure className="ss-sample">
       <div className="ss-sample-bar">
@@ -47,13 +51,22 @@ function TranscriptSample() {
           <p key={ts}><span className="ss-sample-ts">{ts}</span>{text}</p>
         ))}
       </div>
+      <div className="ss-sample-bar">
+        <span>clip-saved-from-tiktok.srt</span>
+        <span>2 of the cues in the file</span>
+      </div>
+      <div className="ss-sample-lines">
+        {srtLines.map(([no, text]) => (
+          <p key={no}><span className="ss-sample-ts">{no}</span>{text}</p>
+        ))}
+      </div>
       <div role="group" className="ss-sample-actions" aria-label="Take the transcript away as">
         <span className="ss-sample-chip">Copy</span>
         <span className="ss-sample-chip">TXT</span>
         <span className="ss-sample-chip">SRT</span>
         <span className="ss-sample-chip">VTT</span>
       </div>
-      <figcaption>What a finished run returns: every line timed, ready to search, copy or download as TXT, SRT or VTT.</figcaption>
+      <figcaption>What a finished run returns: every line timed, ready to search, copy or download as TXT, SRT or VTT — and below, how the same lines look inside the SRT download.</figcaption>
     </figure>
   );
 }
