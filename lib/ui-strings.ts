@@ -98,7 +98,7 @@ const primary = {
   planOnce: "One-time",
   planMinutesMonth: "{minutes} cloud audio minutes a month",
   planMinutesOnce: "{minutes} cloud audio minutes that never expire",
-  planPerMinute: "{price} a video minute",
+  planPerMinute: "{price}/audio minute",
   closingLineOwn: "The tool above reads a saved clip on your own device: drop the file in and the words come back as text you can copy.",
   closingLineHome: "The tool on the home page reads a saved clip on your own device: drop the file in and the words come back as text you can copy.",
 } satisfies Record<string, string>;
