@@ -169,10 +169,12 @@ button.tt-time:hover { color: var(--text); }
 .ss-lede { margin: 0 0 20px; max-width: 700px; }
 .ss-steps, .ss-cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
 .ss-steps { grid-template-columns: minmax(0, 1fr); counter-reset: step; }
-.ss-steps li { counter-increment: step; background: var(--surface-alt); border-radius: var(--radius-btn); padding: 16px 20px; }
+.ss-steps li { counter-increment: step; background: var(--surface-alt); border-radius: var(--radius-btn); padding: 16px 20px; display: grid; grid-template-columns: 28px minmax(0, 1fr); column-gap: 14px; row-gap: 2px; align-items: start; }
 .is-aside .ss-steps li, .is-aside .ss-cards li { background: var(--surface); }
-.ss-steps li::before { content: counter(step); display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-weight: 600; margin-bottom: 8px; }
+.ss-steps li::before { content: counter(step); display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-weight: 600; align-self: start; }
 .ss-steps p, .ss-cards p { margin: 0; }
+.ss-steps h3 { grid-column: 2; margin-top: 3px; }
+.ss-steps p { grid-column: 2; margin-top: 4px; }
 .ss-cards li { background: var(--surface-alt); border-radius: var(--radius-btn); padding: 16px 20px; }
 .ss-table-wrap { overflow-x: auto; }
 .ss-table { width: 100%; border-collapse: collapse; font-size: 16px; font-variant-numeric: tabular-nums; }

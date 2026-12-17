@@ -16,6 +16,7 @@ type Section = {
   steps?: { title: string; body: string }[];
   items?: { title: string; body: string }[];
   table?: { caption: string; columns: string[]; rows: { cells: string[] }[] };
+  aside?: { table: { caption: string; columns: string[]; rows: { cells: string[] }[] } };
 };
 
 /** [text](href) links inside approved copy, rendered as real links. */
@@ -71,12 +72,33 @@ function TranscriptSample() {
   );
 }
 
-function SectionBlock({ section, index, media }: { section: Section; index: number; media?: Hero }) {
-  const aside = Boolean(media) || index % 2 === 1;
-  const count = section.items?.length ?? section.steps?.length ?? 0;
+// The section tables share one rendering so a section can carry its table in
+// the rail beside the prose (aside) or across the full line (wide).
+function SectionTable({ table }: { table: NonNullable<Section["table"]> }) {
   return (
-    <section className={`ss-section${aside ? " is-aside" : ""}`} id={section.id} aria-labelledby={`${section.id}-h`}>
-      <div className="ss-container ss-section-grid">
+    <div className="ss-table-wrap">
+      <table className="ss-table">
+        <caption>{table.caption}</caption>
+        <thead><tr>{table.columns.map((column) => <th key={column} scope="col">{column}</th>)}</tr></thead>
+        <tbody>{table.rows.map((row) => (
+          <tr key={row.cells[0]}>{row.cells.map((cell, i) => (i === 0 ? <th scope="row" key={i}>{cell}</th> : <td key={i}>{cell}</td>))}</tr>
+        ))}</tbody>
+      </table>
+    </div>
+  );
+}
+
+function SectionBlock({ section, index, media }: { section: Section; index: number; media?: Hero }) {
+  // Banded background follows position. The rail beside the prose is real only
+  // when the section has its own figure or table — a section with nothing
+  // beside its prose spans the full line instead of leaving an empty column.
+  const banded = index % 2 === 1;
+  const hasRail = Boolean(media) || Boolean(section.aside);
+  const count = section.items?.length ?? section.steps?.length ?? 0;
+  const columns = hasRail ? 1 : Math.min(Math.max(count, 1), 3);
+  return (
+    <section className={`ss-section${banded ? " is-aside" : ""}`} id={section.id} aria-labelledby={`${section.id}-h`}>
+      <div className={`ss-container ss-section-grid${hasRail ? "" : " ss-section-wide"}`}>
         <div className="ss-section-main">
           <h2 id={`${section.id}-h`}>{section.title}</h2>
           {section.body ? <p className="ss-lede"><Rich text={section.body} /></p> : null}
@@ -86,7 +108,7 @@ function SectionBlock({ section, index, media }: { section: Section; index: numb
             ))}</ol>
           ) : null}
           {section.items ? (
-            <ul className={`ss-cards ss-cards-${Math.min(count, 3)}`} data-columns="1">{section.items.map((item, i) => (
+            <ul className={`ss-cards ss-cards-${columns}`} data-columns={String(columns)} data-odd={count % 2 === 1 ? "" : undefined}>{section.items.map((item, i) => (
               <li key={i}><h3>{typeof item === "string" ? "" : item.title}</h3><p><Rich text={typeof item === "string" ? item : item.body} /></p></li>
             ))}</ul>
           ) : null}
@@ -107,17 +129,8 @@ function SectionBlock({ section, index, media }: { section: Section; index: numb
           </figure>
         ) : null}
         {section.id === "paid" ? <OfferNote /> : null}
-        {section.table ? (
-          <div className="ss-table-wrap">
-            <table className="ss-table">
-              <caption>{section.table.caption}</caption>
-              <thead><tr>{section.table.columns.map((column) => <th key={column} scope="col">{column}</th>)}</tr></thead>
-              <tbody>{section.table.rows.map((row) => (
-                <tr key={row.cells[0]}>{row.cells.map((cell, i) => (i === 0 ? <th scope="row" key={i}>{cell}</th> : <td key={i}>{cell}</td>))}</tr>
-              ))}</tbody>
-            </table>
-          </div>
-        ) : null}
+        {section.aside?.table ? <SectionTable table={section.aside.table} /> : null}
+        {!section.aside && section.table ? <SectionTable table={section.table} /> : null}
       </div>
     </section>
   );

@@ -68,17 +68,27 @@
       "steps": [
         {
           "title": "Save the video in TikTok",
-          "body": "Tap Share, then Save video. The clip lands in Photos on the iPhone or in the Gallery on Android."
+          "body": "Tap Share, then Save video — the clip lands in Photos or the Gallery."
         },
         {
           "title": "Open this page and pick the file",
-          "body": "Tap Choose a video, then pick the saved clip from Photos or Files. The transcription still runs on the phone — the file never leaves it."
+          "body": "Tap Choose a video, then pick the saved clip from Photos or Files — the file never leaves the phone."
         },
         {
           "title": "Download the transcript",
-          "body": "Tap TXT, SRT or VTT under the finished transcript — the file saves straight to your device, ready to open in any editor or player."
+          "body": "Tap TXT, SRT or VTT under the finished transcript — the file saves to your device."
         }
-      ]
+      ],
+      "aside": {
+        "table": {
+          "caption": "Where each device puts the saved clip, and where the tool picks it up",
+          "columns": ["Step", "iPhone", "Android"],
+          "rows": [
+            { "cells": ["Save video puts the clip in", "Photos", "Gallery"] },
+            { "cells": ["Choose a video picks it from", "Photos", "Photos or Files"] }
+          ]
+        }
+      }
     },
     {
       "id": "file-contents",
@@ -97,7 +107,19 @@
           "title": "Ways to use it",
           "body": "Paste the TXT into notes, a blog draft or ChatGPT for a summary or translation; import the SRT or VTT into your video editor to caption the clip, or into a player to read along."
         }
-      ]
+      ],
+      "aside": {
+        "table": {
+          "caption": "What you want to do, and what you reach for",
+          "columns": ["You want to", "Reach for"],
+          "rows": [
+            { "cells": ["Jump back to a moment", "The timestamp at the start of each TXT line, found with Ctrl+F / Cmd+F"] },
+            { "cells": ["Caption the clip", "The SRT or VTT, imported into your video editor"] },
+            { "cells": ["Summarise or translate", "The TXT, pasted into ChatGPT"] },
+            { "cells": ["Read along while watching", "The VTT, loaded into your video player"] }
+          ]
+        }
+      }
     },
     {
       "id": "file-not-link",

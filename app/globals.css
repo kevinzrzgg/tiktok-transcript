@@ -50,11 +50,11 @@
   --radius-control: var(--radius-control);
 }
 
-/* Home sections: reading text keeps one measure (70ch) across the page; a section with a table or figure gets a narrow rail beside it. */
-.ss-section-grid { display: grid; grid-template-columns: minmax(0, 700px); gap: var(--spacing-group, 32px); }
-.ss-section-grid:has(.ss-table-wrap) { grid-template-columns: minmax(0, 700px) minmax(0, 1fr); align-items: start; }
+/* Home sections: a section with a rail (hero figure or aside table) sits beside it; a section with nothing beside spans the full line. */
+.ss-section-grid { display: grid; grid-template-columns: minmax(0, 700px) minmax(0, 1fr); gap: var(--spacing-group, 32px); align-items: start; }
+.ss-section-grid.ss-section-wide { grid-template-columns: minmax(0, 1fr); }
 @media (max-width: 900px) {
-  .ss-section-grid:has(.ss-table-wrap) { grid-template-columns: minmax(0, 1fr); }
+  .ss-section-grid, .ss-section-grid.ss-section-wide { grid-template-columns: minmax(0, 1fr); }
 }
 
 .manage-note { margin: 12px 0 0; font-size: 15px; max-width: 650px; }
