@@ -111,15 +111,73 @@ export function cacheControlFor(pathname, status) {
   return (status === 200 || status === 304) && (pathname.startsWith("/_next/static/") || pathname.startsWith("/__shipsite/static/")) ? "public, max-age=31536000, immutable" : null;
 }
 
+// Canonical host for static public pages only. In production the www twin of
+// NEXT_PUBLIC_SITE_URL is moved to the canonical host (or the reverse when the
+// canonical host is www) with a single 301, after the custom routes have had
+// their turn. Every uncertain or conflicting host rule returns null and the
+// asset layer answers as before: non-production (previews, dev Workers), a
+// canonical URL that is not a plain https apex-or-www host, a request that is
+// not plain https GET/HEAD on a page-shaped path, an API/auth/checkout path,
+// an asset extension the page pattern does not name, or a query carrying an
+// oauth/payment callback parameter (code, token, state, session_id) — those
+// are someone else's redirect contract, never rewritten here.
+export function publicHostRedirect(request, env) {
+  if (env.SHIPSITE_ENVIRONMENT !== "production" || !["GET", "HEAD"].includes(request.method)) return null;
+  const url = new URL(request.url);
+  let site;
+  try { site = new URL(env.NEXT_PUBLIC_SITE_URL); } catch { return null; }
+  if (site.protocol !== "https:" || site.port || site.pathname !== "/" || url.port || url.protocol !== "https:" ||
+      !site.hostname.includes(".") || /(?:^|\.)(?:workers\.dev|pages\.dev|localhost)$/.test(site.hostname)) return null;
+  const twin = site.hostname.startsWith("www.") ? site.hostname.slice(4) : "www." + site.hostname;
+  if (url.hostname !== twin || !/^\/(?:[a-z0-9-]+\/)*[a-z0-9-]*$|^\/(?:robots\.txt|sitemap\.xml)$/i.test(url.pathname) ||
+      /\/(?:api|auth|oauth|callback|login|logout|sign-?in|sign-?up|account|billing|checkout|pay|payment|webhook|admin)(?:\/|$)/i.test(url.pathname) ||
+      /(?:^|[?&])(?:code|token|state|session_id)=/i.test(url.search)) return null;
+  url.hostname = site.hostname;
+  return url.href;
+}
+
+// Hashed CSS survives a deploy gap: the asset layer answers a hashed stylesheet
+// it no longer has with 404 (not_found_handling = "404-page"), which breaks a
+// page cached from the previous build. In production, the first 200 answer of
+// such a stylesheet is kept in the edge cache under its own URL; a later 404
+// for the same URL is answered from that copy. Only the exact hashed public CSS
+// paths qualify — never a page, never a query, never a signed or ranged
+// request — and cache availability never blocks asset delivery.
+async function retainedStyle(request, response, env, ctx) {
+  const url = new URL(request.url);
+  if (env.SHIPSITE_ENVIRONMENT !== "production" || request.method !== "GET" || url.search ||
+      request.headers.has("Authorization") || request.headers.has("Range") ||
+      !/^\/(?:_next\/static\/(?:chunks|css)|__shipsite\/static)\/(?:recipe\.)?[a-z0-9_-]{8,}\.css$/i.test(url.pathname)) return response;
+  try {
+    const cache = globalThis.caches?.default;
+    if (!cache) return response;
+    if (response.status === 404) {
+      const old = await cache.match(url.href);
+      if (old?.status === 200 && old.headers.get("X-Shipsite-Style") === "1" && /^text\/css\b/i.test(old.headers.get("Content-Type"))) return old;
+    }
+    if (ctx?.waitUntil && response.status === 200 && /^text\/css\b/i.test(response.headers.get("Content-Type")) &&
+        !response.headers.has("Set-Cookie") && !/private|no-store/i.test(response.headers.get("Cache-Control"))) {
+      const copy = new Response(response.clone().body, { headers: {
+        "Content-Type": "text/css; charset=utf-8", "Cache-Control": "public, max-age=2592000, immutable", "X-Shipsite-Style": "1",
+      } });
+      ctx.waitUntil(cache.put(url.href, copy).catch(() => {}));
+    }
+  } catch { /* Cache availability never blocks asset delivery. */ }
+  return response;
+}
+
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     if (new URL(request.url).pathname.startsWith("/api/")) {
       const api = await handleApi(request, env);
       if (api) return api;
     }
-    const response = await env.ASSETS.fetch(request);
+    const hostRedirect = publicHostRedirect(request, env);
+    if (hostRedirect) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: hostRedirect, "Cache-Control": "public, max-age=3600" } });
+    let response = await env.ASSETS.fetch(request);
+    response = await retainedStyle(request, response, env, ctx);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
     if (cacheControl) headers.set("Cache-Control", cacheControl);
