@@ -17,8 +17,39 @@
   ],
   "sections": [
     {
+      "id": "tool",
+      "title": "Drop in the video you saved from TikTok",
+      "body": "MP4, MOV, WEBM, M4A or WAV — the timestamped transcript and its exports appear below the moment the run finishes, and nothing is uploaded on a free run."
+    },
+    {
+      "id": "real-example",
+      "title": "Every line comes out with the time it was spoken",
+      "body": "This is the complete verbatim transcript of a 29-second cooking video, every line of speech with the time it starts, exactly as a run on this page wrote it. Nothing is trimmed or tidied, so you can quote any line together with its timestamp.",
+      "table": {
+        "caption": "Verbatim transcript of a 29-second clip, as the tool wrote it.",
+        "columns": [
+          "Time",
+          "What is said"
+        ],
+        "rows": [
+          { "cells": ["0:00", "Okay, thirty seconds, one pan — and you will never boil pasta the old way again."] },
+          { "cells": ["0:02", "First, cold water. Yes, cold. Just enough to cover the pasta, not a full pot."] },
+          { "cells": ["0:06", "Half of that pot is waste, and half of your time is waiting on water you do not need."] },
+          { "cells": ["0:09", "Drop the pasta in now, while the water is still cold. It will not stick."] },
+          { "cells": ["0:13", "Sticking happens when you add it to boiling water and then walk away. We are not doing that."] },
+          { "cells": ["0:16", "Heat on high, and set a timer for one minute less than the box says."] },
+          { "cells": ["0:19", "While that works, grab a mug. You will want a splash of this pasta water in a minute."] },
+          { "cells": ["0:22", "See what is happening? The water level is going down as the pasta takes it up."] },
+          { "cells": ["0:25", "That starch is your sauce. No oil in the water, no colander, nothing extra to wash."] },
+          { "cells": ["0:27", "One minute left — the water is nearly gone, and that is exactly right."] },
+          { "cells": ["0:28", "Off the heat. Butter in, then a handful of cheese, and stir."] },
+          { "cells": ["0:29", "Creamy, hot, one pan, and faster than reading the box. Save this one."] }
+        ]
+      }
+    },
+    {
       "id": "how-it-works",
-      "title": "How the video to text conversion works",
+      "title": "From a saved clip to text in one browser tab",
       "body": "Three steps, one screen. This is TikTok video to text conversion inside the browser tab you already have open, and your file stays on your device unless you buy cloud minutes.",
       "steps": [
         {
@@ -37,7 +68,7 @@
     },
     {
       "id": "limitations",
-      "title": "What the free converter does and does not do",
+      "title": "The free converter's honest limits",
       "body": "The free tool runs entirely on the device you are using, which sets honest limits. None of them hide your file or block a result.",
       "items": [
         {
@@ -88,7 +119,7 @@
     },
     {
       "id": "outputs",
-      "title": "TXT, SRT and VTT: pick the format that fits",
+      "title": "Choosing the export: TXT for reading, SRT for editors, VTT for the web",
       "body": "One TikTok video to text run gives you one transcript with three exports, so you never convert it again.",
       "items": [
         {
@@ -129,7 +160,7 @@
     },
     {
       "id": "extract-full-script",
-      "title": "Extract the full script, not just captions",
+      "title": "Copy the whole script in one click, not TikTok's paraphrased captions",
       "body": "Captions on TikTok are optional, auto-generated and often paraphrased, so they are a poor stand-in for what was actually said. This page works as a free [TikTok script extractor](/tiktok-script-extractor/) instead: save the video to your device first (in the TikTok app, tap **Share**, then **Save video**), then drop the file in the tool above. The extractor reads the audio track itself and pulls out the complete spoken script as timestamped text — no public link and no reliance on existing captions, so a private video you saved earlier works too. Copy the script in one click for scripts, repurposing or an AI tool, or download it as TXT, SRT or VTT. [Back to the tool](/tiktok-video-to-text/#tool).",
       "table": {
         "caption": "Captions vs the extracted script",
@@ -144,7 +175,7 @@
     },
     {
       "id": "why-local",
-      "title": "Why the free transcription runs on your device",
+      "title": "Your video never leaves this browser tab",
       "body": "Because your browser does the work, no file is ever uploaded and there is no sign-up wall, no queue and no daily count. You can run ten clips in a row and nobody counts them. This is also why the free result is genuinely free: it costs the site nothing per use, so there is nothing to meter. The trade is accuracy and speed, and the paid cloud minutes exist exactly for the jobs where that trade hurts.",
       "table": {
         "caption": "Free on-device transcription vs paid cloud minutes",
@@ -158,8 +189,13 @@
       }
     },
     {
+      "id": "query-variants",
+      "title": "Same job, other names: tiktok to text, tiktok video text copy",
+      "body": "Whatever name you searched, the job is one job. \"Tiktok to text\" is the shorthand for turning a TikTok video's speech into text, and \"tiktok video text copy\" is what you leave with: the timestamped text itself, ready to paste where you need it. All of them end at the same place — the free [tiktok transcript](/) tool this site is built around, running above on this page. Save the clip from the app, drop the file in, and the run writes the timestamped lines you saw in the real example: no sign-in on a free run, and the file stays on your device."
+    },
+    {
       "id": "close",
-      "title": "Turn a TikTok video into text now",
+      "title": "Run the converter above",
       "body": "The converter is at the top of this page and it is ready. No account needed, and your file never leaves your device when you transcribe free."
     }
   ],

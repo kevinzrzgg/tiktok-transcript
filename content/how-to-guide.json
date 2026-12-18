@@ -150,7 +150,7 @@
     {
       "id": "next",
       "title": "Get your transcript now",
-      "body": "The free tool is on the home page, ready for your file. Pick the way that fits your video:",
+      "body": "The free [tiktok transcript](/) tool is on the home page, ready for your file. Pick the way that fits your video:",
       "table": {
         "caption": "Which way fits your video",
         "columns": ["", "Way 1: app captions", "Way 2: browser tool", "Way 3: typed by hand"],
