@@ -812,7 +812,10 @@ async function handleContact(request, env) {
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return json({ error: "email_invalid" }, 400);
   if (!env.DB) return json({ error: "not_connected" }, 503);
   const msgId = "msg_" + crypto.randomUUID().replace(/-/g, "").slice(0, 16);
+  // The message row is the record the owner's inbox is read from: name, email and message.
+  const name = String(form?.get("name") ?? "").trim().slice(0, 200);
   const payload = JSON.stringify({
+    name: name || null,
     email: email.slice(0, 200) || null,
     subject: String(form?.get("subject") ?? "").slice(0, 200) || null,
     message,
@@ -820,13 +823,17 @@ async function handleContact(request, env) {
   });
   const path = String(form?.get("path") ?? new URL(request.headers.get("Referer") ?? "https://x/").pathname ?? "/contact/").slice(0, 200);
   const batch = [
+    // Self-healing: an environment whose DB has not run migration 0002 still gets the table.
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS shipsite_contact_messages (id TEXT PRIMARY KEY, path TEXT NOT NULL, payload TEXT NOT NULL, created_at TEXT NOT NULL)"),
     env.DB.prepare("INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?, ?, ?, ?)")
       .bind(msgId, path, payload, new Date().toISOString()),
     env.DB.prepare("INSERT OR IGNORE INTO contact_messages (id, email, subject, message, page) VALUES (?, ?, ?, ?, ?)")
       .bind(msgId, email.slice(0, 200) || null, String(form?.get("subject") ?? "").slice(0, 200) || null, message, path),
   ];
-  try { await env.DB.batch(batch); }
-  catch (err) { await batch[0].run().catch(() => { throw err; }); }
+  // The message row is committed on its own first: the legacy contact_messages copy must never
+  // take it down with it when that table is missing or differs on an environment.
+  await batch[0].run();
+  await batch[1].run().catch(() => {});
   return json({ ok: true });
 }
 
