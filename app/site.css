@@ -189,6 +189,10 @@ button.tt-time:hover { color: var(--text); }
 .ss-table th, .ss-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
 .ss-table thead th { border-bottom-color: var(--accent); }
 .ss-section-main > .ss-table-wrap { margin-top: 8px; }
+/* an aside table is short beside a full prose column: span the section grid's
+   two columns below the prose instead of leaving an empty rail (the finding on
+   /'s "How to download…" section) */
+.ss-table-wrap.ss-table-span { grid-column: 1 / -1; }
 .ss-sample { margin: 16px 0 0; background: var(--surface-alt); border: 1px solid var(--line); border-radius: var(--radius-btn); overflow: hidden; }
 .is-aside .ss-sample { background: var(--surface); }
 .ss-sample-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 16px; background: var(--surface); border-bottom: 1px solid var(--line); font: 600 14px var(--font-text); color: var(--text-quiet); }

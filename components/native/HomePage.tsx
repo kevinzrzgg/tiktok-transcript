@@ -74,10 +74,12 @@ function TranscriptSample() {
 }
 
 // The section tables share one rendering so a section can carry its table in
-// the rail beside the prose (aside) or across the full line (wide).
-function SectionTable({ table }: { table: NonNullable<Section["table"]> }) {
+// the rail beside the prose (aside) or across the full line (wide). An aside
+// table is short beside a full prose column, so it spans both grid columns
+// below the prose instead of leaving an empty rail.
+function SectionTable({ table, span }: { table: NonNullable<Section["table"]>; span?: boolean }) {
   return (
-    <div className="ss-table-wrap">
+    <div className={`ss-table-wrap${span ? " ss-table-span" : ""}`}>
       <table className="ss-table">
         <caption>{table.caption}</caption>
         <thead><tr>{table.columns.map((column) => <th key={column} scope="col">{column}</th>)}</tr></thead>
@@ -131,7 +133,7 @@ function SectionBlock({ section, index, media }: { section: Section; index: numb
           </figure>
         ) : null}
         {section.id === "paid" ? <OfferNote /> : null}
-        {section.aside?.table ? <SectionTable table={section.aside.table} /> : null}
+        {section.aside?.table ? <SectionTable table={section.aside.table} span /> : null}
         {!section.aside && section.table ? <SectionTable table={section.table} /> : null}
       </div>
     </section>

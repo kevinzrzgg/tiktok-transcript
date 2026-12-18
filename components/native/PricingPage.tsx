@@ -70,6 +70,7 @@ export default function PricingPage() {
           minutes: minutes(480),
           price: "$24 a month",
           perMinute: perMinute("5¢"),
+          spec: "5¢/audio minute — 480 minutes covers about 48 ten-minute videos a month",
           note: bodyFor("Studio"),
         },
         {
