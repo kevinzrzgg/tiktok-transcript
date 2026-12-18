@@ -180,7 +180,9 @@ button.tt-time:hover { color: var(--text); }
 /* a one-column card list of long items reads as a wall: give each item's bold
    lead its own column beside the body so the list scans left to right (the
    finding on /'s "In the TXT file…" list). */
-.ss-cards-1 li { display: grid; grid-template-columns: 220px minmax(0, 1fr); column-gap: 28px; row-gap: 2px; align-items: baseline; }
+/* one right edge: a section's stacked lists take the headings' measure, never the full line */
+.ss-section-main ul.ss-cards, .ss-section-main ol.ss-steps { grid-template-columns: minmax(0, 1fr); max-width: var(--measure-heading); }
+.ss-section-main .ss-cards li { display: grid; grid-template-columns: 220px minmax(0, 1fr); column-gap: 28px; row-gap: 2px; align-items: baseline; }
 .ss-table-wrap { overflow-x: auto; }
 .ss-table { width: 100%; border-collapse: collapse; font-size: 16px; font-variant-numeric: tabular-nums; }
 .ss-table caption { text-align: left; color: var(--text-quiet); font-size: 15px; padding-bottom: 8px; }
@@ -234,7 +236,7 @@ button.tt-time:hover { color: var(--text); }
   .tt-h1 { font-size: 30px; }
   .tt-rail { order: 2; }
   .ss-steps, .ss-cards { grid-template-columns: 1fr; }
-  .ss-cards-1 li { grid-template-columns: 1fr; }
+  .ss-section-main .ss-cards li { grid-template-columns: 1fr; }
   .ss-footer-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
   .tt { padding: 16px; }
 }
