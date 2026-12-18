@@ -429,11 +429,14 @@ async function handlePay(request, env, url) {
     const successUrl = `${baseUrl(request, env)}/api/pay/return?plan=${encodeURIComponent(tier)}`;
     const client = waffoClient(cfg);
     let session;
+    // storeId belongs on every session, guest or signed-in: without it the provider
+    // cannot tell which store the checkout belongs to and rejects the create call.
     const sessionParams = (withCoupon) => ({
+      storeId: cfg.storeId, productId: product, currency: "USD", successUrl, metadata,
+      ...(withCoupon && couponId ? { couponId } : {}),
       ...(account
-        ? { storeId: cfg.storeId, buyerIdentity: account.id, buyerEmail: account.email, lockBuyerEmail: true }
+        ? { buyerIdentity: account.id, buyerEmail: account.email, lockBuyerEmail: true }
         : {}),
-      productId: product, currency: "USD", successUrl, metadata, ...(withCoupon && couponId ? { couponId } : {}),
     });
     try {
       session = account
