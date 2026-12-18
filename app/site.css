@@ -31,7 +31,7 @@ a { color: var(--accent); text-underline-offset: 3px; }
    action a real control height at every width (recipe.css keeps its look). */
 .ss-primary { display: inline-flex; align-items: center; justify-content: center; gap: 6px; box-sizing: border-box; min-height: 48px; padding: 10px 16px; font: 600 17px var(--font-text); text-decoration: none; text-align: center; }
 .ss-container { max-width: 1200px; margin: 0 auto; padding: 0 24px; box-sizing: border-box; }
-h1, h2 { text-wrap: balance; }
+h1, h2, h3 { text-wrap: balance; }
 
 /* header: one row at every width — brand, the two main links, the Guides
    menu, the account */
@@ -171,7 +171,7 @@ button.tt-time:hover { color: var(--text); }
 .ss-section-grid.ss-section-wide:not(:has(> .ss-table-wrap)) .ss-section-main { grid-column: 1 / -1; max-width: var(--measure-heading); margin-inline: auto; }
 .ss-section-main h2 { font: 700 30px/1.2 var(--font-display); margin: 0 0 12px; max-width: var(--measure-heading); }
 .ss-section-main h3 { font-size: 18px; margin: 0 0 4px; }
-.ss-lede { margin: 0 0 20px; max-width: var(--measure); }
+.ss-lede { margin: 0 0 20px; max-width: var(--measure); text-wrap: balance; }
 .ss-steps, .ss-cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
 .ss-steps { grid-template-columns: minmax(0, 1fr); counter-reset: step; }
 .ss-steps li { counter-increment: step; background: var(--surface-alt); border-radius: var(--radius-btn); padding: 16px 20px; display: grid; grid-template-columns: 28px minmax(0, 1fr); column-gap: 14px; row-gap: 2px; align-items: start; }

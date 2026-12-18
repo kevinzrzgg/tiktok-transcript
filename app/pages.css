@@ -6,7 +6,7 @@
    with the home sections (--measure / --measure-heading in globals.css) */
 .page h2 { max-width: var(--measure-heading); }
 .page p { max-width: var(--measure); }
-.page-lede { font-size: 20px; line-height: 1.5; max-width: var(--measure); margin: 0; color: var(--text-quiet); }
+.page-lede { font-size: 20px; line-height: 1.5; max-width: 880px; margin: 0; color: var(--text-quiet); text-wrap: balance; }
 .page-intro { margin-bottom: 48px; }
 .page h2 { font: 700 28px/1.2 var(--font-display); margin: 0 0 14px; }
 .page h3 { font-size: 20px; margin: 28px 0 8px; }
@@ -57,7 +57,7 @@
 
 /* pricing */
 .plans-block { margin-bottom: 24px; }
-.plans-lede { max-width: var(--measure); }
+.plans-lede { max-width: 880px; text-wrap: balance; }
 /* two plan cards per row keeps every card's reading text at a comfortable
    measure (~45-90 characters a line) instead of squeezing it into ~230px */
 .plan-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin: 24px 0; }
