@@ -13,7 +13,7 @@
     {
       "id": "cloud-path",
       "title": "On our server",
-      "body": "Paid plans sell cloud audio minutes. A minute sends your input to our server, where a stronger cloud model transcribes it with higher accuracy on hard audio and returns the same timestamped transcript. The input is not kept once the job finishes, and the transcript belongs to you."
+      "body": "Paid plans sell cloud audio minutes. Only the paid cloud lane sends anything to the server, and cloud uploads are deleted within 7 days. A minute sends your input to our server, where a stronger cloud model transcribes it with higher accuracy on hard audio and returns the same timestamped transcript — and the transcript belongs to you."
     },
     {
       "id": "timestamps",

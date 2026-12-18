@@ -36,11 +36,11 @@ function TranscriptSample() {
   const lines: [string, string][] = [
     ["00:04", "Okay, so here is the trick nobody tells you about."],
     ["00:09", "Save the clip first, then drop the file in — that is it."],
-    ["00:16", "The whole transcript comes back with timestamps like these."],
+    ["00:16", "Every phrase comes back stamped with the second it starts."],
   ];
   const srtLines: [string, string][] = [
     ["1", "00:00:04,000 --> 00:00:08,900 — Okay, so here is the trick nobody tells you about."],
-    ["2", "00:00:09,200 --> 00:00:13,400 — Save the clip first, then drop the file in — that is it."],
+    ["2", "00:00:16,000 --> 00:00:20,400 — Every phrase comes back stamped with the second it starts."],
   ];
   return (
     <figure className="ss-sample">

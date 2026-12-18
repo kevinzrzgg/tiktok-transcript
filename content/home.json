@@ -53,7 +53,7 @@
     {
       "id": "real-example",
       "title": "Real example: a timestamped transcript result",
-      "body": "Here is what a finished TikTok transcript free run returns — every line timed, ready to search, copy or download."
+      "body": "The sample below is the tool's own output for a saved 42-second clip: the lines of speech it hears, in the order it hears them."
     },
     {
       "id": "export-free",
@@ -77,7 +77,7 @@
     {
       "id": "cloud-minutes",
       "title": "Only one step uses Pro: cloud minutes",
-      "body": "Everything above stays free. The one paid step is optional: when a file is too long to wait for on your device, the Pro plan sells cloud minutes that transcribe it on our server instead — the same full script, much faster, uploaded once and never stored. The figures below come from the live plan catalog, and the [pricing page](/pricing/) lists every plan."
+      "body": "Everything above stays free. The one paid step is optional: when a file is too long to wait for on your device, the Pro plan sells cloud minutes that transcribe it on our server instead — the same full script, much faster. Only the paid cloud lane sends anything to the server, and cloud uploads are deleted within 7 days. The figures below come from the live plan catalog, and the [pricing page](/pricing/) lists every plan."
     },
     {
       "id": "free-faq",
@@ -209,7 +209,7 @@
     {
       "id": "file-not-link",
       "title": "A saved file beats a public link",
-      "body": "Most transcript tools start by asking for a public TikTok link, and that breaks exactly when you need them most. This tool never asks for a link: it reads the audio track of the video file you already saved.",
+      "body": "Most transcript tools start by asking for a public TikTok link, and that breaks exactly when you need them most.",
       "table": {
         "caption": "Where each kind of tool stops",
         "columns": ["", "A link-based tool", "This tool — file-based"],

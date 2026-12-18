@@ -94,7 +94,7 @@
             "recordKey": "limit-where"
           },
           {
-            "cells": ["Your file", "Never leaves your device", "Sent only for the paid job, not kept after it finishes"],
+            "cells": ["Your file", "Never leaves your device", "Only the paid cloud lane sends anything to the server, and cloud uploads are deleted within 7 days."],
             "status": "working",
             "recordKey": "limit-file"
           },
@@ -206,7 +206,7 @@
     },
     {
       "question": "Will my video be uploaded anywhere?",
-      "answer": "Not on the free tool. The transcription happens inside your browser and nothing is sent to any server. Only the paid cloud minutes send your input to the site's server, and it is not kept after the job finishes."
+      "answer": "Not on the free tool. The transcription happens inside your browser and nothing is sent to any server. Only the paid cloud lane sends anything to the server, and cloud uploads are deleted within 7 days."
     },
     {
       "question": "What languages does it understand?",
