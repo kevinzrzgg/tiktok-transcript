@@ -16,7 +16,7 @@
   --bad: #e88a7c; --bad-ink: #2b0f0a; --bad-soft: rgba(232, 138, 124, .13); --bad-line: rgba(232, 138, 124, .45);
   --danger: #e88a7c; --focus: #6ee7a8;
   --space-related: 16px; --space-group: 32px; --space-section: 64px;
-  --type-display: 44px; --type-title: 30px; --type-heading: 22px; --type-lead: 20px;
+  --type-display: 36px; --type-title: 30px; --type-heading: 22px; --type-lead: 20px;
   --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px; --space-6: 32px; --space-7: 48px; --space-8: 64px;
   --radius: 14px; --radius-btn: 10px; --radius-control: 10px;
   --font-text: "Public Sans", system-ui, sans-serif;
@@ -66,7 +66,7 @@ h1, h2 { text-wrap: balance; }
 .ss-footer-group a { color: var(--text-quiet); text-decoration: none; padding: 4px 0; display: inline-block; min-height: 24px; }
 .ss-footer-group a:hover { text-decoration: underline; color: var(--text); }
 .ss-footer-small { margin-top: 40px; padding-top: 16px; font-size: 15px; color: var(--text-quiet); display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
-.ss-footer-small p { margin: 0; max-width: 720px; }
+.ss-footer-small p { margin: 0; max-width: var(--measure); }
 .ss-footer-small a { color: var(--text-quiet); font-weight: 600; }
 .ss-footer-small a:hover { color: var(--text); }
 
@@ -78,8 +78,8 @@ h1, h2 { text-wrap: balance; }
 .tt-band .ss-container { max-width: 948px; margin-left: auto; margin-right: auto; }
 .tt-band .ss-container .tt-h1 { text-align: center; }
 .tt-grid { display: grid; grid-template-columns: 7fr 5fr; gap: 32px; align-items: start; }
-.tt-h1 { font: 700 clamp(30px, 3.4vw, 40px)/1.15 var(--font-display); letter-spacing: -.01em; margin: 0 0 12px; }
-.tt-lede { max-width: 640px; margin: 0 0 8px; }
+.tt-h1 { font: 700 var(--type-display)/1.15 var(--font-display); letter-spacing: -.01em; margin: 0 0 12px; }
+.tt-lede { max-width: var(--measure); margin: 0 0 8px; }
 .tt-updated { margin: 0 0 20px; font-size: 0.875rem; color: var(--text-quiet); }
 .tt-updated time { font-variant-numeric: tabular-nums; }
 .tt-rail figure { margin: 0; }
@@ -94,7 +94,7 @@ h1, h2 { text-wrap: balance; }
 /* tool */
 .tt { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
 /* the tool's helper texts share the page's reading measure inside the 858px drop box */
-.tt .tool-hint, .tt .result-title, .tt .empty-note { max-width: 700px; }
+.tt .tool-hint, .tt .result-title, .tt .empty-note { max-width: var(--measure); }
 .tt-form { display: grid; }
 .tt-heading { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; }
 .tt-drop { display: grid; justify-items: center; align-content: center; gap: var(--space-2); border: 2px dashed var(--line-strong); border-radius: var(--radius-btn); padding: 22px; text-align: center; transition: border-color .15s, background .15s; cursor: pointer; }
@@ -163,19 +163,24 @@ button.tt-time:hover { color: var(--text); }
 /* sections */
 .ss-section { padding: 56px 0; }
 .ss-section.is-aside { background: var(--surface); }
-.ss-section-grid { display: grid; grid-template-columns: minmax(0, 700px) minmax(0, 1fr); gap: 32px; align-items: start; }
-.ss-section-main h2 { font: 700 30px/1.2 var(--font-display); margin: 0 0 12px; }
+.ss-section-grid { display: grid; grid-template-columns: minmax(0, var(--measure-heading)) minmax(0, 1fr); gap: 32px; align-items: start; }
+.ss-section-main h2 { font: 700 30px/1.2 var(--font-display); margin: 0 0 12px; max-width: var(--measure-heading); }
 .ss-section-main h3 { font-size: 18px; margin: 0 0 4px; }
-.ss-lede { margin: 0 0 20px; max-width: 700px; }
+.ss-lede { margin: 0 0 20px; max-width: var(--measure); }
 .ss-steps, .ss-cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
 .ss-steps { grid-template-columns: minmax(0, 1fr); counter-reset: step; }
 .ss-steps li { counter-increment: step; background: var(--surface-alt); border-radius: var(--radius-btn); padding: 16px 20px; display: grid; grid-template-columns: 28px minmax(0, 1fr); column-gap: 14px; row-gap: 2px; align-items: start; }
 .is-aside .ss-steps li, .is-aside .ss-cards li { background: var(--surface); }
 .ss-steps li::before { content: counter(step); display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-weight: 600; align-self: start; }
-.ss-steps p, .ss-cards p { margin: 0; }
+.ss-steps p, .ss-cards p { margin: 0; max-width: var(--measure); }
+.ss-steps h3, .ss-cards h3 { max-width: var(--measure); }
 .ss-steps h3 { grid-column: 2; margin-top: 3px; }
 .ss-steps p { grid-column: 2; margin-top: 4px; }
 .ss-cards li { background: var(--surface-alt); border-radius: var(--radius-btn); padding: 16px 20px; }
+/* a one-column card list of long items reads as a wall: give each item's bold
+   lead its own column beside the body so the list scans left to right (the
+   finding on /'s "In the TXT file…" list). */
+.ss-cards-1 li { display: grid; grid-template-columns: 220px minmax(0, 1fr); column-gap: 28px; row-gap: 2px; align-items: baseline; }
 .ss-table-wrap { overflow-x: auto; }
 .ss-table { width: 100%; border-collapse: collapse; font-size: 16px; font-variant-numeric: tabular-nums; }
 .ss-table caption { text-align: left; color: var(--text-quiet); font-size: 15px; padding-bottom: 8px; }
@@ -186,7 +191,7 @@ button.tt-time:hover { color: var(--text); }
 .is-aside .ss-sample { background: var(--surface); }
 .ss-sample-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 16px; background: var(--surface); border-bottom: 1px solid var(--line); font: 600 14px var(--font-text); color: var(--text-quiet); }
 .ss-sample-lines { padding: 14px 16px 4px; font: 15px/1.6 ui-monospace, Menlo, Consolas, monospace; }
-.ss-sample-lines p { margin: 0 0 8px; }
+.ss-sample-lines p { margin: 0 0 8px; max-width: var(--measure); }
 .ss-sample-ts { color: var(--accent); font-weight: 600; margin-right: 10px; }
 .ss-sample-actions { display: flex; flex-wrap: wrap; gap: 8px; padding: 6px 16px 0; }
 .ss-sample-chip { display: inline-flex; align-items: center; min-height: 28px; padding: 2px 12px; border: 1px solid var(--accent-line); border-radius: 999px; color: var(--accent-ink); font: 600 13px var(--font-text); }
@@ -195,10 +200,10 @@ button.tt-time:hover { color: var(--text); }
 .ss-faq details { background: var(--surface-alt); border-radius: var(--radius-btn); padding: 4px 16px; }
 .ss-faq summary { font-weight: 600; cursor: pointer; padding: 10px 0; min-height: 44px; box-sizing: border-box; }
 .ss-faq summary:hover { text-decoration: underline; }
-.ss-faq p { margin: 0 0 8px; max-width: 700px; }
+.ss-faq p { margin: 0 0 8px; max-width: var(--measure); }
 .ss-closing { background: var(--surface); }
-.ss-closing h2 { font: 700 30px var(--font-display); margin: 0 0 8px; max-width: 700px; }
-.ss-closing p { margin: 0 0 20px; max-width: 700px; }
+.ss-closing h2 { font: 700 30px var(--font-display); margin: 0 0 8px; max-width: var(--measure-heading); }
+.ss-closing p { margin: 0 0 20px; max-width: var(--measure); }
 .ss-btn { font: 600 17px var(--font-text); border-radius: var(--radius-btn); min-height: 48px; padding: 10px 24px; display: inline-flex; align-items: center; text-decoration: none; cursor: pointer; }
 .ss-btn-primary { background: var(--accent); color: var(--on-accent); border: 2px solid var(--accent); }
 .ss-btn-primary:hover { background: #57c68e; border-color: #57c68e; }
@@ -206,7 +211,7 @@ button.tt-time:hover { color: var(--text); }
 .ss-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 
 /* reading measure: the hero lede otherwise runs the full container (~120 characters a line) */
-.tt-hero-intro p { max-width: 700px; }
+.tt-hero-intro p { max-width: var(--measure); }
 /* the intro sits below the tool band, centered on the same 948px measure the
    band's container keeps (owner: 要放在中间), so the tool gets the first screen
    and the lede stays on the band's edge. */
@@ -229,6 +234,7 @@ button.tt-time:hover { color: var(--text); }
   .tt-h1 { font-size: 30px; }
   .tt-rail { order: 2; }
   .ss-steps, .ss-cards { grid-template-columns: 1fr; }
+  .ss-cards-1 li { grid-template-columns: 1fr; }
   .ss-footer-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
   .tt { padding: 16px; }
 }
