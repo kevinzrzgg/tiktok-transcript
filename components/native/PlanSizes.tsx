@@ -10,6 +10,10 @@ export type PlanSizeRow = {
   minutes: string;
   price: string;
   perMinute: string;
+  /** Full spec line used in place of the "minutes · perMinute" template when
+   * the allowance is already said on the card and the spec line says something
+   * new instead (an example, a limit). */
+  spec?: string;
   /** The change the visitor feels first, in their words; specs sit in small print under it. */
   benefit?: string;
   note?: string;
@@ -93,7 +97,7 @@ export default function PlanSizes({
                 </p>
               )}
               <p className="plan-size-specs">
-                <strong>{chosen.label}</strong> · {chosen.minutes} · {chosen.perMinute}
+                <strong>{chosen.label}</strong> · {chosen.spec ?? <>{chosen.minutes} · {chosen.perMinute}</>}
               </p>
               {rows.length > 1
                 ? rows
@@ -104,7 +108,8 @@ export default function PlanSizes({
                         className="plan-size-specs plan-period-alt"
                         htmlFor={`${name}-${r.tier}`}
                       >
-                        <strong>{r.label}</strong> · {r.minutes} · {r.price} · {r.perMinute}
+                        <strong>{r.label}</strong> ·{" "}
+                        {r.spec ? <>{r.price} · {r.spec}</> : <>{r.minutes} · {r.price} · {r.perMinute}</>}
                       </label>
                     ))
                 : null}
