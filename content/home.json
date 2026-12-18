@@ -3,7 +3,7 @@
   "description": "Turn the TikTok video file you saved into a transcript with timestamps, free and without sign-up. The TikTok transcript download comes as TXT, SRT or VTT, and nothing is uploaded to a server.",
   "h1": "TikTok Transcript",
   "updated": "13 December 2026",
-  "heroText": "Upload the video file you saved, get the words. Tiktok Transcript works on a TikTok video that is already on your device — no public link needed. Even when the link is dead, the captions are missing or the video is private, the audio track still plays on your device, and that is all the tool reads: it turns that sound into a full, searchable transcript with timestamps — free, with no sign-up. It accepts MP4, MOV, WEBM, M4A and WAV files and never uploads your file, so a video you would rather keep to yourself stays that way. Copy the transcript straight away or download it as TXT, SRT or VTT.",
+  "heroText": "The free TikTok transcript generator that works on the video file you already saved: drop the file in, and the full script comes back with timestamps — on your device, nothing uploaded.",
   "ctas": [
     {
       "label": "Transcribe my TikTok video",
@@ -17,6 +17,91 @@
     }
   ],
   "sections": [
+    {
+      "id": "free-version",
+      "title": "What the free version does: full script, on your device",
+      "body": "This free TikTok transcript generator runs the whole job in your browser: you give it the video file you saved, it listens to the audio track and returns the full script with timestamps — no sign-up, no watermark, nothing uploaded. A TikTok transcript free run costs nothing and has no daily count, and the transcript is yours to copy or download the moment it finishes.",
+      "aside": {
+        "table": {
+          "caption": "The free run, feature by feature",
+          "columns": ["", "The free version"],
+          "rows": [
+            { "cells": ["Input", "The MP4, MOV, WEBM, M4A or WAV file you saved"] },
+            { "cells": ["Output", "The full script with timestamps — searchable, quotable text"] },
+            { "cells": ["Where it runs", "In your browser — the video is never uploaded"] },
+            { "cells": ["Sign-up", "None — no account, no email"] },
+            { "cells": ["Exports", "TXT, SRT and VTT downloads, free"] }
+          ]
+        }
+      }
+    },
+    {
+      "id": "why-save-video",
+      "title": "Why save the video first: the trade for free and private",
+      "body": "Saving the video to your device is the one small step this tool asks for, and it is the trade that keeps the TikTok transcript free: your browser can read the file's audio track directly, so there is no server bill to pass on and no upload to wait for. A link-based generator instead has to fetch the video from TikTok's servers — which is exactly where those tools stop working, on private, removed or caption-less videos. [How to save the clip in one tap](/how-to-get-tiktok-transcript/) is a 30-second read.",
+      "items": [
+        {
+          "title": "Free, because nothing is uploaded",
+          "body": "On-device transcription spends no cloud minutes, so the run can stay free."
+        },
+        {
+          "title": "Private, because the file never leaves",
+          "body": "A video you would rather keep to yourself is processed on your device and stays there."
+        }
+      ]
+    },
+    {
+      "id": "real-example",
+      "title": "Real example: a timestamped transcript result",
+      "body": "Here is what a finished TikTok transcript free run returns — every line timed, ready to search, copy or download."
+    },
+    {
+      "id": "export-free",
+      "title": "TXT, SRT, VTT all export free",
+      "body": "Every export is part of the free TikTok transcript: the same finished run saves as TXT, SRT or VTT, and none of the three formats is held back for paying users. Pick the one the next program expects and download it straight away.",
+      "items": [
+        {
+          "title": "TXT, free",
+          "body": "One line per spoken phrase, each opening with its timestamp — for reading, searching and pasting."
+        },
+        {
+          "title": "SRT, free",
+          "body": "Numbered caption blocks with exact start and end times — for video editors and players."
+        },
+        {
+          "title": "VTT, free",
+          "body": "The same cues in WebVTT — for HTML5 video and YouTube caption uploads."
+        }
+      ]
+    },
+    {
+      "id": "cloud-minutes",
+      "title": "Only one step uses Pro: cloud minutes",
+      "body": "Everything above stays free. The one paid step is optional: when a file is too long to wait for on your device, the Pro plan sells cloud minutes that transcribe it on our server instead — the same full script, much faster, uploaded once and never stored. The figures below come from the live plan catalog, and the [pricing page](/pricing/) lists every plan."
+    },
+    {
+      "id": "free-faq",
+      "title": "Free allowance FAQ",
+      "body": "The short answers about the TikTok transcript free allowance.",
+      "items": [
+        {
+          "title": "Is the TikTok transcript generator really free?",
+          "body": "Yes — the on-device run is free with no account, no watermark and no daily count, and the TXT, SRT and VTT downloads are free too."
+        },
+        {
+          "title": "How long can my video be?",
+          "body": "The free run transcribes videos up to 10 minutes long on your device. Longer files can use Pro's cloud minutes instead, or you can split the clip and run each part free."
+        },
+        {
+          "title": "Do I need to sign up?",
+          "body": "No. The free TikTok transcript generator needs no account and asks for no email — drop in the file and read the words."
+        },
+        {
+          "title": "What exactly costs money?",
+          "body": "Only cloud minutes: the optional Pro step that transcribes your file on our server. Everything that runs on your device stays free."
+        }
+      ]
+    },
     {
       "id": "how-it-works",
       "title": "Three steps to download a transcript file",
@@ -176,7 +261,7 @@
       "items": [
         {
           "title": "What Pro sells",
-          "body": "Cloud audio minutes: $9 a month buys 120 minutes, bought on checkout, with no free cloud trial — cloud minutes are what the plans sell."
+          "body": "Cloud audio minutes, bought on checkout, with no free cloud trial — cloud minutes are what the plans sell, priced from the live catalog in the [cloud minutes section](#cloud-minutes) above."
         },
         {
           "title": "What competitors charge",

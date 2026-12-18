@@ -5,6 +5,7 @@ import { siteConfig as config } from "@/lib/site-config";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import TranscriptTool from "./TranscriptTool";
 import RecoveryOffer from "./RecoveryOffer";
+import CloudMinutesFromContract from "./CloudMinutesFromContract";
 import { uiStringsFor } from "@/lib/ui-strings";
 
 const ui = uiStringsFor("en");
@@ -102,6 +103,7 @@ function SectionBlock({ section, index, media }: { section: Section; index: numb
         <div className="ss-section-main">
           <h2 id={`${section.id}-h`}>{section.title}</h2>
           {section.body ? <p className="ss-lede"><Rich text={section.body} /></p> : null}
+          {section.id === "cloud-minutes" ? <CloudMinutesFromContract /> : null}
           {section.steps ? (
             <ol className="ss-steps">{section.steps.map((step, i) => (
               <li key={i}><h3>{typeof step === "string" ? `Step ${i + 1}` : step.title}</h3><p><Rich text={typeof step === "string" ? step : step.body} /></p></li>
@@ -112,7 +114,7 @@ function SectionBlock({ section, index, media }: { section: Section; index: numb
               <li key={i}><h3>{typeof item === "string" ? "" : item.title}</h3><p><Rich text={typeof item === "string" ? item : item.body} /></p></li>
             ))}</ul>
           ) : null}
-          {section.id === "what-you-get" ? <TranscriptSample /> : null}
+          {section.id === "real-example" ? <TranscriptSample /> : null}
         </div>
         {media ? (
           <figure className="ss-figure">
