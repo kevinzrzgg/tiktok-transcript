@@ -164,6 +164,11 @@ button.tt-time:hover { color: var(--text); }
 .ss-section { padding: 56px 0; }
 .ss-section.is-aside { background: var(--surface); }
 .ss-section-grid { display: grid; grid-template-columns: minmax(0, var(--measure-heading)) minmax(0, 1fr); gap: 32px; align-items: start; }
+/* a section with nothing beside its prose never leaves an empty right half:
+   its main column spans the line and centres on the container (the 80ch column
+   centred, as components/Layout.tsx's Section keeps). Sections that do have a
+   table beside the prose keep that rail. */
+.ss-section-grid.ss-section-wide:not(:has(> .ss-table-wrap)) .ss-section-main { grid-column: 1 / -1; max-width: var(--measure-heading); margin-inline: auto; }
 .ss-section-main h2 { font: 700 30px/1.2 var(--font-display); margin: 0 0 12px; max-width: var(--measure-heading); }
 .ss-section-main h3 { font-size: 18px; margin: 0 0 4px; }
 .ss-lede { margin: 0 0 20px; max-width: var(--measure); }
