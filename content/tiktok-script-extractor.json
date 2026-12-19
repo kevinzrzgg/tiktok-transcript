@@ -45,19 +45,19 @@
     },
     {
       "id": "read-three-lines",
-      "title": "Read the first three lines by timestamp",
-      "body": "Read down the left column for the start times. At 00:04 the speaker starts a new sentence, so the opening line ends with “fix”. To check the wording, search for “three seconds” in the script and select the timestamp to replay that part.",
+      "title": "Read the next three lines by timestamp",
+      "body": "Read down the left column for the start times. The opening line you saw above runs until 00:04, where the speaker starts a new sentence — that is why it ends with “fix”. To check the wording of any line, search for a phrase you remember in the script and select the timestamp to replay that part.",
       "lines": [
-        { "time": "00:00", "text": "If your videos die after three seconds, this is the fix" },
         { "time": "00:04", "text": "The hook is a line, not a frame" },
-        { "time": "00:09", "text": "Say the payoff early, then earn it back" }
+        { "time": "00:09", "text": "Say the payoff early, then earn it back" },
+        { "time": "00:14", "text": "Cut the tangent, land the callback" }
       ]
     },
     {
       "id": "copy-opening-line",
       "title": "Copy the opening line without the timecode",
-      "body": "In your own script, select just the words to the right of the timestamp. For this example, use Copy below to get the first sentence without 00:00.",
-      "copyText": "If your videos die after three seconds, this is the fix"
+      "body": "In your own script, select just the words to the right of the timestamp. For this example, use Copy below to get the 00:09 line without its timestamp.",
+      "copyText": "Say the payoff early, then earn it back"
     },
     {
       "id": "private-and-free",
