@@ -1,3 +1,4 @@
+import CopyLine from "./CopyLine.tsx";
 import { Fragment, type ReactNode } from "react";
 import config from "@/lib/site-config.json";
 import type { PageSection } from "@/lib/content";
@@ -31,6 +32,17 @@ export function SectionBody({ section }: { section: PageSection }) {
   return (
     <>
       {section.body ? <Prose text={section.body} /> : null}
+      {section.lines?.length ? (
+        <ol className="tt-lines doc-lines">
+          {section.lines.map(({ time, text }) => (
+            <li className="tt-line" key={time}>
+              <span>{time}</span>
+              <span className="tt-text">{text}</span>
+            </li>
+          ))}
+        </ol>
+      ) : null}
+      {section.copyText ? <CopyLine text={section.copyText} /> : null}
       {section.items?.length ? (
         section.items.every((it) => "title" in it && it.title) ? (
           <dl className="doc-list">

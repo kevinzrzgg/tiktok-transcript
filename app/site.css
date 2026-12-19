@@ -155,6 +155,10 @@ h1, h2, h3 { text-wrap: balance; }
 .tt-line + .tt-line { margin-top: 2px; }
 .tt-time { color: var(--text-quiet); font-variant-numeric: tabular-nums; padding: 4px 0; background: none; border: 0; font: inherit; text-align: left; cursor: pointer; min-height: 44px; box-sizing: border-box; text-decoration: underline; align-self: start; }
 button.tt-time:hover { color: var(--text); }
+.doc-lines { max-height: none; }
+.doc-lines .tt-line:first-child { background: var(--accent-soft); border-radius: var(--radius-btn); }
+.doc-lines .tt-line span:first-child { font-variant-numeric: tabular-nums; color: var(--text-quiet); }
+.doc-copyline-text { user-select: all; font-weight: 600; }
 .tt-text { overflow-wrap: anywhere; }
 .tt-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .tt-actions .tt-btn-quiet { min-height: 44px; }

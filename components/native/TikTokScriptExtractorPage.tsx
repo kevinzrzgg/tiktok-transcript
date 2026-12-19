@@ -45,10 +45,13 @@ export default function TikTokScriptExtractorPage({ content: c }: { content?: Pa
   return (
     <SiteChrome config={config} path="/tiktok-script-extractor/">
     <div className="page doc-page">
-      <PageIntro content={page} />
-      <PageCtas ctas={page.ctas} />
+      <PageIntro content={page} lead={content.toolHint} />
       {/* TranscriptTool carries the page's #tool anchor itself. */}
       <TranscriptTool ui={ui} language="en" />
+      <div className="ss-container">
+        <p>{page.heroText}</p>
+      </div>
+      <PageCtas ctas={page.ctas} />
       <DocBody sections={sections} />
       {page.faq?.length ? <FaqList faq={page.faq} /> : null}
       <BackToTool line={ui.closingLineOwn}>{ui.closingAction}</BackToTool>

@@ -2,7 +2,8 @@
   "title": "TikTok Script Extractor — From a Saved Video File",
   "description": "Extract the spoken script from a saved TikTok video file — MP4, MOV, WEBM, M4A or WAV. Timestamped, searchable text. Free, no sign-up, runs on your device.",
   "h1": "TikTok Script Extractor",
-  "heroText": "You saved a TikTok video to your device — now get the words out of it. Drop the file in below (MP4, MOV, WEBM, M4A or WAV) and the extractor pulls out the complete spoken script as timestamped text. No public link is needed, so it works even when the original link is dead or the video is private.",
+  "toolHint": "Choose a saved video to get a timestamped script.",
+  "heroText": "You saved a TikTok video to your device — now get the words out of it. Drop the file in the extractor above (MP4, MOV, WEBM, M4A or WAV) and the extractor pulls out the complete spoken script as timestamped text. No public link is needed, so it works even when the original link is dead or the video is private.",
   "ctas": [
     {
       "label": "Extract my script",
@@ -22,22 +23,41 @@
     },
     {
       "id": "what-comes-out",
-      "title": "What comes out of the extractor",
-      "body": "One file in, one script out. Here is what a real result looks like — this is from a saved clip about writing hooks:",
+      "title": "Find the opening line in a saved clip",
+      "body": "Choose your saved video in the [TikTok script extractor](/tiktok-script-extractor/#tool) and start the transcription. Read the first row of the script. In this clip about writing hooks, the speaker starts right at 00:00:",
+      "lines": [
+        { "time": "00:00", "text": "If your videos die after three seconds, this is the fix" }
+      ],
       "items": [
         {
           "title": "Timestamped, searchable text",
-          "body": "Every spoken line lands with its timestamp, so \"00:00 If your videos die after three seconds, this is the fix — 00:04 The hook is a line, not a frame — 00:09 Say the payoff early, then earn it back\" is the shape of what you get. A search box above the script finds any phrase and jumps you to the moment it was said."
+          "body": "Every spoken line has a start time. If your clip opens with music or silence, the first timestamp may be later than 00:00. Use the search box above the script to find a phrase you remember, then select its timestamp to hear the words in context."
         },
         {
           "title": "Copy or download it",
           "body": "Copy the whole script to your clipboard, or download it as TXT for plain text, or SRT and VTT if you need timed files for an editor or a player."
         },
         {
-          "title": "One tap to your AI",
-          "body": "A copy-to-ChatGPT button hands the full script to a fresh chat, so you can go straight to rewriting the hooks, mapping the structure or picking the wording apart without copy-paste gymnastics."
+          "title": "Study the hook in context",
+          "body": "Paste the full script into a fresh ChatGPT conversation to map the structure or rewrite the hook. Ask which line makes the promise and where the speaker delivers on it."
         }
       ]
+    },
+    {
+      "id": "read-three-lines",
+      "title": "Read the first three lines by timestamp",
+      "body": "Read down the left column for the start times. At 00:04 the speaker starts a new sentence, so the opening line ends with “fix”. To check the wording, search for “three seconds” in the script and select the timestamp to replay that part.",
+      "lines": [
+        { "time": "00:00", "text": "If your videos die after three seconds, this is the fix" },
+        { "time": "00:04", "text": "The hook is a line, not a frame" },
+        { "time": "00:09", "text": "Say the payoff early, then earn it back" }
+      ]
+    },
+    {
+      "id": "copy-opening-line",
+      "title": "Copy the opening line without the timecode",
+      "body": "In your own script, select just the words to the right of the timestamp. For this example, use Copy below to get the first sentence without 00:00.",
+      "copyText": "If your videos die after three seconds, this is the fix"
     },
     {
       "id": "private-and-free",

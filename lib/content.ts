@@ -63,6 +63,11 @@ export type PageSection = {
   video?: PageVideo;
   table?: PageTable;
   steps?: { title: string; body: string; image?: PageImage }[];
+  // Verbatim spoken lines for a worked example: the timecode and the words,
+  // rendered as script lines like the tool's own result.
+  lines?: { time: string; text: string }[];
+  // A copyable takeaway line: rendered with a copy button, text without its timecode.
+  copyText?: string;
 };
 
 export type PageContent = {
