@@ -610,7 +610,7 @@
                   {
                     "type": "cards",
                     "variant": "titled paragraphs",
-                    "source": "no-captions"
+                    "source": "link-not-file"
                   },
                   {
                     "type": "cards",

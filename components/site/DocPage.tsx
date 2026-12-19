@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import type { PageContent, PageSection } from "@/lib/content";
 import { Prose, SectionBody, SectionTable } from "./Prose.tsx";
 
-type AnyContent = { h1: string; heroText: string; faq?: unknown };
+type AnyContent = { h1: string; heroText: string; hint?: string; faq?: unknown };
 
 export function FaqBlock({ c }: { c: AnyContent }) {
   const faq = c.faq as { question: string; answer: string }[] | undefined;
@@ -14,6 +14,7 @@ export function PageIntro({ content, lead }: { content: AnyContent; lead?: React
     <header className="page-intro">
       <h1>{content.h1}</h1>
       <p className="page-lede">{lead ?? <Prose text={content.heroText} />}</p>
+      {content.hint ? <p className="page-hint">{content.hint}</p> : null}
     </header>
   );
 }

@@ -8,6 +8,8 @@
 .page p { max-width: var(--measure); }
 .page-lede { font-size: 20px; line-height: 1.5; max-width: 880px; margin: 0; color: var(--text-quiet); text-wrap: balance; }
 .page-intro { margin-bottom: 48px; }
+/* the one short tool hint a tool/guide page may show after its H1 */
+.page-hint { margin: 10px 0 0; font-size: 15px; color: var(--text-quiet); }
 .page h2 { font: 700 28px/1.2 var(--font-display); margin: 0 0 14px; }
 .page h3 { font-size: 20px; margin: 28px 0 8px; }
 .page a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }

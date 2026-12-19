@@ -3,6 +3,7 @@
   "description": "Get a transcript from any TikTok video: save the video, upload it to the free tool, get timestamped text you can copy or export as TXT, SRT or VTT. TikTok transcripts are the written words of those videos.",
   "h1": "How to get a TikTok transcript",
   "heroText": "The fastest way is to save the TikTok video to your device, then upload the file to the free tool on the home page. It transcribes the video entirely in your own browser, with no account needed, and hands you timestamped text you can copy or export.",
+  "hint": "Pick the video you already saved on the home-page tool, and turn its speech into timestamped text on your own device.",
   "ctas": [
     {
       "label": "Get TikTok transcripts",
@@ -39,14 +40,9 @@
       ]
     },
     {
-      "id": "why-upload",
-      "title": "Why upload instead of pasting a link",
-      "body": "Link-based transcript tools ask you to tap Share in the TikTok app, choose Copy link (sometimes shown as a short link), and paste it into their site. Their servers then fetch the video from TikTok's servers — which only works for public videos, and which is exactly what TikTok's terms restrict third parties from doing. The upload route here is different: it works from your own saved copy of the video, so there is nothing to fetch and nothing to get blocked. If your starting point is a local file, the [TikTok video to text](/tiktok-video-to-text/) page walks through that flow directly. And when the deliverable is the spoken script itself rather than a full transcript, the [TikTok script extractor](/tiktok-script-extractor/) pulls it out of a saved file in one run."
-    },
-    {
-      "id": "no-captions",
-      "title": "The other ways and their limits",
-      "body": "Before upload tools, people got TikTok text by three other routes. Each has a hard limit.",
+      "id": "save-video-missing",
+      "title": "What if Save video is missing?",
+      "body": "When the share menu has no Save video option, the creator has turned saving off for that video. Before upload tools, people got TikTok text by three other routes. Each has a hard limit — and the surest fix is still a saved file: ask whoever shared the video for the original, which the sections below cover.",
       "items": [
         {
           "title": "TikTok's built-in auto captions",
@@ -61,6 +57,16 @@
           "body": "This fails on private videos, and even on public ones it depends on the tool's servers being able to reach TikTok — a route the platform does not authorize. Uploading your own saved copy has no such dependency."
         }
       ]
+    },
+    {
+      "id": "check-saved-copy",
+      "title": "Have a saved copy? Check it first",
+      "body": "The upload route works from your own saved copy of the video, so a minute of checking before you open the home-page tool saves a re-run. Confirm three things: the file plays in your device's player with sound — the free transcription runs in the browser itself and reads the audio, so a silent file gives back nothing; it is the video itself, not a screenshot or a cropped clip, so no words are missing at the start or the end; and you know what language the speech is in, because the tool's language selector needs it before transcribing. If any of these fails, ask whoever shared the video for the original file instead."
+    },
+    {
+      "id": "link-not-file",
+      "title": "Only have a link? Ask for the original file",
+      "body": "Link-based transcript tools ask you to tap Share in the TikTok app, choose Copy link (sometimes shown as a short link), and paste it into their site. Their servers then fetch the video from TikTok's servers — which only works for public videos, and which is exactly what TikTok's terms restrict third parties from doing. The upload route here is different: it works from your own saved copy, so there is nothing to fetch and nothing to get blocked. So if all you have is a link, ask the person who shared the video for the original file, or save it yourself if you can view it. If your starting point is a local file, the [TikTok video to text](/tiktok-video-to-text/) page walks through that flow directly. And when the deliverable is the spoken script itself rather than a full transcript, the [TikTok script extractor](/tiktok-script-extractor/) pulls it out of a saved file in one run."
     },
     {
       "id": "formats",
