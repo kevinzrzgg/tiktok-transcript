@@ -16,7 +16,7 @@
   --bad: #e88a7c; --bad-ink: #2b0f0a; --bad-soft: rgba(232, 138, 124, .13); --bad-line: rgba(232, 138, 124, .45);
   --danger: #e88a7c; --focus: #6ee7a8;
   --space-related: 16px; --space-group: 32px; --space-section: 64px;
-  --type-display: 36px; --type-title: 30px; --type-heading: 22px; --type-lead: 20px;
+  --type-display: clamp(2.0736rem, 1.8236rem + 1.0255vw, 2.7466rem); --type-title: 30px; --type-heading: 22px; --type-lead: 20px;
   --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px; --space-6: 32px; --space-7: 48px; --space-8: 64px;
   --radius: 14px; --radius-btn: 10px; --radius-control: 10px;
   --font-text: "Public Sans", system-ui, sans-serif;
@@ -78,7 +78,7 @@ h1, h2, h3 { text-wrap: balance; }
 .tt-band .ss-container { max-width: 948px; margin-left: auto; margin-right: auto; }
 .tt-band .ss-container .tt-h1 { text-align: center; }
 .tt-grid { display: grid; grid-template-columns: 7fr 5fr; gap: 32px; align-items: start; }
-.tt-h1 { font: 700 var(--type-display)/1.15 var(--font-display); letter-spacing: -.01em; margin: 0 0 12px; }
+.tt-h1 { font: 700 var(--text-display)/1.15 var(--font-display); letter-spacing: -.01em; margin: 0 0 12px; }
 .tt-lede { max-width: var(--measure); margin: 0 0 8px; }
 .tt-updated { margin: 0 0 20px; font-size: 0.875rem; color: var(--text-quiet); }
 .tt-updated time { font-variant-numeric: tabular-nums; }
@@ -246,7 +246,7 @@ button.tt-time:hover { color: var(--text); }
   .ss-bar { gap: 10px; }
   .tt-band { padding: 16px 0 24px; }
   .tt-grid, .ss-section-grid { grid-template-columns: 1fr; }
-  .tt-h1 { font-size: 30px; }
+  .tt-h1 { font-size: var(--type-title); }
   .tt-rail { order: 2; }
   .ss-steps, .ss-cards { grid-template-columns: 1fr; }
   .ss-section-main .ss-cards li { grid-template-columns: 1fr; }
