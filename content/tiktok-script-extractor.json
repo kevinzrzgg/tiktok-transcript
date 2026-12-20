@@ -54,10 +54,10 @@
       ]
     },
     {
-      "id": "copy-opening-line",
-      "title": "Copy the opening line without the timecode",
-      "body": "In your own script, select just the words to the right of the timestamp. For this example, use Copy below to get the 00:09 line without its timestamp.",
-      "copyText": "Say the payoff early, then earn it back"
+      "id": "copy-closing-line",
+      "title": "Copy the closing line without the timecode",
+      "body": "In your own script, select just the words to the right of the timestamp. For this example, use Copy below to get the closing line of the same script — the line where the speaker hands the hook over to you — without its timestamp.",
+      "copyText": "Now take this hook and make it yours"
     },
     {
       "id": "private-and-free",

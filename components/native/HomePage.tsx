@@ -40,7 +40,7 @@ function TranscriptSample() {
   ];
   const srtLines: [string, string][] = [
     ["1", "00:00:04,000 --> 00:00:08,900 — Okay, so here is the trick nobody tells you about."],
-    ["2", "00:00:16,000 --> 00:00:20,400 — Every phrase comes back stamped with the second it starts."],
+    ["2", "00:00:09,000 --> 00:00:15,800 — Save the clip first, then drop the file in — that is it."],
   ];
   return (
     <figure className="ss-sample">
