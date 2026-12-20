@@ -51,7 +51,7 @@
 }
 
 /* Home sections: a section with a rail (hero figure or aside table) sits beside it; a section with nothing beside spans the full line. */
-:root { --measure: 580px; --measure-heading: 700px; }
+:root { --measure: 700px; --measure-heading: 700px; }
 .ss-section-grid { display: grid; grid-template-columns: minmax(0, var(--measure-heading)) minmax(0, 1fr); gap: var(--spacing-group, 32px); align-items: start; }
 .ss-section-grid.ss-section-wide { grid-template-columns: minmax(0, 1fr); }
 @media (max-width: 900px) {
