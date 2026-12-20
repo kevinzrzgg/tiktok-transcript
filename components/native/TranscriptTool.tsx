@@ -65,6 +65,7 @@ export default function TranscriptTool({ ui, language = "en" }: { ui: Transcript
   const [status, setStatus] = useState<Status>("idle");
   const [stage, setStage] = useState<Stage>("decoding");
   const [elapsed, setElapsed] = useState(0);
+  const [etaSeconds, setEtaSeconds] = useState<number | null>(null);
   const [progress, setProgress] = useState(0);
   const [duration, setDuration] = useState(0);
   const [lines, setLines] = useState<TranscriptLine[]>([]);
@@ -185,6 +186,7 @@ export default function TranscriptTool({ ui, language = "en" }: { ui: Transcript
     const probe = document.createElement("video");
     const url = URL.createObjectURL(picked);
     const finish = (seconds: number) => {
+      durationRef.current = seconds;
       URL.revokeObjectURL(url);
       probe.removeAttribute("src");
       probe.load();
@@ -213,7 +215,7 @@ export default function TranscriptTool({ ui, language = "en" }: { ui: Transcript
     const controller = new AbortController();
     abortRef.current = controller;
     audioRef.current?.pause();
-    setError(null); setLines([]); setStatus("working"); setStage("decoding"); setProgress(4); setElapsed(0);
+    setError(null); setLines([]); setStatus("working"); setStage("decoding"); setProgress(4); setElapsed(0); setEtaSeconds(null);
     startedAt.current = performance.now();
     if (timerRef.current) clearInterval(timerRef.current);
     timerRef.current = setInterval(() => {
@@ -222,6 +224,10 @@ export default function TranscriptTool({ ui, language = "en" }: { ui: Transcript
       if (stageRef.current === "transcribing") {
         const expected = durationRef.current * 0.5 + 6;
         setProgress(Math.min(94, 22 + (seconds / expected) * 70));
+        // Rough time left on the free run, only once the clip's length is known; hidden on decoding/loading.
+        setEtaSeconds(durationRef.current > 0 ? Math.max(0, Math.round(expected - seconds)) : null);
+      } else {
+        setEtaSeconds(null);
       }
     }, 250);
     try {
@@ -257,6 +263,7 @@ export default function TranscriptTool({ ui, language = "en" }: { ui: Transcript
       }
     } finally {
       if (timerRef.current) clearInterval(timerRef.current);
+      setEtaSeconds(null);
       abortRef.current = null;
     }
   }
@@ -332,14 +339,14 @@ export default function TranscriptTool({ ui, language = "en" }: { ui: Transcript
             <div className="tt-progress" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress)} aria-valuetext={`${stageLine}, ${formatMessage(ui.elapsed, { time: clock(elapsed) })}`}>
               <span className="tt-progress-fill" style={{ width: `${progress}%` }} />
             </div>
-            <p className="tt-stage" role="status" aria-live="polite">{stageLine}. <span className="tt-elapsed">{formatMessage(ui.elapsed, { time: clock(elapsed) })}</span></p>
+            <p className="tt-stage" role="status" aria-live="polite">{stageLine}. <span className="tt-elapsed">{formatMessage(ui.elapsed, { time: clock(elapsed) })}</span>{stage === "transcribing" && etaSeconds !== null ? <span className="tt-elapsed"> · About {clock(etaSeconds)} left (estimate)</span> : null}</p>
             <button type="button" className="tt-btn tt-btn-quiet" onClick={cancel}>{ui.toolCancel}</button>
             {waitOffer && waitOffer.freeSeconds != null && waitOffer.paidSeconds != null ? (
               <PaywallMoments>
                 <div className="tt-wait-paywall">
                   <WaitCompare
                     offer={waitOffer}
-                    title="This free run is still working on your device"
+                    title="Still transcribing on your device — this run is free and finishes here. You can keep waiting, or Pro does the same job faster."
                     freeSeconds={waitOffer.freeSeconds}
                     paidSeconds={waitOffer.paidSeconds}
                     freeLabel="Free, on this device"
