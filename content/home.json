@@ -1,6 +1,6 @@
 {
-  "title": "Tiktok Transcript — Download a TikTok Transcript as TXT, SRT or VTT, Free",
-  "description": "Turn the TikTok video file you saved into a transcript with timestamps, free and without sign-up. The TikTok transcript download comes as TXT, SRT or VTT, and nothing is uploaded to a server.",
+  "title": "TikTok Transcript Generator — Free, Timestamped, No Sign-up",
+  "description": "Turn the TikTok video you saved into a timestamped transcript — free, in your browser, nothing uploaded. Download as TXT, SRT or VTT.",
   "h1": "TikTok Transcript",
   "updated": "13 December 2026",
   "heroText": "The free TikTok transcript generator that works on the video file you already saved: drop the file in, and the full script comes back with timestamps — on your device, nothing uploaded.",
@@ -24,13 +24,41 @@
       "aside": {
         "table": {
           "caption": "The free run, feature by feature",
-          "columns": ["", "The free version"],
+          "columns": [
+            "",
+            "The free version"
+          ],
           "rows": [
-            { "cells": ["Input", "The MP4, MOV, WEBM, M4A or WAV file you saved"] },
-            { "cells": ["Output", "The full script with timestamps — searchable, quotable text"] },
-            { "cells": ["Where it runs", "In your browser — the video is never uploaded"] },
-            { "cells": ["Sign-up", "None — no account, no email"] },
-            { "cells": ["Exports", "TXT, SRT and VTT downloads, free"] }
+            {
+              "cells": [
+                "Input",
+                "The MP4, MOV, WEBM, M4A or WAV file you saved"
+              ]
+            },
+            {
+              "cells": [
+                "Output",
+                "The full script with timestamps — searchable, quotable text"
+              ]
+            },
+            {
+              "cells": [
+                "Where it runs",
+                "In your browser — the video is never uploaded"
+              ]
+            },
+            {
+              "cells": [
+                "Sign-up",
+                "None — no account, no email"
+              ]
+            },
+            {
+              "cells": [
+                "Exports",
+                "TXT, SRT and VTT downloads, free"
+              ]
+            }
           ]
         }
       }
@@ -104,11 +132,33 @@
       "body": "Every finished run saves in three formats, and the words are identical in all three — only the timing marks differ. Pick the one the next program expects, then start the [TikTok transcript download](#tool) above.",
       "table": {
         "caption": "What each download format is for",
-        "columns": ["Format", "What the file holds", "Best for"],
+        "columns": [
+          "Format",
+          "What the file holds",
+          "Best for"
+        ],
         "rows": [
-          { "cells": ["TXT", "Plain text, one line per spoken phrase, each opening with its minute:second timestamp", "Reading, searching and quoting — notes, blog drafts, pasting into ChatGPT"] },
-          { "cells": ["SRT", "Numbered caption blocks, each line given an exact start and end time (00:00:04,000 --> 00:00:08,900)", "Subtitles in editors and players: Premiere, DaVinci Resolve, CapCut, VLC"] },
-          { "cells": ["VTT", "The same caption blocks in WebVTT, opened by a WEBVTT header line", "Captions in the browser: HTML5 video and YouTube's caption upload"] }
+          {
+            "cells": [
+              "TXT",
+              "Plain text, one line per spoken phrase, each opening with its minute:second timestamp",
+              "Reading, searching and quoting — notes, blog drafts, pasting into ChatGPT"
+            ]
+          },
+          {
+            "cells": [
+              "SRT",
+              "Numbered caption blocks, each line given an exact start and end time (00:00:04,000 --> 00:00:08,900)",
+              "Subtitles in editors and players: Premiere, DaVinci Resolve, CapCut, VLC"
+            ]
+          },
+          {
+            "cells": [
+              "VTT",
+              "The same caption blocks in WebVTT, opened by a WEBVTT header line",
+              "Captions in the browser: HTML5 video and YouTube's caption upload"
+            ]
+          }
         ]
       }
     },
@@ -144,10 +194,26 @@
       "aside": {
         "table": {
           "caption": "Where each device puts the saved clip, and where the tool picks it up",
-          "columns": ["Step", "iPhone", "Android"],
+          "columns": [
+            "Step",
+            "iPhone",
+            "Android"
+          ],
           "rows": [
-            { "cells": ["Save video puts the clip in", "Photos", "Gallery"] },
-            { "cells": ["Choose a video picks it from", "Photos", "Photos or Files"] }
+            {
+              "cells": [
+                "Save video puts the clip in",
+                "Photos",
+                "Gallery"
+              ]
+            },
+            {
+              "cells": [
+                "Choose a video picks it from",
+                "Photos",
+                "Photos or Files"
+              ]
+            }
           ]
         }
       }
@@ -173,12 +239,35 @@
       "aside": {
         "table": {
           "caption": "What you want to do, and what you reach for",
-          "columns": ["You want to", "Reach for"],
+          "columns": [
+            "You want to",
+            "Reach for"
+          ],
           "rows": [
-            { "cells": ["Jump back to a moment", "The timestamp at the start of each TXT line, found with Ctrl+F / Cmd+F"] },
-            { "cells": ["Caption the clip", "The SRT or VTT, imported into your video editor"] },
-            { "cells": ["Summarise or translate", "The TXT, pasted into ChatGPT"] },
-            { "cells": ["Read along while watching", "The VTT, loaded into your video player"] }
+            {
+              "cells": [
+                "Jump back to a moment",
+                "The timestamp at the start of each TXT line, found with Ctrl+F / Cmd+F"
+              ]
+            },
+            {
+              "cells": [
+                "Caption the clip",
+                "The SRT or VTT, imported into your video editor"
+              ]
+            },
+            {
+              "cells": [
+                "Summarise or translate",
+                "The TXT, pasted into ChatGPT"
+              ]
+            },
+            {
+              "cells": [
+                "Read along while watching",
+                "The VTT, loaded into your video player"
+              ]
+            }
           ]
         }
       }
@@ -189,12 +278,40 @@
       "body": "Most transcript tools start by asking for a public TikTok link — fetched from TikTok's servers — and that breaks exactly when you need them most, on private, removed or caption-less videos.",
       "table": {
         "caption": "Where each kind of tool stops",
-        "columns": ["", "A link-based tool", "This tool — file-based"],
+        "columns": [
+          "",
+          "A link-based tool",
+          "This tool — file-based"
+        ],
         "rows": [
-          { "cells": ["What it reads", "A public TikTok link", "The video file you saved"] },
-          { "cells": ["Removed video", "Nothing left to read", "Your saved file still transcribes"] },
-          { "cells": ["Missing captions", "Empty result", "Reads the speech, not the captions"] },
-          { "cells": ["Private video", "No link to hand over", "Already a file — works like any other"] }
+          {
+            "cells": [
+              "What it reads",
+              "A public TikTok link",
+              "The video file you saved"
+            ]
+          },
+          {
+            "cells": [
+              "Removed video",
+              "Nothing left to read",
+              "Your saved file still transcribes"
+            ]
+          },
+          {
+            "cells": [
+              "Missing captions",
+              "Empty result",
+              "Reads the speech, not the captions"
+            ]
+          },
+          {
+            "cells": [
+              "Private video",
+              "No link to hand over",
+              "Already a file — works like any other"
+            ]
+          }
         ]
       },
       "items": [
@@ -251,12 +368,40 @@
       ],
       "table": {
         "caption": "The two ways a transcript is made here",
-        "columns": ["", "Free — on your device", "Pro — on our server"],
+        "columns": [
+          "",
+          "Free — on your device",
+          "Pro — on our server"
+        ],
         "rows": [
-          { "cells": ["Where it runs", "In your browser, on your own device", "On the site's cloud server"] },
-          { "cells": ["Your video file", "Never uploaded", "Uploaded, transcribed there, text comes back"] },
-          { "cells": ["Pace", "Your device does the work — long files take longer", "A stronger cloud model works faster"] },
-          { "cells": ["Best for", "Most videos, and private ones", "Long files you would rather not wait for"] }
+          {
+            "cells": [
+              "Where it runs",
+              "In your browser, on your own device",
+              "On the site's cloud server"
+            ]
+          },
+          {
+            "cells": [
+              "Your video file",
+              "Never uploaded",
+              "Uploaded, transcribed there, text comes back"
+            ]
+          },
+          {
+            "cells": [
+              "Pace",
+              "Your device does the work — long files take longer",
+              "A stronger cloud model works faster"
+            ]
+          },
+          {
+            "cells": [
+              "Best for",
+              "Most videos, and private ones",
+              "Long files you would rather not wait for"
+            ]
+          }
         ]
       }
     },

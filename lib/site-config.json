@@ -9,8 +9,8 @@
     {
       "path": "/",
       "contentKey": "home",
-      "title": "Tiktok Transcript — Turn a TikTok Video into Text, Free",
-      "description": "Upload a TikTok video (MP4, MOV, WEBM, M4A or WAV) and get a searchable transcript with timestamps, free and without sign-up. Copy it or download TXT, SRT or VTT.",
+      "title": "TikTok Transcript Generator — Free, Timestamped, No Sign-up",
+      "description": "Turn the TikTok video you saved into a timestamped transcript — free, in your browser, nothing uploaded. Download as TXT, SRT or VTT.",
       "index": true,
       "canonical": "/",
       "navLabel": "Transcript Tool",
@@ -42,7 +42,7 @@
       "copyContractRef": "copy:9f488a769987e6e656e0d875f9fd2d25a137a2a8e0fb2c1f26baecc0d9c707d3",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-13"
+      "lastModified": "2026-12-20"
     },
     {
       "path": "/tiktok-video-to-text/",
