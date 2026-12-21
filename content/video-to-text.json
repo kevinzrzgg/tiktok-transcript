@@ -2,7 +2,7 @@
   "title": "TikTok Video to Text — Free Online Converter | Tiktok Transcript",
   "description": "Convert a TikTok video to text free in your browser. This free TikTok script extractor turns the clip you saved into a full timestamped transcript to copy or save as TXT, SRT or VTT.",
   "h1": "TikTok video to text",
-  "heroText": "Upload a TikTok video in MP4, MOV, WEBM, M4A or WAV and this free TikTok script extractor turns the speech into text right in your browser, with timestamps and nothing uploaded. You get a searchable transcript you can copy in one click or save as TXT, SRT or VTT. If you only have the video's share link, the guide to getting a TikTok transcript shows the three ways to get the file first.",
+  "heroText": "Drop in the TikTok video you saved to your device — the timestamped transcript is written in your browser, free.",
   "ctas": [
     {
       "label": "Transcribe my video",
@@ -17,14 +17,9 @@
   ],
   "sections": [
     {
-      "id": "tool",
-      "title": "Drop in the video you saved from TikTok",
-      "body": "MP4, MOV, WEBM, M4A or WAV — the timestamped transcript and its exports appear below the moment the run finishes, and nothing is uploaded on a free run."
-    },
-    {
       "id": "real-example",
       "title": "Every line comes out with the time it was spoken",
-      "body": "This is the complete verbatim transcript of a 29-second cooking video, every line of speech with the time it starts, exactly as a run on this page wrote it. Nothing is trimmed or tidied, so you can quote any line together with its timestamp.",
+      "body": "This is the complete verbatim transcript of a 29-second cooking video — a transcript of the TikTok video as a run on this page wrote it, every line of speech carrying the time it starts. Nothing is trimmed or tidied, so you can quote any line together with its timestamp.",
       "table": {
         "caption": "Verbatim transcript of a 29-second clip, as the tool wrote it.",
         "columns": [
@@ -65,57 +60,6 @@
           "body": "Copy the full transcript to your clipboard, or download it as TXT for plain text, SRT or VTT if you need timed caption files for an editor. The download buttons sit beside the transcript; no account is needed for any of it."
         }
       ]
-    },
-    {
-      "id": "limitations",
-      "title": "The free converter's honest limits",
-      "body": "The free tool runs entirely on the device you are using, which sets honest limits. None of them hide your file or block a result.",
-      "items": [
-        {
-          "title": "Quality depends on your device",
-          "body": "On-device transcription trades some accuracy for privacy and zero cost. Heavy accents, music beds and fast speech come out rougher than a studio service. For the best accuracy, the cloud minutes on the paid plans use a stronger cloud model."
-        },
-        {
-          "title": "Uploaded files only",
-          "body": "The converter reads a video or audio file you upload from your device. It does not fetch a video from a link for you, and it cannot open a private or deleted video: save the clip to your gallery first."
-        },
-        {
-          "title": "Very long videos are slow",
-          "body": "A long video takes about as long to transcribe as it took to speak, because your own processor does the work. For hour-long files the paid cloud minutes finish in minutes."
-        }
-      ],
-      "table": {
-        "caption": "Free on-device transcription and paid cloud minutes side by side",
-        "columns": ["", "Free, on your device", "Paid cloud minutes"],
-        "rows": [
-          {
-            "cells": ["Where it runs", "In your browser, on the device you are using", "On the site's server"],
-            "status": "working",
-            "recordKey": "limit-where"
-          },
-          {
-            "cells": ["Your file", "Never leaves your device", "Only the paid cloud lane sends anything to the server, and cloud uploads are deleted within 7 days."],
-            "status": "working",
-            "recordKey": "limit-file"
-          },
-          {
-            "cells": ["Accuracy", "Lower on heavy accents, music beds and fast speech", "A stronger cloud model"],
-            "status": "working",
-            "recordKey": "limit-accuracy"
-          },
-          {
-            "cells": ["Speed", "Roughly as long as the video took to speak", "Minutes, even for hour-long files"],
-            "status": "working",
-            "recordKey": "limit-speed"
-          },
-          {
-            "cells": ["Cost", "$0, no count", "Cloud audio minutes from a plan or a pack"],
-            "status": "working",
-            "recordKey": "limit-cost"
-          }
-        ],
-        "lastCheckedAt": "2026-12-08"
-      }
     },
     {
       "id": "outputs",
@@ -189,9 +133,73 @@
       }
     },
     {
+      "id": "limitations",
+      "title": "The free converter's honest limits",
+      "body": "The free tool runs entirely on the device you are using, which sets honest limits. None of them hide your file or block a result.",
+      "items": [
+        {
+          "title": "Quality depends on your device",
+          "body": "On-device transcription trades some accuracy for privacy and zero cost. Heavy accents, music beds and fast speech come out rougher than a studio service. For the best accuracy, the cloud minutes on the paid plans use a stronger cloud model."
+        },
+        {
+          "title": "Uploaded files only",
+          "body": "The converter reads a video or audio file you upload from your device. It does not fetch a video from a link for you, and it cannot open a private or deleted video: save the clip to your gallery first."
+        },
+        {
+          "title": "Ten minutes and 1 GB per file",
+          "body": "A free run takes a video or audio file of at most 10 minutes and up to 1 GB. A longer recording needs the paid cloud minutes, which read the same file on the server."
+        },
+        {
+          "title": "Very long videos are slow",
+          "body": "A long video takes about as long to transcribe as it took to speak, because your own processor does the work. For hour-long files the paid cloud minutes finish in minutes."
+        }
+      ],
+      "table": {
+        "caption": "Free on-device transcription and paid cloud minutes side by side",
+        "columns": ["", "Free, on your device", "Paid cloud minutes"],
+        "rows": [
+          {
+            "cells": ["Where it runs", "In your browser, on the device you are using", "On the site's server"],
+            "status": "working",
+            "recordKey": "limit-where"
+          },
+          {
+            "cells": ["Your file", "Never leaves your device", "Only the paid cloud lane sends anything to the server, and cloud uploads are deleted within 7 days."],
+            "status": "working",
+            "recordKey": "limit-file"
+          },
+          {
+            "cells": ["Accuracy", "Lower on heavy accents, music beds and fast speech", "A stronger cloud model"],
+            "status": "working",
+            "recordKey": "limit-accuracy"
+          },
+          {
+            "cells": ["Speed", "Roughly as long as the video took to speak", "Minutes, even for hour-long files"],
+            "status": "working",
+            "recordKey": "limit-speed"
+          },
+          {
+            "cells": ["Cost", "$0, no count", "Cloud audio minutes from a plan or a pack"],
+            "status": "working",
+            "recordKey": "limit-cost"
+          }
+        ],
+        "lastCheckedAt": "2026-12-08"
+      }
+    },
+    {
       "id": "query-variants",
       "title": "Same job, other names: tiktok to text, tiktok video text copy",
-      "body": "Whatever name you searched, the job is one job. \"Tiktok to text\" is the shorthand for turning a TikTok video's speech into text, and \"tiktok video text copy\" is what you leave with: the timestamped text itself, ready to paste where you need it. All of them end at the same place — the free [tiktok transcript](/) tool this site is built around, running above on this page. Save the clip from the app, drop the file in, and the run writes the timestamped lines you saw in the real example: no sign-in on a free run, and the file stays on your device."
+      "body": "Whatever name you searched, the job is one job. \"Tiktok to text\" is the shorthand for turning a TikTok video's speech into text, \"tiktok video text copy\" is what you leave with: the timestamped text itself, ready to paste where you need it — and a search for a transcript of a TikTok video wants that same finished file. All of them end at the same place — the free [tiktok transcript](/) tool this site is built around, running above on this page. Save the clip from the app, drop the file in, and the run writes the timestamped lines you saw in the real example: no sign-in on a free run, and the file stays on your device.",
+      "table": {
+        "caption": "One job, the names it goes by",
+        "columns": ["The search", "What it is really asking for", "Where you get it"],
+        "rows": [
+          { "cells": ["tiktok to text", "The video's speech turned into text", "The tool at the top of this page"] },
+          { "cells": ["tiktok video text copy", "The finished timestamped text, ready to paste", "One click under the result"] },
+          { "cells": ["transcript tiktok video", "A full transcript of the TikTok video you saved", "The same run, exported as TXT, SRT or VTT"] }
+        ]
+      }
     },
     {
       "id": "close",
@@ -202,7 +210,7 @@
   "faq": [
     {
       "question": "How long can my video be?",
-      "answer": "There is no set limit, but a free transcription runs on your own processor and takes roughly as long as the video itself. A ten-minute clip takes about ten minutes. For long files, the paid cloud minutes finish far faster."
+      "answer": "A free run accepts a file up to 1 GB and 10 minutes long, and it runs on your own processor at roughly the speed of the video itself — a ten-minute clip takes about ten minutes. For longer files, the paid cloud minutes finish far faster."
     },
     {
       "question": "Will my video be uploaded anywhere?",
@@ -211,6 +219,14 @@
     {
       "question": "What languages does it understand?",
       "answer": "The tool transcribes speech in the video you give it, in the language it hears. Accuracy is best on clear speech; music-heavy clips, strong accents and overlapping voices come out rougher, especially on the free on-device transcription."
+    },
+    {
+      "question": "What happens with a private TikTok video?",
+      "answer": "This page never signs into TikTok and cannot open a video from its link alone, so a private clip has to come from the copy you saved while you could still watch it: in the app, tap Share and then Save video, and the file in your gallery transcribes exactly like any other clip — the tool reads the audio track on the file, not your account."
+    },
+    {
+      "question": "Who can see the file I put into the tool?",
+      "answer": "Only you. A free run is transcribed inside your own browser, so the file never leaves your device and nobody at this site, TikTok or anywhere else receives a copy. If you buy cloud minutes, the audio travels to this site's server for that single job and is deleted within 7 days; it is never published or shared."
     },
     {
       "question": "Can I transcribe a video from a link?",
@@ -240,7 +256,7 @@
             "name": "How long can my video be?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "There is no set limit, but a free transcription runs on your own processor and takes roughly as long as the video itself. For long files, the paid cloud minutes finish far faster."
+              "text": "A free run accepts a file up to 1 GB and 10 minutes long, and it runs on your own processor at roughly the speed of the video itself — a ten-minute clip takes about ten minutes. For longer files, the paid cloud minutes finish far faster."
             }
           },
           {
@@ -248,7 +264,23 @@
             "name": "Will my video be uploaded anywhere?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Not on the free tool. The transcription happens inside your browser and nothing is sent to any server."
+              "text": "Not on the free tool. The transcription happens inside your browser and nothing is sent to any server. Only the paid cloud lane sends anything to the server, and cloud uploads are deleted within 7 days."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens with a private TikTok video?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "This page never signs into TikTok and cannot open a video from its link alone, so a private clip has to come from the copy you saved while you could still watch it: in the app, tap Share and then Save video, and the file in your gallery transcribes exactly like any other clip — the tool reads the audio track on the file, not your account."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Who can see the file I put into the tool?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Only you. A free run is transcribed inside your own browser, so the file never leaves your device and nobody at this site, TikTok or anywhere else receives a copy. If you buy cloud minutes, the audio travels to this site's server for that single job and is deleted within 7 days; it is never published or shared."
             }
           },
           {
