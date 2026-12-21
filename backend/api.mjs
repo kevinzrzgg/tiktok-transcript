@@ -327,31 +327,34 @@ async function handlePay(request, env, url) {
         max_video_minutes: t.max_video_minutes, one_time: Boolean(t.one_time),
         intro: INTRO[tier]?.amount ?? null,
       })),
-      free: freeLimits,
-      you: {
-        plan: caller.plan,
-        signed_in: Boolean(caller.account),
-        limits: callerTier
-          ? {
-              minutes: callerTier.minutes,
-              max_video_minutes: callerTier.max_video_minutes,
-              ...(callerTier.batch_files ? { batch_files: callerTier.batch_files } : {}),
-            }
-          : freeLimits,
-      },
-      mode: cfg.mode,
-      public_sales: cfg.publicSales,
+      // A cookie-free visitor gets only the free plan and the public limits; buyer
+      // identity and private grants stay behind the session check (planFor ->
+      // currentAccount). Only public catalog fields go out — no account, order,
+      // entitlement or mode detail.
+      plan: caller.plan,
+      paid: caller.plan !== "free",
+      signedIn: Boolean(caller.account),
+      limits: callerTier
+        ? {
+            minutes: callerTier.minutes,
+            max_video_minutes: callerTier.max_video_minutes,
+            ...(callerTier.batch_files ? { batch_files: callerTier.batch_files } : {}),
+          }
+        : freeLimits,
+      planLimits: { free: freeLimits },
       offers: Object.keys(INTRO).filter((tier) => cfg.provider === "stripe" ? Boolean(stripePrices?.[tier]) : Boolean(productIdFor(cfg, tier))).map((tier) => ({
         id: `${tier}-intro`, tier, label: INTRO[tier].label, amount_usd: INTRO[tier].amount, first_time_only: true,
+        ...(tier === "pro" ? {
+          tier_id: "pro", name: TIERS.pro.name,
+          price_usd: TIERS.pro.amount, intro_price_usd: INTRO.pro.amount, period: TIERS.pro.period,
+          checkout_path: "/api/pay/checkout?plan=pro", plans_path: "/pricing/",
+          button: `Start Pro — $${INTRO.pro.amount.toFixed(2)} first month`, terms: `then $${TIERS.pro.amount} a ${TIERS.pro.period}`,
+          // The wait card's on-device figures (unchanged from the old entry_offer shape).
+          free_seconds: 180, paid_seconds: 45,
+          free_max_video_minutes: freeLimits.max_video_minutes, paid_max_video_minutes: TIERS.pro.max_video_minutes,
+          wait_offer_after_seconds: 20,
+        } : {}),
       })),
-      entry_offer: {
-        id: "pro-intro", tier_id: "pro", tier: "pro", name: TIERS.pro.name,
-        price_usd: TIERS.pro.amount, intro_price_usd: INTRO.pro.amount, period: TIERS.pro.period,
-        checkout_path: "/api/pay/checkout?plan=pro", plans_path: "/pricing/",
-        button: "Start Pro — $1.29 first month", terms: "then $9 a month",
-        free_seconds: 180, paid_seconds: 45, free_max_video_minutes: 10, paid_max_video_minutes: 60,
-        wait_offer_after_seconds: 20,
-      },
     });
   }
   if (p === "/api/pay/status") {

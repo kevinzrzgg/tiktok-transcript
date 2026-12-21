@@ -78,7 +78,7 @@ export default function TranscriptTool({ ui, language = "en" }: { ui: Transcript
   const [dragging, setDragging] = useState(false);
   const [cancelNote, setCancelNote] = useState(false);
   const [timingsEstimated, setTimingsEstimated] = useState(false);
-  // Same figures as GET /api/pay/plan entry_offer (backend TIERS / INTRO). Seeded so the
+  // Same figures as GET /api/pay/plan offers[] entry id "pro-intro" (backend TIERS / INTRO). Seeded so the
   // wait card is on screen the moment transcription starts, even before that route answers.
   const [waitOffer, setWaitOffer] = useState<(PaywallOffer & {
     freeSeconds?: number;
@@ -118,8 +118,8 @@ export default function TranscriptTool({ ui, language = "en" }: { ui: Transcript
     fetch("/api/pay/plan")
       .then((res) => (res.ok ? res.json() : null))
       .then((body) => {
-        if (cancelled || !body?.entry_offer) return;
-        const offer = body.entry_offer as {
+        if (cancelled || !Array.isArray(body?.offers)) return;
+        const offer = body.offers.find((o) => o?.id === "pro-intro") as {
           id?: string;
           tier_id?: string;
           intro_price_usd?: number;
