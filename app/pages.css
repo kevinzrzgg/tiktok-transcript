@@ -1,6 +1,5 @@
 /* Inner pages: the document pages, pricing and the contact form. */
 .page { max-width: 1200px; margin: 0 auto; padding: 40px 24px 0; box-sizing: border-box; }
-.page h1 { font: 700 clamp(30px, 4vw, 44px)/1.12 var(--font-display); letter-spacing: -.01em; margin: 0 0 14px; max-width: 20ch; }
 .page h1 { font: 700 var(--type-display)/1.12 var(--font-display); letter-spacing: -.01em; margin: 0 0 14px; max-width: 20ch; }
 /* one text measure and one heading measure on every doc-style page, shared
    with the home sections (--measure / --measure-heading in globals.css) */
