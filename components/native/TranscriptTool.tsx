@@ -340,8 +340,9 @@ export default function TranscriptTool({ ui, language = "en" }: { ui: Transcript
               <span className="tt-progress-fill" style={{ width: `${progress}%` }} />
             </div>
             <p className="tt-stage" role="status" aria-live="polite">{stageLine}. <span className="tt-elapsed">{formatMessage(ui.elapsed, { time: clock(elapsed) })}</span>{stage === "transcribing" && etaSeconds !== null ? <span className="tt-elapsed"> · About {clock(etaSeconds)} left (estimate)</span> : null}</p>
+            <p className="tt-note">This run is free — it finishes right here on your device, no payment needed. You can leave the tab open and come back.</p>
             <button type="button" className="tt-btn tt-btn-quiet" onClick={cancel}>{ui.toolCancel}</button>
-            {waitOffer && waitOffer.freeSeconds != null && waitOffer.paidSeconds != null ? (
+            {waitOffer && waitOffer.freeSeconds != null && waitOffer.paidSeconds != null && elapsed >= (waitOffer.afterSeconds ?? 20) ? (
               <PaywallMoments>
                 <div className="tt-wait-paywall">
                   <WaitCompare
