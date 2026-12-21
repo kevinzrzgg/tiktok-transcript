@@ -16,7 +16,7 @@
   --bad: #e88a7c; --bad-ink: #2b0f0a; --bad-soft: rgba(232, 138, 124, .13); --bad-line: rgba(232, 138, 124, .45);
   --danger: #e88a7c; --focus: #6ee7a8;
   --space-related: 16px; --space-group: 32px; --space-section: 64px;
-  --type-display: clamp(2.0736rem, 1.8236rem + 1.0255vw, 2.7466rem); --type-title: 30px; --type-heading: 22px; --type-lead: 20px;
+  --type-display: clamp(2.4883rem, 2.1374rem + 1.4399vw, 3.4332rem); --type-title: 30px; --type-heading: 22px; --type-lead: 20px;
   --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px; --space-6: 32px; --space-7: 48px; --space-8: 64px;
   --radius: 14px; --radius-btn: 10px; --radius-control: 10px;
   --font-text: "Public Sans", system-ui, sans-serif;
