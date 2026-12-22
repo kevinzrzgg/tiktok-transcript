@@ -28,7 +28,7 @@
 .doc-section[data-tone="step"] { background: var(--surface-alt); border-radius: var(--radius); padding: 32px; margin: 16px 0; }
 .doc-list { margin: 0; display: grid; gap: 16px; }
 .doc-list dt { font-weight: 600; margin-bottom: 4px; }
-.doc-list dd { margin: 0; }
+.doc-list dd { margin: 0; max-width: var(--measure); }
 .doc-bullets { margin: 0 0 8px; padding-left: 22px; display: grid; gap: 8px; }
 /* numbered steps read as scannable cards, not a wall: one bordered row per
    step, the step number in a chip beside it, the bold lead on its own line

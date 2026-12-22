@@ -50,8 +50,7 @@
         { "time": "00:06", "text": "First, garlic. Don't rush it — thirty seconds is enough." },
         { "time": "00:12", "text": "Then the tomatoes, straight into the same pan." },
         { "time": "00:18", "text": "Tear in the basil at the end, and that's dinner." }
-      ],
-      "copyText": "First, garlic. Don't rush it — thirty seconds is enough."
+      ]
     },
     {
       "id": "way2-file",
@@ -229,7 +228,7 @@
     },
     {
       "question": "Can I transcribe a video I only have a link to?",
-      "answer": "The tool works on a video file saved on your device, not on a link. Save the clip to your device first, then choose that saved file in the tool. The site never signs into your TikTok account."
+      "answer": "The tool works on a video file saved on your device, not on a link. The site never signs into your TikTok account."
     },
     {
       "question": "What about a private video?",
