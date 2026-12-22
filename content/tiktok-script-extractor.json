@@ -18,7 +18,7 @@
   "sections": [
     {
       "id": "save-once",
-      "title": "Save the video once, then the file does the rest",
+      "title": "From the file you saved to a timestamped script",
       "body": "Everything runs on the file you saved, not on a link. Save the video from TikTok once — Share, then Save video in the app, the same taps [TikTok's own guide to saving videos](https://support.tiktok.com/en/using-tiktok/using-tiktok/saving-videos) walks through — and it lands in your phone's gallery or your computer's downloads as a normal video file. From that moment the file is all the extractor works with: pick the local file, and the transcription on your device turns the speech inside it into timestamped script text you can search, copy and download as TXT, SRT or VTT. If you are stuck on the saving part, the [guide to getting a TikTok transcript](/how-to-get-tiktok-transcript/) walks through the ways to get the clip onto your phone or computer."
     },
     {
@@ -26,7 +26,10 @@
       "title": "Find the opening line in a saved clip",
       "body": "Choose your saved video in the [TikTok script extractor](/tiktok-script-extractor/#tool) and start the transcription. Read the first row of the script. In this clip about writing hooks, the speaker starts right at 00:00:",
       "lines": [
-        { "time": "00:00", "text": "If your videos die after three seconds, this is the fix" }
+        {
+          "time": "00:00",
+          "text": "If your videos die after three seconds, this is the fix"
+        }
       ],
       "items": [
         {
@@ -48,9 +51,18 @@
       "title": "Read the next three lines by timestamp",
       "body": "Read down the left column for the start times. The opening line you saw above runs until 00:04, where the speaker starts a new sentence — that is why it ends with “fix”. To check the wording of any line, search for a phrase you remember in the script and select the timestamp to replay that part.",
       "lines": [
-        { "time": "00:04", "text": "The hook is a line, not a frame" },
-        { "time": "00:09", "text": "Say the payoff early, then earn it back" },
-        { "time": "00:14", "text": "Cut the tangent, land the callback" }
+        {
+          "time": "00:04",
+          "text": "The hook is a line, not a frame"
+        },
+        {
+          "time": "00:09",
+          "text": "Say the payoff early, then earn it back"
+        },
+        {
+          "time": "00:14",
+          "text": "Cut the tangent, land the callback"
+        }
       ]
     },
     {
@@ -61,12 +73,12 @@
     },
     {
       "id": "private-and-free",
-      "title": "Free, no sign-up, nothing leaves your device",
+      "title": "The transcription runs on your phone, not our servers",
       "body": "The transcription runs in your browser with on-device speech-to-text. Your video is never uploaded anywhere, and neither is the script until you copy or download it yourself. There is no account to make, no email to give, and no count ticking down — the extractor costs the site nothing to run on your device, so it stays free to use as often as you like."
     },
     {
       "id": "the-wait",
-      "title": "An honest wait, with the estimate on screen",
+      "title": "How long the wait is, and what you see while it runs",
       "body": "Your own processor does the transcription, so expect the wait to be roughly as long as the video took to speak — we will not pretend the free lane is fast. What you get instead is a progress bar with an estimated time remaining, and a page that stays usable while it runs: keep reading, open another tab, queue up the next file. The free tier promises a finish, not a speed."
     },
     {
