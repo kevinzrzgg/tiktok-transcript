@@ -361,6 +361,17 @@
       "navLabel": "Script Extractor",
       "lastModified": "2026-12-21",
       "canonical": "/tiktok-script-extractor/"
+    },
+    {
+      "path": "/tiktok-video-text-copy/",
+      "contentKey": "tiktok-video-text-copy",
+      "role": "guide",
+      "title": "How to Copy Text from a TikTok Video (3 Places to Check)",
+      "description": "Where the words live decides how you copy them: post description, on-screen text or spoken audio — with the right method for each and a check against the original.",
+      "index": true,
+      "navLabel": "Copy TikTok Video Text",
+      "lastModified": "2026-12-23",
+      "canonical": "/tiktok-video-text-copy/"
     }
   ],
   "nav": [
@@ -1299,6 +1310,10 @@
         {
           "label": "How to get a transcript",
           "href": "/how-to-get-tiktok-transcript/"
+        },
+        {
+          "label": "Copy TikTok Video Text",
+          "href": "/tiktok-video-text-copy/"
         },
         {
           "label": "About",

@@ -1,0 +1,121 @@
+{
+  "title": "How to Copy Text from a TikTok Video (3 Places to Check)",
+  "description": "Where the words live decides how you copy them: post description, on-screen text or spoken audio — with the right method for each and a check against the original.",
+  "h1": "How to Copy Text from a TikTok Video",
+  "heroText": "Copying text from a TikTok video starts with one decision: where does the line you want actually live? It can sit in the post description, appear as text in the picture, or exist only in the audio — and each place needs a different way to copy it. This page walks you through all three with one worked example, then shows how to check what you copied against the original. If the line you want is spoken, [the video-to-text tool](/tiktok-video-to-text/) turns the audio into timestamped text on your own device.",
+  "ctas": [
+    {
+      "label": "Transcribe a TikTok video now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Get a whole transcript, three ways",
+      "href": "/how-to-get-tiktok-transcript/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-to-copy",
+      "title": "How to copy text from a TikTok video",
+      "body": "There is no single copy button for a TikTok video, because a video carries its words in three different places at once. The caption under the clip is selectable text. Wording inside the picture is pixels on a frame. The spoken line exists only as sound until something transcribes it. Each place answers to a different method, and picking the method before you reach for the screen is most of the answer. The sections below take the three places in order — with one sample clip that shows how different the three versions of the same moment can look."
+    },
+    {
+      "id": "which-words",
+      "title": "Which words do you want to keep?",
+      "body": "Before copying, spend a few seconds placing the line. Watch the clip once and ask which of the three places it lives in. The tell for each:",
+      "items": [
+        {
+          "title": "It sits under the video",
+          "body": "If you can read the line without playing the clip, in the description under the video, it is the post description (the caption). Hashtags count as part of it. This is the easiest text on any TikTok to copy."
+        },
+        {
+          "title": "It is drawn into the picture",
+          "body": "If the words appear inside the frame — a headline, a label, a \"POV:\" tag, styled captions baked into the video — they are on-screen text. The quick test: the words are part of the picture, not part of the app's interface, so nothing about them is selectable while the video plays."
+        },
+        {
+          "title": "It is only spoken",
+          "body": "If you hear the line but see nothing written anywhere — no caption, no text overlay — it lives in the audio. This is the most common case for creator talking-head clips, and it is the case the transcription tool was built for: save the video, and the [home page tool](/) turns the speech into searchable text with timestamps."
+        }
+      ]
+    },
+    {
+      "id": "one-clip",
+      "title": "One clip, three different lines",
+      "body": "The reason the place matters: the same moment in the same video can read differently in all three. Here is a worked example from a small-batch candle brand — a maker's clip announcing a restock, the kind of post a marketer might want to quote. Take the same few seconds of the video and look at each place it carries words:",
+      "items": [
+        {
+          "title": "On screen, in the frame",
+          "body": "The video opens with a headline drawn into the picture: **New drop: Cedar & Rain — only 200 made**. This wording is chosen for scanning, not for saying: the word *only* is there to make the number feel small, and no one in the video speaks it."
+        },
+        {
+          "title": "In the post description",
+          "body": "The caption under the video reads: **The Cedar & Rain candle is back. 200 poured, same recipe as the first run. #candlemaker #smallbatch**. It carries a claim the audio never makes — *same recipe as the first run* — plus hashtags that exist nowhere else in the post."
+        },
+        {
+          "title": "In the audio, as transcribed",
+          "body": "The maker says at **00:04**: *\"Okay, Cedar and Rain is officially back — two hundred candles, and this time I poured every one.\"* Spoken words are spelled the way they sound, not the way the brand writes them: *Cedar and Rain* instead of *Cedar & Rain*, and *two hundred* instead of *200*. Notice what only one place has: the reason behind the number. If you quote the audio line, you quote the maker's own words; if you quote the caption, you quote the marketing copy."
+        }
+      ]
+    },
+    {
+      "id": "post-description",
+      "title": "If the words are in the post description",
+      "body": "The caption is the only place with true selectable text, so this is the shortest method of the three. Open the post, press on the caption text until it selects — a long-press on mobile, a click and drag on desktop — extend the selection to cover the whole line including any hashtags you want, copy, and paste it straight into a note. Then read the paste against the original: long captions with line breaks sometimes paste as one run-on block, so check that nothing was cut off and reinsert the breaks if your destination needs them."
+    },
+    {
+      "id": "on-screen-text",
+      "title": "If the words only appear on screen",
+      "body": "Wording drawn into the picture cannot be selected from the playing video, so you work from a still frame instead. Pause on the exact frame where the text is fully visible, and take a screenshot. From there you have two ways to get the words out:",
+      "items": [
+        {
+          "title": "Select the text from the screenshot",
+          "body": "On a device whose system supports text selection in images, open the screenshot and select the wording directly, then copy it. This is fastest when the line is long or styled in a way that is easy to misread."
+        },
+        {
+          "title": "Retype the short line",
+          "body": "For a headline of a few words, typing it from the paused frame is usually quicker than any setup — and it doubles as your accuracy check, because you are reading every character as you go."
+        }
+      ]
+    },
+    {
+      "id": "spoken-line",
+      "title": "If you can hear the line, find it by timestamp",
+      "body": "A line that exists only as sound needs transcription, and the reliable flow runs through the file on your own device:",
+      "items": [
+        {
+          "title": "Save the video to your device",
+          "body": "Use TikTok's own **Save video** button, so the clip lands in your gallery or downloads folder. If saving is switched off, a screen recording works too — it is still a video with audio."
+        },
+        {
+          "title": "Open the home page tool and choose the saved file",
+          "body": "Open [the video-to-text tool](/tiktok-video-to-text/) and pick the saved file. The transcription runs on your device with on-device speech recognition, so the file never leaves it and no account is needed. What comes back is a transcript with a timestamp beside every line."
+        },
+        {
+          "title": "Search for the line and copy it",
+          "body": "Because the transcript is text, you can search it: look for a distinctive word from the spoken line, and the timestamp takes you to the moment. Copy the line from the transcript, or download the whole thing as TXT, SRT or VTT if you want more than one line."
+        }
+      ]
+    },
+    {
+      "id": "check-against-original",
+      "title": "Check the copied line against the original",
+      "body": "Whichever place you copied from, the last step is the same: compare your line with what the post actually says. The worked example above shows why — the transcription spells words as they sound while the caption uses the brand's styling, and the on-screen headline says something neither of the other two does. Play the video once with your copied line in front of you, and confirm the quote you keep is the one that matches the source you mean to cite: the maker's spoken words, the caption's claims, or the frame's headline. If you copied from a transcription and a name or number came out wrong, fix it before you reuse it — the timestamp beside the line makes the check a matter of seconds."
+    },
+    {
+      "id": "next-steps",
+      "title": "Where to go next",
+      "body": "For a spoken line, the [home page tool](/) is the way in: save the clip, choose the file, and copy the timestamped line you need. If what you want is the whole transcript rather than one quote — or you want to compare the app's captions, browser transcription and typing by hand — the fuller guide at [how to get a TikTok transcript](/how-to-get-tiktok-transcript/) walks through three ways step by step."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I copy text directly from a TikTok video by pasting its link somewhere?",
+      "answer": "This site does not take TikTok links, and no copy method on this page needs one. The caption copies from the post itself, on-screen text copies from a screenshot of the frame, and a spoken line copies from a transcript of the saved file. If you hear the line, save the video and transcribe it on your own device with the home page tool."
+    },
+    {
+      "question": "Why does my transcription say \"two hundred\" when the video shows \"200\"?",
+      "answer": "Speech recognition writes what it hears, and the audio says the words, not the numeral. Match the styling of your source before quoting: if you are citing the caption or the on-screen headline, use their formatting; if you are quoting the spoken words, the spelled-out form is faithful to what was said."
+    }
+  ]
+}

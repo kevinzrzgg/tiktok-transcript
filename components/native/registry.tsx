@@ -42,6 +42,7 @@ import RefundRequestPage from "./RefundRequestPage.tsx";
 import MethodologyPage from "./MethodologyPage.tsx";
 import TikTokVideoToTextPage from "./TikTokVideoToTextPage.tsx";
 import HowToGetTikTokTranscriptPage from "./HowToGetTikTokTranscriptPage.tsx";
+import TikTokVideoTextCopyPage from "./TikTokVideoTextCopyPage.tsx";
 import TikTokScriptExtractorPage from "./TikTokScriptExtractorPage.tsx";
 
 export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
@@ -57,5 +58,6 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/methodology/": MethodologyPage,
   "/tiktok-video-to-text/": TikTokVideoToTextPage,
   "/how-to-get-tiktok-transcript/": HowToGetTikTokTranscriptPage,
+  "/tiktok-video-text-copy/": TikTokVideoTextCopyPage,
   "/tiktok-script-extractor/": TikTokScriptExtractorPage,
 };
