@@ -1,26 +1,29 @@
 /* Tiktok Transcript: the site's own system (imported by app/globals.css).
-   Approved direction: a dark teal workbench; mint is the one accent;
-   Hanken Grotesk for display type, Public Sans for reading. Fonts load via
+   Approved direction: a pink editing room — the page ground is the brand pink,
+   cards and the tool sit a tone step paler, berry is the one accent. DM Sans
+   reads, Manrope displays; the timecode is the signature mark: a pink chip
+   with a berry stamp in front of every transcript line. Fonts load via
    config.fontLinks in the page head, never a CSS @import (an @import after
    the first rule is ignored). */
 
 :root {
-  --background: #263339; --surface: #32434b; --surface-alt: #3c4f57;
-  --text: #edf1ef; --text-quiet: #c3d4da; --muted: #c3d4da; --text-muted: #c3d4da;
-  --accent: #6ee7a8; --on-accent: #0f2317; --accent-ink: color-mix(in srgb, var(--accent) 35%, var(--text));
-  --accent-soft: rgba(110, 231, 168, .13); --accent-line: rgba(110, 231, 168, .45);
-  --line: #586f79; --line-strong: #7a919d;
-  --secondary: #a7bcc6; --secondary-ink: color-mix(in srgb, var(--secondary) 35%, var(--text)); --secondary-soft: rgba(167, 188, 198, .13); --secondary-line: rgba(167, 188, 198, .45);
-  --ok: #6ee7a8; --ok-ink: #0f2317; --ok-soft: rgba(110, 231, 168, .13); --ok-line: rgba(110, 231, 168, .45);
-  --warn: #e5c07b; --warn-ink: #231a06; --warn-soft: rgba(229, 192, 123, .13); --warn-line: rgba(229, 192, 123, .45);
-  --bad: #e88a7c; --bad-ink: #2b0f0a; --bad-soft: rgba(232, 138, 124, .13); --bad-line: rgba(232, 138, 124, .45);
-  --danger: #e88a7c; --focus: #6ee7a8;
+  --background: #ffabc4; --surface: #fffafd; --surface-alt: #ffe4ee;
+  --text: #301523; --text-quiet: #634051; --muted: #634051; --text-muted: #634051;
+  --accent: #86103e; --on-accent: #fffdfd; --accent-ink: #6b2140;
+  --accent-soft: #ffd6e4; --accent-line: #b8577e;
+  --line: #e3b7c8; --line-strong: #b06a89;
+  --secondary: #ffe4ee; --secondary-ink: #6b2140; --secondary-soft: #ffd6e4; --secondary-line: #b8577e;
+  --ok: #146c43; --ok-ink: #fffdfd; --ok-soft: #ddf2e4; --ok-line: #4c9a6f;
+  --warn: #8a5a00; --warn-ink: #fff8e8; --warn-soft: #f7ecd4; --warn-line: #b98a2e;
+  --bad: #b3261e; --bad-ink: #fffdfd; --bad-soft: #fbe3e0; --bad-line: #d47a72;
+  --danger: #b3261e; --focus: #86103e;
+  --timecode-bg: #ffabc4;
   --space-related: 16px; --space-group: 32px; --space-section: 64px;
   --type-display: clamp(2.4883rem, 2.1374rem + 1.4399vw, 3.4332rem); --type-title: 30px; --type-heading: 22px; --type-lead: 20px;
   --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px; --space-6: 32px; --space-7: 48px; --space-8: 64px;
-  --radius: 14px; --radius-btn: 10px; --radius-control: 10px;
-  --font-text: "Public Sans", system-ui, sans-serif;
-  --font-display: "Hanken Grotesk", var(--font-text);
+  --radius: 20px; --radius-inner: 14px; --radius-btn: 9px; --radius-control: 9px; --radius-timecode: 5px;
+  --font-text: "DM Sans", system-ui, sans-serif;
+  --font-display: "Manrope", var(--font-text);
 }
 html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--background); color: var(--text); font: 17px/1.65 var(--font-text); text-wrap: pretty; }
@@ -35,7 +38,7 @@ h1, h2, h3 { text-wrap: balance; }
 
 /* header: one row at every width — brand, the two main links, the Guides
    menu, the account */
-.ss-header { background: var(--background); border-bottom: 1px solid var(--line); }
+.ss-header { background: var(--background); }
 .ss-bar { position: relative; display: flex; align-items: center; gap: 16px; min-height: 64px; }
 .ss-brand { display: inline-flex; align-items: center; gap: 10px; margin-right: auto; color: var(--text); text-decoration: none; font: 700 17px var(--font-display); letter-spacing: -.01em; padding: 8px 0; }
 .ss-brand-mark { width: 30px; height: 30px; flex: none; border-radius: 8px; }
@@ -49,7 +52,7 @@ h1, h2, h3 { text-wrap: balance; }
 .ss-nav-menu summary svg { width: 10px; height: 10px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .15s; }
 .ss-nav-menu[open] summary svg { transform: rotate(180deg); }
 .ss-nav-menu[open] summary { background: var(--surface-alt); }
-.ss-nav-panel { position: absolute; left: 0; top: calc(100% + 8px); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-btn); padding: 8px; display: grid; min-width: 240px; z-index: 40; box-shadow: 0 14px 36px rgba(6, 14, 18, .55); }
+.ss-nav-panel { position: absolute; left: 0; top: calc(100% + 8px); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-btn); padding: 8px; display: grid; min-width: 240px; z-index: 40; box-shadow: 0 14px 36px rgba(48, 21, 35, .4); }
 .ss-nav-panel a { display: block; padding: 12px; border-radius: 8px; text-decoration: none; color: var(--text); font-weight: 600; min-height: 44px; box-sizing: border-box; }
 .ss-nav-panel a:hover { background: var(--surface-alt); }
 .ss-account { display: flex; align-items: center; min-width: 0; }
@@ -88,8 +91,11 @@ h1, h2, h3 { text-wrap: balance; }
 .tt-sample { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 20px; }
 .tt-sample h2 { font: 700 18px var(--font-text); margin: 0 0 8px; }
 .tt-sample ul { list-style: none; margin: 0; padding: 0; }
-.tt-sample li { display: grid; grid-template-columns: 48px 1fr; gap: 12px; padding: 6px 8px; }
-.tt-sample mark, .tt-line.is-hook .tt-text { background: var(--accent-soft); color: var(--text); border-radius: 4px; padding: 2px 6px; }
+.tt-sample li { display: grid; grid-template-columns: 60px 1fr; gap: 12px; padding: 6px 8px; }
+.tt-sample mark, .tt-lines mark, .tt-line.is-hook .tt-text { background: var(--accent-soft); color: var(--text); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; border-radius: 4px; padding: 2px 6px; }
+/* the timecode is this tool's signature: a pink chip with a berry stamp, one
+   in front of every line — result lines (buttons) and sample lines alike. */
+.tt-sample li > :first-child { background: var(--timecode-bg); color: var(--accent); border-radius: var(--radius-timecode); padding: 2px 8px; font-weight: 600; font-variant-numeric: tabular-nums; justify-self: start; white-space: nowrap; }
 
 /* tool */
 .tt { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
@@ -97,7 +103,7 @@ h1, h2, h3 { text-wrap: balance; }
 .tt .tool-hint, .tt .result-title, .tt .empty-note { max-width: var(--measure); }
 .tt-form { display: grid; gap: var(--space-2); }
 .tt-heading { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; }
-.tt-drop { display: grid; justify-items: center; align-content: center; gap: var(--space-2); border: 2px dashed var(--line-strong); border-radius: var(--radius-btn); padding: 22px; text-align: center; transition: border-color .15s, background .15s; cursor: pointer; }
+.tt-drop { display: grid; justify-items: center; align-content: center; gap: var(--space-2); border: 2px dashed var(--accent-line); border-radius: var(--radius-inner); background: var(--surface-alt); padding: 22px; text-align: center; transition: border-color .15s, background .15s; cursor: pointer; }
 /* first screen (P2): at desktop the idle tool is the page's subject directly
    under its one-line headline — give the drop box enough height that the tool
    holds 35%+ of 1440x900; intro, pictures and badges stay below the band. */
@@ -109,16 +115,18 @@ h1, h2, h3 { text-wrap: balance; }
 .tt-drop.is-dragging, .tt-drop:focus-within { border-color: var(--accent); background: var(--accent-soft); border-style: solid; }
 .tt-drop:active, .tt-drop.is-pressed { border-color: var(--accent); background: var(--accent-soft); transform: scale(.99); }
 .tt-file { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.tt-choose { display: inline-block; border: 1.5px solid var(--line-strong); border-radius: var(--radius-btn); padding: 10px 18px; font-weight: 600; cursor: pointer; background: transparent; color: var(--text); min-height: 44px; box-sizing: border-box; transition: border-color .15s, background .15s; }
-.tt-choose:hover { background: var(--surface-alt); border-color: var(--text-quiet); }
+.tt-choose { display: inline-block; border: 2px solid var(--accent); border-radius: var(--radius-btn); padding: 10px 18px; font-weight: 600; cursor: pointer; background: var(--surface); color: var(--text); min-height: 44px; box-sizing: border-box; transition: border-color .15s, background .15s, color .15s; }
+.tt-choose:hover { background: var(--accent-soft); }
+.tt-choose:active { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .tt-hint { font-size: 14px; color: var(--text-quiet); margin: 0; overflow-wrap: anywhere; }
 .tt-drop.has-file .tt-hint { font-weight: 600; color: var(--text); font-size: 16px; }
 .tt-btn { font: 600 17px var(--font-text); border-radius: var(--radius-btn); min-height: 48px; padding: 10px 16px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; box-sizing: border-box; text-decoration: none; transition: transform .1s, background .15s, opacity .15s; }
 .tt-btn-primary { margin-top: 16px; width: 100%; min-height: 52px; border: 0; background: var(--accent); color: var(--on-accent); }
-.tt-btn-primary:hover { background: #57c68e; }
-.tt-btn-primary:active { background: #3fa86f; transform: translateY(2px); }
+.tt-btn-primary:hover { background: #9b1b4c; }
+.tt-btn-primary:active { background: #6b0d31; transform: translateY(2px); }
 .tt-btn:focus-visible, .tt-choose:focus-visible, .tt-play:focus-visible, .tt-time:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-.tt-btn-primary[aria-disabled="true"] { opacity: .55; cursor: not-allowed; }
+.tt-btn-primary[aria-disabled="true"] { background: var(--accent-soft); color: var(--accent-ink); }
+.tt-btn-primary:disabled { background: var(--surface-alt); color: var(--text-quiet); cursor: not-allowed; }
 .tt-btn-quiet { background: transparent; color: var(--text); border: 1.5px solid var(--line-strong); }
 .tt-btn-quiet:hover { background: var(--surface-alt); border-color: var(--text-quiet); }
 .tt-btn-quiet:active { transform: translateY(2px); }
@@ -148,17 +156,19 @@ h1, h2, h3 { text-wrap: balance; }
 .tt-result-summary { font: 400 14px var(--font-text); color: var(--text-quiet); font-variant-numeric: tabular-nums; }
 .tt-player { display: flex; align-items: center; gap: 8px; }
 .tt-play { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--accent); color: var(--on-accent); cursor: pointer; display: inline-grid; place-items: center; padding: 0; flex: none; }
-.tt-play:hover { background: #57c68e; }
+.tt-play:hover { background: #9b1b4c; }
+.tt-play:active { background: #6b0d31; }
 .tt-play svg { width: 16px; height: 16px; fill: currentColor; }
 .tt-seek { accent-color: var(--accent); width: 160px; max-width: 100%; height: 44px; margin: 0; cursor: pointer; }
 .tt-lines { list-style: none; margin: 12px 0 0; padding: 0; max-height: 340px; overflow: auto; }
-.tt-line { display: grid; grid-template-columns: 48px 1fr; gap: 12px; padding: 6px 8px; animation: tt-rise .4s ease both; }
+.tt-line { display: grid; grid-template-columns: 60px 1fr; gap: 12px; padding: 6px 8px; animation: tt-rise .4s ease both; }
 .tt-line + .tt-line { margin-top: 2px; }
-.tt-time { color: var(--text-quiet); font-variant-numeric: tabular-nums; padding: 4px 0; background: none; border: 0; font: inherit; text-align: left; cursor: pointer; min-height: 44px; box-sizing: border-box; text-decoration: underline; align-self: start; }
-button.tt-time:hover { color: var(--text); }
+/* the signature timecode chip: pink ground, berry stamp (see .tt-sample) */
+button.tt-time { display: inline-flex; align-items: center; justify-content: center; width: 100%; background: var(--timecode-bg); color: var(--accent); border-radius: var(--radius-timecode); font-weight: 600; text-decoration: none; padding: 2px 0; transition: background .12s; }
+button.tt-time:hover { background: #f79ab7; color: var(--accent); }
 .doc-lines { max-height: none; }
 .doc-lines .tt-line:first-child { background: var(--accent-soft); border-radius: var(--radius-btn); }
-.doc-lines .tt-line span:first-child { font-variant-numeric: tabular-nums; color: var(--text-quiet); }
+.doc-lines .tt-line span:first-child { background: var(--timecode-bg); color: var(--accent); border-radius: var(--radius-timecode); padding: 2px 8px; font-weight: 600; justify-self: start; white-space: nowrap; }
 .doc-copyline-text { user-select: all; font-weight: 600; }
 .tt-text { overflow-wrap: anywhere; }
 .tt-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
@@ -222,8 +232,8 @@ button.tt-time:hover { color: var(--text); }
 .ss-closing p { margin: 0 0 20px; max-width: var(--measure); }
 .ss-btn { font: 600 17px var(--font-text); border-radius: var(--radius-btn); min-height: 48px; padding: 10px 24px; display: inline-flex; align-items: center; text-decoration: none; cursor: pointer; }
 .ss-btn-primary { background: var(--accent); color: var(--on-accent); border: 2px solid var(--accent); }
-.ss-btn-primary:hover { background: #57c68e; border-color: #57c68e; }
-.ss-btn-primary:active { background: #3fa86f; }
+.ss-btn-primary:hover { background: #9b1b4c; border-color: #9b1b4c; }
+.ss-btn-primary:active { background: #6b0d31; border-color: #6b0d31; }
 .ss-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 
 /* reading measure: the hero lede otherwise runs the full container (~120 characters a line) */

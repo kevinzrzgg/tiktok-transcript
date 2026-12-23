@@ -1,6 +1,6 @@
 import { siteConfig as config } from "@/lib/site-config";
 import type { PageContent } from "@/lib/content";
-import { PageIntro, DocBody, FaqList, BackToTool } from "@/components/site/DocPage";
+import { PageIntro, PageIntroLede, PageCtas, DocBody, FaqList, BackToTool } from "@/components/site/DocPage";
 import TranscriptTool from "./TranscriptTool.tsx";
 import { SiteChrome } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
@@ -28,9 +28,12 @@ export default function TikTokVideoToTextPage({ content }: { content: PageConten
   return (
     <SiteChrome config={config} path="/tiktok-video-to-text/">
     <div className="page doc-page">
-      <PageIntro content={content} />
+      <PageIntro content={content} introOnly />
       {/* TranscriptTool carries the page's #tool anchor and its own h2 — no repeated drop prompt. */}
       <TranscriptTool ui={ui} language="en" />
+      {/* Tool-first: the page's words and CTA links sit under the tool, not above it. */}
+      <PageIntroLede content={content} />
+      <PageCtas ctas={content.ctas} path="/tiktok-video-to-text/" />
       <DocBody
         sections={sections}
         extra={plans && sellable ? {

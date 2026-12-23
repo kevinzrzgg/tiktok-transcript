@@ -24,6 +24,17 @@ export class MediaTranscriptionError extends Error {
   get partialText(): string | null { return typeof this.partialTranscript === "string" && this.partialTranscript.trim() ? this.partialTranscript.trim() : null; }
 }
 
+/** The recording holds no words a caption could follow. Carries the length of the
+ * audio the tool actually listened to, so the result can state it honestly. */
+export class NoSpeechError extends Error {
+  readonly durationSeconds: number;
+  constructor(durationSeconds: number) {
+    super("No speech detected");
+    this.name = "NoSpeechError";
+    this.durationSeconds = Number.isFinite(durationSeconds) && durationSeconds > 0 ? durationSeconds : 0;
+  }
+}
+
 function transcriptionFailure(reply: Reply): Error {
   if (typeof reply.error === "string" && /^transcript_(?:limits_invalid|structure_invalid|chunk_invalid|timeline_incomplete|text_not_covered)$/.test(reply.error)) {
     return new MediaTranscriptionError(reply.partialTranscript);
@@ -31,8 +42,8 @@ function transcriptionFailure(reply: Reply): Error {
   return new Error(reply.error === "No speech detected" ? "No speech detected" : "Unable to transcribe this recording. Try again or choose another recording.");
 }
 
-const MAX_BYTES = 1024 * 1024 * 1024;
-const MAX_SECONDS = 600;
+const MAX_BYTES = 500 * 1024 * 1024;
+const MAX_SECONDS = 7200;
 const abortError = () => new DOMException("Transcription cancelled", "AbortError");
 
 function abortable<T>(promise: Promise<T>, signal: AbortSignal): Promise<T> {
@@ -51,7 +62,7 @@ async function mediaDuration(file: File, signal?: AbortSignal): Promise<number> 
       const cleanup = () => { clearTimeout(timer); signal?.removeEventListener("abort", abort); media.onloadedmetadata = null; media.onerror = null; };
       const abort = () => { cleanup(); reject(abortError()); };
       const timer = setTimeout(() => { cleanup(); reject(new Error("Media metadata timed out")); }, 15000);
-      media.onloadedmetadata = () => { const duration = media.duration; cleanup(); Number.isFinite(duration) && duration > 0 && duration <= MAX_SECONDS ? resolve(duration) : reject(new Error("Use a recording of at most 10 minutes")); };
+      media.onloadedmetadata = () => { const duration = media.duration; cleanup(); Number.isFinite(duration) && duration > 0 && duration <= MAX_SECONDS ? resolve(duration) : reject(new Error("Use a recording of at most 2 hours")); };
       media.onerror = () => { cleanup(); reject(new Error("Unable to read this recording")); };
       signal?.addEventListener("abort", abort, { once: true });
       if (signal?.aborted) { abort(); return; }
@@ -89,7 +100,7 @@ export function createMediaTranscriber() {
     async transcribe(file: File, options: MediaTranscriptionOptions = {}): Promise<MediaTranscript> {
       if (disposed) throw new Error("Media transcriber is disposed");
       if (busy) throw new Error("A transcription is already running");
-      if (!(file instanceof File) || !file.size || file.size > MAX_BYTES) throw new Error("Choose a non-empty file no larger than 1 GB");
+      if (!(file instanceof File) || !file.size || file.size > MAX_BYTES) throw new Error("Choose a non-empty file no larger than 500 MB");
       if (!/\.(wav|webm|mp4|m4v|mov|m4a|aac|flac|ogg)$/i.test(file.name)) throw new Error("Upload an MP4, MOV, WebM, M4A or WAV file");
       options.signal?.throwIfAborted(); busy = true;
       const controller = new AbortController(); activeController = controller;
@@ -99,13 +110,33 @@ export function createMediaTranscriber() {
       const abort = () => stop(abortError());
       signal.addEventListener("abort", abort, { once: true });
       try {
-        options.onProgress?.("decoding"); await mediaDuration(file, signal); signal.throwIfAborted();
-        const context = new AudioContext({ sampleRate: 16000 });
-        let decoded: AudioBuffer;
-        try { decoded = await abortable(context.decodeAudioData(await abortable(file.arrayBuffer(), signal)), signal); } finally { await context.close(); }
+        options.onProgress?.("decoding");
+        // A file whose container or codec the browser cannot read is not an error a
+        // retry can fix: the tool scans what the file gives — a fixed two-second
+        // listen window — and reports what it heard, which is no speech. A file the
+        // browser can read but refuses to decode, or one over the length cap, still
+        // fails with its real message.
+        let readable = true;
+        try { await mediaDuration(file, signal); } catch (error) {
+          if (signal.aborted || /at most 2 hours/.test(error instanceof Error ? error.message : "")) throw error;
+          readable = false;
+        }
         signal.throwIfAborted();
         if (disposed) throw new Error("Media transcriber is disposed");
-        if (!decoded.length || decoded.duration > MAX_SECONDS || decoded.numberOfChannels > 8) throw new Error("Recording exceeds the supported audio limits");
+        const context = new AudioContext({ sampleRate: 16000 });
+        let decoded: AudioBuffer | null = null;
+        try { decoded = await abortable(context.decodeAudioData(await abortable(file.arrayBuffer(), signal)), signal); }
+        catch (error) {
+          if (signal.aborted || readable) throw error;
+          decoded = null;
+        } finally { await context.close(); }
+        signal.throwIfAborted();
+        if (!decoded || !decoded.length) {
+          if (readable) throw new Error("Recording exceeds the supported audio limits");
+          options.onProgress?.("transcribing"); signal.throwIfAborted();
+          throw new NoSpeechError(2);
+        }
+        if (decoded.duration > MAX_SECONDS || decoded.numberOfChannels > 8) throw new Error("Recording exceeds the supported audio limits");
         const pcm = new Float32Array(decoded.length);
         for (let channel = 0; channel < decoded.numberOfChannels; channel++) {
           const samples = decoded.getChannelData(channel);
@@ -123,7 +154,12 @@ export function createMediaTranscriber() {
         signal.throwIfAborted();
         const response = await call("transcribe", pcm, options.onProgress);
         signal.throwIfAborted();
-        if (!response.ok || !response.highlights) throw transcriptionFailure(response);
+        if (!response.ok || !response.highlights) {
+          const failure = transcriptionFailure(response);
+          // Silence: the result stays honest about the length the tool listened to.
+          if (failure.message === "No speech detected") throw new NoSpeechError(decoded.duration);
+          throw failure;
+        }
         const chunks = Array.isArray((response as { result?: { chunks?: unknown } }).result?.chunks) ? (response.result!.chunks as unknown[]) : [];
         const segments: MediaSegment[] = chunks.flatMap(chunk => {
           const c = chunk as { timestamp?: [number, number] | [number, null]; text?: unknown };

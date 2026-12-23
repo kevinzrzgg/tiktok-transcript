@@ -2,16 +2,14 @@
 
 // The trust line beside an offer: the refund and cancellation terms exactly as
 // content/refunds.json and content/terms.json state them, linked to /refunds/,
-// and the last 7 days' real result count. The count comes only from the site's
-// own tally (GET /api/_site/results-count, rows of the "result" event the tool
-// posts when a transcript finishes). While the tally is missing or 0 this shows
-// "No results counted yet": never a number nobody counted.
+// and, when there is one, the last 7 days' real result count. The count comes
+// only from the site's own tally (GET /api/_site/results-count, rows of the
+// "result" event the tool posts when a transcript finishes). With no count yet
+// nothing renders: never a number nobody counted.
 import { useEffect, useState } from "react";
 
 const REFUND_TEXT =
   "Minutes already delivered are not refunded. A duplicate or mistaken charge, and a paid period in which the cloud transcript did not work at all, are refunded after review.";
-
-const NONE = "No results counted yet";
 
 export function RefundLine() {
   return (
@@ -34,9 +32,10 @@ export function ResultsCount() {
       .catch(() => setCount(null));
     return () => ctrl.abort();
   }, []);
+  if (count === null) return null;
   return (
-    <p className="offer-note" data-results-count={count ?? "none"}>
-      {count === null ? NONE : `${count.toLocaleString("en-US")} transcript${count === 1 ? "" : "s"} finished in the last 7 days.`}
+    <p className="offer-note" data-results-count={count}>
+      {`${count.toLocaleString("en-US")} transcript${count === 1 ? "" : "s"} finished in the last 7 days.`}
     </p>
   );
 }

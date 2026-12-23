@@ -212,30 +212,30 @@ async function handleAuth(request, env, url) {
 // keeps the store's webhook honest: verify with the SDK's built-in platform key,
 // deduplicate on (eventType, eventId), then record the purchase.
 const TIERS = {
-  pro: { name: "Pro", amount: 9, period: "month", minutes: 120, max_video_minutes: 60 },
-  "pro-annual": { name: "Pro (yearly)", amount: 90, period: "year", minutes: 120, max_video_minutes: 60 },
-  studio: { name: "Studio", amount: 24, period: "month", minutes: 480, max_video_minutes: 60, batch_files: 10 },
-  "studio-annual": { name: "Studio (yearly)", amount: 240, period: "year", minutes: 480, max_video_minutes: 60, batch_files: 10 },
+  creator: { name: "Creator", amount: 9, period: "month", minutes: 400, max_video_minutes: 180 },
+  "creator-annual": { name: "Creator (yearly)", amount: 90, period: "year", minutes: 400, max_video_minutes: 180 },
+  studio: { name: "Studio", amount: 19, period: "month", minutes: 1200, max_video_minutes: 180, batch_files: 10 },
+  "studio-annual": { name: "Studio (yearly)", amount: 190, period: "year", minutes: 1200, max_video_minutes: 180, batch_files: 10 },
   // One-time pack: no renewal, its minutes never expire.
-  "pack-120": { name: "120 cloud minutes", amount: 12, period: "once", minutes: 120, max_video_minutes: 60, one_time: true },
+  "pack-100": { name: "100 cloud minutes", amount: 4.9, period: "once", minutes: 100, max_video_minutes: 180, one_time: true },
 };
 // Content copy may spell the yearly tiers and the pack with underscores; both open the
 // same tier's checkout. The contract's ids above stay the canonical ones.
-const TIER_ALIASES = { pro_yearly: "pro-annual", studio_yearly: "studio-annual", pack_120: "pack-120" };
+const TIER_ALIASES = { creator_yearly: "creator-annual", studio_yearly: "studio-annual", pack_100: "pack-100" };
 const safeParse = (s) => { try { return s ? JSON.parse(s) : null; } catch { return null; } };
-// The intro offer: a first-time customer's first billing period at $1.29 (contract
+// The intro offer: a first-time customer's first billing period at $2.49 (contract
 // first_period_price). The coupon — one billing period, fixed amount — is locked onto
 // the checkout session and passed only to an account that has never paid, so a buyer
 // who cancels does not get it again.
-const INTRO = { pro: { amount: 1.29, label: "$1.29 for your first month (new customers only), then $9 a month" } };
+const INTRO = { creator: { amount: 2.49, label: "$2.49 for your first month (new customers only), then $9 a month" } };
 // The product names the catalog setup (scripts/waffo-setup.mjs) creates; renewals and
 // plan changes that arrive without the checkout's metadata are attributed by name.
 const TIER_BY_NAME = {
-  "Tiktok Transcript Pro": "pro",
-  "Tiktok Transcript Pro (yearly)": "pro-annual",
+  "Tiktok Transcript Creator": "creator",
+  "Tiktok Transcript Creator (yearly)": "creator-annual",
   "Tiktok Transcript Studio": "studio",
   "Tiktok Transcript Studio (yearly)": "studio-annual",
-  "Tiktok Transcript 120 cloud minutes": "pack-120",
+  "Tiktok Transcript 100 cloud minutes": "pack-100",
 };
 
 function paymentConfig(env) {
@@ -318,7 +318,9 @@ async function handlePay(request, env, url) {
     // The free tier's limits, and the caller's own limits from the same numbers the
     // routes below enforce (TIERS for a purchase, the free tier otherwise) — every
     // visitor, signed out or signed in, gets a real limits object, never null.
-    const freeLimits = { minutes: 10, max_video_minutes: 10, transcriptions_per_day: 10 };
+    // The free tier runs on the visitor's own device: no cloud minutes at all, and the
+    // on-device run stops at the free tier's own caps — 500 MB and 2 hours — the tool enforces.
+    const freeLimits = { minutes: 0, max_video_minutes: 120, max_file_mb: 500 };
     const caller = await planFor(request, env);
     const callerTier = TIERS[caller.plan];
     return json({
@@ -344,14 +346,14 @@ async function handlePay(request, env, url) {
       planLimits: { free: freeLimits },
       offers: Object.keys(INTRO).filter((tier) => cfg.provider === "stripe" ? Boolean(stripePrices?.[tier]) : Boolean(productIdFor(cfg, tier))).map((tier) => ({
         id: `${tier}-intro`, tier, label: INTRO[tier].label, amount_usd: INTRO[tier].amount, first_time_only: true,
-        ...(tier === "pro" ? {
-          tier_id: "pro", name: TIERS.pro.name,
-          price_usd: TIERS.pro.amount, intro_price_usd: INTRO.pro.amount, period: TIERS.pro.period,
-          checkout_path: "/api/pay/checkout?plan=pro", plans_path: "/pricing/",
-          button: `Start Pro — $${INTRO.pro.amount.toFixed(2)} first month`, terms: `then $${TIERS.pro.amount} a ${TIERS.pro.period}`,
-          // The wait card's on-device figures (unchanged from the old entry_offer shape).
-          free_seconds: 180, paid_seconds: 45,
-          free_max_video_minutes: freeLimits.max_video_minutes, paid_max_video_minutes: TIERS.pro.max_video_minutes,
+        ...(tier === "creator" ? {
+          tier_id: "creator", name: TIERS.creator.name,
+          price_usd: TIERS.creator.amount, intro_price_usd: INTRO.creator.amount, period: TIERS.creator.period,
+          checkout_path: "/api/pay/checkout?plan=creator", plans_path: "/pricing/",
+          button: "Get Creator", terms: `$${INTRO.creator.amount.toFixed(2)} for your first ${TIERS.creator.period}, then $${TIERS.creator.amount}/${TIERS.creator.period} — for new customers only`,
+          // The wait card's figures: on-device free run vs the cloud lane, which returns in about a minute.
+          free_seconds: 180, paid_seconds: 60,
+          free_max_video_minutes: freeLimits.max_video_minutes, paid_max_video_minutes: TIERS.creator.max_video_minutes,
           wait_offer_after_seconds: 20,
         } : {}),
       })),
@@ -478,7 +480,7 @@ async function handlePay(request, env, url) {
     // session (the funnel's tags live in the event's props).
     try {
       await env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid, visitor) VALUES (?, 'checkout_started', ?, ?, ?, NULL, NULL)")
-        .bind("co_" + id().replace(/-/g, "").slice(0, 20), url.pathname, JSON.stringify({ tier, offer: couponId ? "pro-intro" : null, mode: cfg.mode, provider: cfg.provider }).slice(0, 2000), new Date().toISOString()).run();
+        .bind("co_" + id().replace(/-/g, "").slice(0, 20), url.pathname, JSON.stringify({ tier, offer: couponId ? "creator-intro" : null, mode: cfg.mode, provider: cfg.provider }).slice(0, 2000), new Date().toISOString()).run();
     } catch (err) { console.error("checkout_started not stored", err?.message ?? err); }
     // Recovery: a readable cookie remembers which plan's checkout this browser
     // opened, so a returning visitor can be asked once, with consent, to continue.
@@ -648,12 +650,12 @@ async function handleWaffoWebhook(request, env, cfg) {
   }
   return json({ received: true, ignored: eventType });
 }
-// ----- transcription (OpenAI whisper-1, the cloud lane) -----
-// The backend contract: the Worker forwards the audio in memory to api.openai.com and
+// ----- transcription (Deepgram nova-3, the cloud lane) -----
+// The backend contract: the Worker forwards the audio in memory to api.deepgram.com and
 // keeps only the transcript — no audio is ever written to storage. Metering is
 // server-side: subscription minutes run over a rolling 31-day window, a minute pack's
 // grant never expires; anonymous and free sessions reach no cloud endpoint at all.
-const OPENAI_MAX_BYTES = 25 * 1024 * 1024; // the transcription API's upload cap
+const DEEPGRAM_MAX_BYTES = 25 * 1024 * 1024; // the extracted-audio cap the client-side hint matches
 const BURST_PER_MINUTE = 6;
 
 function minutesUsed(seconds) { return Math.ceil(Number(seconds ?? 0) / 60); }
@@ -687,7 +689,7 @@ async function cloudAllowance(env, account) {
 
 // Exported for the settlement tests (scripts run it directly); production reaches it through handleApi.
 export async function handleTranscribe(request, env, url) {
-  if (!env.OPENAI_API_KEY) return json({ error: "openai_not_connected", message: "Cloud transcription is not connected yet." }, 503);
+  if (!env.DEEPGRAM_API_KEY) return json({ error: "deepgram_not_connected", message: "Cloud transcription is not connected yet." }, 503);
   const account = await currentAccount(request, env);
   if (!account) return json({ error: "sign_in_required" }, 401);
   // The measurement excludes the owner's probes, QA visits and tests: such a request is never a job.
@@ -731,25 +733,28 @@ export async function handleTranscribe(request, env, url) {
   const file = form?.get("audio") ?? form?.get("file");
   if (!file || typeof file === "string") return json({ error: "audio_required" }, 400);
   const bytes = new Uint8Array(await file.arrayBuffer());
-  if (bytes.byteLength > OPENAI_MAX_BYTES) {
-    return json({ error: "file_too_large", max_bytes: OPENAI_MAX_BYTES, hint: "Send the extracted audio (mono, 32 kbps) for videos up to 60 minutes." }, 413);
+  if (bytes.byteLength > DEEPGRAM_MAX_BYTES) {
+    return json({ error: "file_too_large", max_bytes: DEEPGRAM_MAX_BYTES, hint: "Send the extracted audio (mono, 32 kbps) for videos up to 60 minutes." }, 413);
   }
   const ct = String(file.type ?? "");
   if (ct && !/^(audio|video)\//.test(ct)) return json({ error: "unsupported_media_type" }, 415);
   const jobId = id();
-  await env.DB.prepare("INSERT INTO jobs (id, account_id, idempotency_key, status, provider) VALUES (?, ?, ?, 'running', 'whisper-1')").bind(jobId, account.id, idem).run();
-  const outForm = new FormData();
-  outForm.append("file", new Blob([bytes], { type: ct || "application/octet-stream" }), file.name || "audio");
-  outForm.append("model", "whisper-1");
-  outForm.append("response_format", "verbose_json");
+  await env.DB.prepare("INSERT INTO jobs (id, account_id, idempotency_key, status, provider) VALUES (?, ?, ?, 'running', 'nova-3')").bind(jobId, account.id, idem).run();
   const lang = String(form?.get("language") ?? "").trim();
-  if (lang && lang !== "auto") outForm.append("language", lang);
-  const res = await fetch("https://api.openai.com/v1/audio/transcriptions", {
-    method: "POST", headers: { Authorization: `Bearer ${env.OPENAI_API_KEY}` }, body: outForm,
+  const dgUrl = new URL("https://api.deepgram.com/v1/listen");
+  dgUrl.searchParams.set("model", "nova-3");
+  dgUrl.searchParams.set("smart_format", "true");
+  dgUrl.searchParams.set("utterances", "true");
+  if (lang && lang !== "auto") dgUrl.searchParams.set("language", lang);
+  const res = await fetch(dgUrl.toString(), {
+    method: "POST",
+    headers: { Authorization: `Token ${env.DEEPGRAM_API_KEY}`, "Content-Type": ct || "application/octet-stream" },
+    body: bytes,
   });
   const out = await res.json().catch(() => null);
-  if (!res.ok || !out?.text) {
-    const errCode = out?.error?.message ?? `whisper_failed_${res.status}`;
+  const alt = out?.results?.channels?.[0]?.alternatives?.[0];
+  if (!res.ok || !alt) {
+    const errCode = out?.err_msg ?? `deepgram_failed_${res.status}`;
     await env.DB.prepare("UPDATE jobs SET status = 'failed', error = ? WHERE id = ?").bind(errCode, jobId).run();
     // Settlement: the job ran but delivered nothing usable. What a failed provider call actually
     // billed is unknown, so cost_micros stays null (never invented); the entitlement reserved was
@@ -766,16 +771,16 @@ export async function handleTranscribe(request, env, url) {
     }
     return json({ error: "transcription_failed", job_id: jobId }, 502);
   }
-  const duration = Number(out.duration ?? 0);
+  const duration = Number(out.metadata?.duration ?? 0);
   const transcript = {
-    text: out.text ?? "",
-    language: out.language ?? lang ?? "",
-    segments: (out.segments ?? []).map((s) => ({ start: fmtStamp(s.start), end: fmtStamp(s.end), text: s.text ?? "" })),
+    text: alt.transcript ?? "",
+    language: out.results?.channels?.[0]?.detected_language ?? lang ?? "",
+    segments: (out.results?.utterances ?? []).map((u) => ({ start: fmtStamp(u.start), end: fmtStamp(u.end), text: u.transcript ?? "" })),
   };
   await env.DB.prepare("UPDATE jobs SET status = 'complete', seconds = ?, result = ? WHERE id = ?").bind(duration || null, JSON.stringify(transcript), jobId).run();
   // Settlement: usable delivery. cost_micros is the actual provider cost in USD millionths:
-  // whisper-1 bills $0.006 per minute = 100 micros a second, taken from the duration the provider
-  // returned. The provider call is made once (no retry loop in this path), so the total is one call.
+  // Deepgram nova-3 bills $0.0043 per audio minute ≈ 71.7 micros a second, taken from the duration
+  // the provider returned. The provider call is made once (no retry loop), so the total is one call.
   if (measured) {
     await settleTrialTask(env, {
       projectId: env.SHIPSITE_PROJECT_ID,
@@ -783,7 +788,7 @@ export async function handleTranscribe(request, env, url) {
       access: "paid",
       outcome: "ok",
       reason: null,
-      costMicros: duration > 0 ? Math.round(duration * 100) : null,
+      costMicros: duration > 0 ? Math.round(duration * 71.6667) : null,
       seconds: duration > 0 ? duration : null,
     });
   }

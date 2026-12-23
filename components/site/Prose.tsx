@@ -80,12 +80,21 @@ export function SectionBody({ section }: { section: PageSection }) {
 
 export function SectionTable({ table }: { table: NonNullable<PageSection["table"]> }) {
   const cols = table.columns ?? [];
+  // Rows that open with their own label cell get a matching empty header cell,
+  // so the first data column lines up under the first heading.
+  const leadLabel =
+    table.rows.length > 0 &&
+    (Array.isArray(table.rows[0])
+      ? table.rows[0].length
+      : ((table.rows[0] as { cells?: unknown[] }).cells ?? Object.values(table.rows[0] as Record<string, unknown>)).length) ===
+      cols.length + 1;
   return (
     <div className="doc-table-wrap">
       <table className="doc-table">
         {cols.length ? (
           <thead>
             <tr>
+              {leadLabel ? <th key="row-label" scope="col" aria-label="Difference" /> : null}
               {cols.map((c, i) => (
                 <th key={i} scope="col">{typeof c === "string" ? c : String((c as {label?:string;key?:string}).label ?? (c as {key?:string}).key ?? "")}</th>
               ))}

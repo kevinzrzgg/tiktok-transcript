@@ -214,7 +214,7 @@ export async function handleStripeCheckout(request, env, url, ctx) {
   }
   // checkout_started is recorded by the Worker only, after the provider accepted the
   // session; recovery then knows which plan's checkout this browser opened.
-  await recordCheckoutEvent(env, "checkout_started", url.pathname, { tier, offer: couponId ? "pro-intro" : null, mode: cfg.mode, provider: "stripe", coupon_retry: couponRejected || undefined });
+  await recordCheckoutEvent(env, "checkout_started", url.pathname, { tier, offer: couponId ? "creator-intro" : null, mode: cfg.mode, provider: "stripe", coupon_retry: couponRejected || undefined });
   return new Response(null, {
     status: 303,
     headers: {

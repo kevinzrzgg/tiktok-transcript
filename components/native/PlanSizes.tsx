@@ -156,7 +156,7 @@ export default function PlanSizes({
           ))}
         </ul>
       )}
-      <a className="plan-cta" data-shipsite-checkout data-product={selected} data-shipsite-cta="" data-shipsite-moment="page" data-shipsite-reason="choose-plan" data-shipsite-offer={selected === "pro" ? "pro-intro" : "none"} href={`/api/pay/checkout?plan=${selected}`}>
+      <a className="plan-cta" data-shipsite-checkout data-product={selected} data-shipsite-cta="" data-shipsite-moment="page" data-shipsite-reason="choose-plan" data-shipsite-offer={selected === "creator" ? "creator-intro" : "none"} href={`/api/pay/checkout?plan=${selected}`}>
         {ctaLabel}
       </a>
     </div>

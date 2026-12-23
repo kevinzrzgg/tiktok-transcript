@@ -385,7 +385,7 @@
     "path": "/cookies/",
     "contentKey": "cookies",
     "title": "Cookie Policy – Tiktok Transcript",
-    "description": "What cookies Tiktok Transcript uses, what Stripe sets during checkout, and how to control cookies in your browser.",
+    "description": "What cookies Tiktok Transcript uses, what the payment provider sets during checkout, and how to control cookies in your browser.",
     "index": false,
     "canonical": "/cookies/",
     "navLabel": "Cookies",
@@ -411,10 +411,6 @@
   }
 ],
   "nav": [
-  {
-    "label": "Tiktok Transcript",
-    "href": "/"
-  },
   {
     "label": "Pricing",
     "href": "/pricing/"
@@ -1014,7 +1010,7 @@
         },
         {
           "type": "prose",
-          "source": "stripe-cookies"
+          "source": "checkout-cookies"
         },
         {
           "type": "prose",

@@ -26,7 +26,7 @@ export default function CloudMinutesFromContract() {
       .then((r) => r.json())
       .then((body: { plans?: CatalogPlan[] }) => {
         if (cancelled || !Array.isArray(body?.plans)) return;
-        const next = ["pro", "pack-120"]
+        const next = ["creator", "pack-100"]
           .map((id) => body.plans?.find((p) => p.id === id))
           .filter((p): p is CatalogPlan => Boolean(p && typeof p.amount === "number" && typeof p.minutes === "number"))
           .map((p) => {
@@ -35,7 +35,7 @@ export default function CloudMinutesFromContract() {
               : p.intro != null
                 ? `${money(p.intro)} first month, then ${money(p.amount!)} a month`
                 : `${money(p.amount!)} a month`;
-            const label = p.period === "once" ? "One-off pack" : "Pro subscription";
+            const label = p.period === "once" ? "One-off pack" : "Creator subscription";
             return `${label}: ${p.minutes} cloud minutes — ${price}`;
           });
         if (next.length) setLines(next);

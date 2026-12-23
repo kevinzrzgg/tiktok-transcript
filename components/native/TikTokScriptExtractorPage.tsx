@@ -1,8 +1,7 @@
-import content from "@/content/tiktok-script-extractor.json";
+import content from "@/content/script-extractor.json";
 import { siteConfig as config } from "@/lib/site-config";
 import type { PageContent, PageSection } from "@/lib/content";
-import { PageIntro, DocBody, FaqList, BackToTool } from "@/components/site/DocPage";
-import type { ReactNode } from "react";
+import { PageIntro, PageIntroLede, PageCtas, DocBody, FaqList, BackToTool } from "@/components/site/DocPage";
 import { SiteChrome } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import TranscriptTool from "./TranscriptTool.tsx";
@@ -18,18 +17,7 @@ const ui = {
   toolMoreBody: base.extractorMoreBody,
 };
 
-function PageCtas({ ctas }: { ctas?: { label: string; href: string; primary?: boolean }[] }): ReactNode {
-  if (!ctas?.length) return null;
-  return (
-    <p className="ss-container page-actions">
-      {ctas.map((cta) => (
-        <a key={cta.href + cta.label} className={cta.primary ? "btn btn-primary" : "btn"} href={cta.href}>
-          {cta.label}
-        </a>
-      ))}
-    </p>
-  );
-}
+// PageCtas and the lede live in DocPage now (shared with the other tool page).
 
 // Neighbours the reader needs next: labels come from the routes' own nav copy.
 const related = ["/tiktok-video-to-text/", "/how-to-get-tiktok-transcript/", "/"]
@@ -45,16 +33,15 @@ export default function TikTokScriptExtractorPage({ content: c }: { content?: Pa
   return (
     <SiteChrome config={config} path="/tiktok-script-extractor/">
     <div className="page doc-page">
-      <PageIntro content={page} lead={content.toolHint} />
+      <PageIntro content={page} introOnly />
       {/* TranscriptTool carries the page's #tool anchor itself. */}
       <TranscriptTool ui={ui} language="en" />
-      <div className="ss-container">
-        <p>{page.heroText}</p>
-      </div>
-      <PageCtas ctas={page.ctas} />
+      {/* Tool-first: the page's words and CTA links sit under the tool, not above it. */}
+      <PageIntroLede content={page} />
+      <PageCtas ctas={page.ctas} path="/tiktok-script-extractor/" />
       <DocBody sections={sections} />
       {page.faq?.length ? <FaqList faq={page.faq} /> : null}
-      <BackToTool line={ui.closingLineOwn}>{ui.closingAction}</BackToTool>
+      <BackToTool line={ui.closingLineOwn}>{ui.extractorClosingAction}</BackToTool>
       <nav className="related-pages" aria-label="Related pages">
         <ul className="tt-export">
           {related.map(({ href, route: r }) => (

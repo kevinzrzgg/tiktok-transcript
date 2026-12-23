@@ -8,7 +8,13 @@ const URL_BASE = process.env.SHIPSITE_URL;
 const BROWSER = process.env.SHIPSITE_BROWSER || "chromium";
 if (!URL_BASE) { console.error("SHIPSITE_URL missing"); process.exit(2); }
 
-const PAGES = ["/", "/pricing/", "/about/", "/contact/", "/privacy/", "/terms/", "/refunds/", "/accessibility/", "/methodology/"];
+const PAGES = [
+  "/", "/pricing/", "/about/", "/contact/",
+  "/privacy/", "/terms/", "/refunds/", "/refund/", "/cookies/",
+  "/methodology/",
+  "/tiktok-video-to-text/", "/tiktok-script-extractor/",
+  "/how-to-get-tiktok-transcript/", "/tiktok-video-text-copy/",
+];
 const controls = [], downloads = [], overflow = [], consoleErrors = [], failedRequests = [], realInput = [];
 let failed = false;
 const fail = (name, detail) => { controls.push({ name, ok: false, detail }); failed = true; };

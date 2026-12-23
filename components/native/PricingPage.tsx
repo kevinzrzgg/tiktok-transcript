@@ -19,40 +19,39 @@ export default function PricingPage() {
   const plans = content.sections.find((s) => s.id === "plans");
   const tiers = plans?.items ?? [];
   const free = tiers.filter((t) => /free/i.test(t.title));
-  const rest = content.sections.filter((s) => s.id !== "plans");
+  const rest = content.sections.filter((s) => s.id !== "plans" && s.id !== "faq");
+  const faqSection = content.sections.find((s) => s.id === "faq");
   const sellable = config.publicSalesAllowed !== false;
-  const bodyFor = (title: string) => tiers.find((t) => t.title === title)?.body;
   const minutes = (n: number) => fill(ui.planMinutesMonth, { minutes: String(n) });
   const perMinute = (price: string) => fill(ui.planPerMinute, { price });
 
   // Column data: each row's note is the frozen plan copy it describes; the
-  // prices here are the ones checkout charges (the $1.29 first month is the
-  // contract's pro-intro offer for new customers).
+  // prices here are the ones checkout charges (the $2.49 first month is the
+  // contract's creator-intro offer for new customers).
   const columns: { title: string; buy: string; popular?: boolean; variant?: "period"; rows: PlanSizeRow[] }[] = [
     {
-      title: "Pro",
-      buy: `${ui.planChoose} Pro`,
+      title: "Creator",
+      buy: `${ui.planChoose} Creator`,
       popular: true,
       variant: "period",
       rows: [
         {
-          tier: "pro",
+          tier: "creator",
           benefit: "No more waiting on your own device — long videos go to the cloud and the transcript comes back in minutes.",
           label: ui.planMonthly,
-          minutes: minutes(120),
-          price: "$1.29 first month, then $9 a month",
-          perMinute: perMinute("7.5¢"),
-          note: bodyFor("Pro"),
-          intro: { amount: "$1.29", badge: "First month", then: "then", regular: "$9" },
+          minutes: minutes(400),
+          price: "$2.49 first month, then $9 a month",
+          perMinute: perMinute("2.25¢"),
+          note: "For new customers only. Cancel anytime.",
+          intro: { amount: "$2.49", badge: "First month", then: "then", regular: "$9" },
         },
         {
-          tier: "pro-annual",
-          benefit: "The same cloud speed as monthly Pro, with one checkout a year instead of a monthly bill.",
+          tier: "creator-annual",
+          benefit: "The same cloud speed as monthly Creator, with one checkout a year instead of a monthly bill.",
           label: "Annual",
-          minutes: minutes(120),
+          minutes: minutes(400),
           price: "$7.50 a month, billed $90 a year",
-          perMinute: perMinute("6.25¢"),
-          note: bodyFor("Pro yearly — best value"),
+          perMinute: perMinute("1.88¢"),
           save: "Save ~17%",
           ctaPrice: "$90 a year",
         },
@@ -65,39 +64,38 @@ export default function PricingPage() {
       rows: [
         {
           tier: "studio",
-          benefit: "For the weeks when everything uploads at once — four times the Pro allowance, so the minute counter never slows you down.",
+          benefit: "For the weeks when everything uploads at once — three times the Creator allowance, so the minute counter never slows you down.",
           label: ui.planMonthly,
-          minutes: minutes(480),
-          price: "$24 a month",
-          perMinute: perMinute("5¢"),
-          spec: "5¢/audio minute — 480 minutes covers about 48 ten-minute videos a month",
-          note: bodyFor("Studio"),
+          minutes: minutes(1200),
+          price: "$19 a month",
+          perMinute: perMinute("1.58¢"),
+          spec: "1.58¢/audio minute — 1200 minutes covers about 120 ten-minute videos a month",
+          note: "Studio yearly brings the per-minute rate down further still.",
         },
         {
           tier: "studio-annual",
           benefit: "All of Studio's headroom with one checkout a year — no monthly bill to think about.",
           label: "Annual",
-          minutes: minutes(480),
-          price: "$20 a month, billed $240 a year",
-          perMinute: perMinute("4.2¢"),
-          note: bodyFor("Studio yearly"),
+          minutes: minutes(1200),
+          price: "$15.83 a month, billed $190 a year",
+          perMinute: perMinute("1.32¢"),
           save: "Save ~17%",
-          ctaPrice: "$240 a year",
+          ctaPrice: "$190 a year",
         },
       ],
     },
     {
-      title: "120 minutes",
+      title: "100 Cloud Minutes",
       buy: ui.planChoosePack,
       rows: [
         {
-          tier: "pack-120",
+          tier: "pack-100",
           benefit: "Buy the minutes once and use them whenever you need — they never expire, so there is no subscription.",
           label: ui.planOnce,
-          minutes: fill(ui.planMinutesOnce, { minutes: "120" }),
-          price: "$12 once",
-          perMinute: perMinute("10¢"),
-          note: bodyFor("120-minute pack"),
+          minutes: fill(ui.planMinutesOnce, { minutes: "100" }),
+          price: "$4.90 once",
+          perMinute: perMinute("4.9¢"),
+          note: "A pack for a one-off project.",
         },
       ],
     },
@@ -138,7 +136,7 @@ export default function PricingPage() {
               ))}
         </div>
         <OfferNote />
-        {sellable ? <PaywallShown moment="page" reason="choose-plan" offer="pro-intro" /> : null}
+        {sellable ? <PaywallShown moment="page" reason="choose-plan" offer="creator-intro" /> : null}
         <p className="manage-note">
           Already subscribed? <a data-shipsite-billing-portal href="/api/pay/portal">Manage or cancel your subscription</a> (also in your account menu).
         </p>
@@ -147,7 +145,11 @@ export default function PricingPage() {
         </p>
       </section>
       <DocBody sections={rest} />
-      {content.faq?.length ? <FaqList faq={content.faq} /> : null}
+      {content.faq?.length ? (
+        <div id={faqSection?.id}>
+        <FaqList faq={content.faq} title={faqSection?.title ?? "Questions"} intro={faqSection?.body} />
+      </div>
+      ) : null}
       <BackToTool href="/#tool">{ui.closingAction}</BackToTool>
     </div>
     </SiteChrome>

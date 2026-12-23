@@ -15,8 +15,7 @@ function BrandMark({ logo }: { logo?: string }) {
     <img className="ss-brand-mark" src={logo} alt="" width="30" height="30" />
   ) : (
     <svg className="ss-brand-mark" viewBox="0 0 64 64" aria-hidden="true" width="30" height="30">
-      <rect x="4" y="4" width="56" height="56" rx="14" fill="#6ee7a8" />
-      <path d="M28 22 L28 42 L44 32 Z" fill="#0f2317" />
+      <path fill="var(--accent)" d="M6 9H58V22H39V54H25V22H6ZM6 29H18V42H6ZM46 29H58V42H46Z" />
     </svg>
   );
 }
@@ -89,9 +88,12 @@ export function SiteFooter({ config }: SiteFooterProps) {
               <a href={`mailto:${email}`}>{email}</a>
               {note.slice(at + email.length)}
             </p>
-          ) : note ? (
-            <p>{note}</p>
-          ) : null}
+          ) : (
+            <p>
+              {note ? `${note} ` : ""}
+              <a href={`mailto:${email}`}>{email}</a>
+            </p>
+          )}
         </div>
       </div>
     </footer>

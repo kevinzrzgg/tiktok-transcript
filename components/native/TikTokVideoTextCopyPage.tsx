@@ -1,4 +1,4 @@
-import content from "@/content/tiktok-video-text-copy.json";
+import content from "@/content/text-copy.json";
 import { siteConfig as config } from "@/lib/site-config";
 import type { PageContent, PageSection } from "@/lib/content";
 import { PageIntro, DocBody, FaqList, BackToTool } from "@/components/site/DocPage";

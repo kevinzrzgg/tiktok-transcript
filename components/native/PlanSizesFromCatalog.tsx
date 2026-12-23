@@ -34,7 +34,7 @@ export default function PlanSizesFromCatalog({
       .then((r) => r.json())
       .then((body: { plans?: CatalogPlan[] }) => {
         if (cancelled || !Array.isArray(body?.plans)) return;
-        const wanted = ["pro", "studio", "pack-100"];
+        const wanted = ["creator", "studio", "pack-100"];
         const next = wanted
           .map((id) => body.plans?.find((p) => p.id === id))
           .filter((p): p is CatalogPlan => Boolean(p && typeof p.amount === "number" && p.minutes))

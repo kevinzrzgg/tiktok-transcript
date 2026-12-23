@@ -14,7 +14,7 @@ const STORE_ID = process.env.WAFFO_STORE_ID ?? "";
 const PROJECT = process.env.SHIPSITE_PROJECT_ID ?? "";
 const WAFFO_ENV = process.env.WAFFO_ENV ?? "";
 const MERCHANT_ID = process.env.WAFFO_MERCHANT_ID ?? "";
-const PRIVATE_KEY = process.env.WAFFO_PRIVATE_KEY ?? "";
+const PRIVATE_KEY = (process.env.WAFFO_PRIVATE_KEY ?? "").replace(/\\n/g, "\n").trim();
 if (!STORE_ID || !PROJECT || !WAFFO_ENV || !MERCHANT_ID || !PRIVATE_KEY) {
   console.error("needs WAFFO_STORE_ID, SHIPSITE_PROJECT_ID, WAFFO_ENV (test|prod), WAFFO_MERCHANT_ID, WAFFO_PRIVATE_KEY");
   process.exit(1);
@@ -24,14 +24,17 @@ if (WAFFO_ENV !== "test" && WAFFO_ENV !== "prod") {
   process.exit(1);
 }
 
+// The contract (backend/api.mjs TIERS + INTRO, content/pricing.json): Creator $9/month
+// with the first month at $2.49 for new customers, Creator yearly $90, Studio $19/month,
+// Studio yearly $190, and the one-time 100-cloud-minutes pack at $4.90.
 const PREFIX = "Tiktok Transcript";
 const SUBSCRIPTIONS = [
-  { tier: "pro", name: `${PREFIX} Pro`, billingPeriod: BillingPeriod.Monthly, amount: "9.00" },
-  { tier: "pro-annual", name: `${PREFIX} Pro (yearly)`, billingPeriod: BillingPeriod.Yearly, amount: "90.00" },
-  { tier: "studio", name: `${PREFIX} Studio`, billingPeriod: BillingPeriod.Monthly, amount: "24.00" },
-  { tier: "studio-annual", name: `${PREFIX} Studio (yearly)`, billingPeriod: BillingPeriod.Yearly, amount: "240.00" },
+  { tier: "creator", name: `${PREFIX} Creator`, billingPeriod: BillingPeriod.Monthly, amount: "9.00" },
+  { tier: "creator-annual", name: `${PREFIX} Creator (yearly)`, billingPeriod: BillingPeriod.Yearly, amount: "90.00" },
+  { tier: "studio", name: `${PREFIX} Studio`, billingPeriod: BillingPeriod.Monthly, amount: "19.00" },
+  { tier: "studio-annual", name: `${PREFIX} Studio (yearly)`, billingPeriod: BillingPeriod.Yearly, amount: "190.00" },
 ];
-const PACK = { tier: "pack-120", name: `${PREFIX} 120 cloud minutes`, amount: "12.00" };
+const PACK = { tier: "pack-100", name: `${PREFIX} 100 cloud minutes`, amount: "4.90" };
 
 const client = new WaffoPancake({ merchantId: MERCHANT_ID, privateKey: PRIVATE_KEY, environment: WAFFO_ENV });
 const products = {};
@@ -69,25 +72,25 @@ try {
   console.error(`pack FAILED: ${err?.message ?? err}`);
 }
 
-// The intro coupon: first billing period at $1.29 (a fixed $7.71 off the $9 month),
-// bound to the Pro product, one redemption per customer (the first-time mechanism).
+// The intro coupon: the first billing period at $2.49 (a fixed $6.51 off the $9 month),
+// bound to the Creator product, one redemption per customer (the first-time mechanism).
 // The code goes in promotionCodes only — a coupon-level `code` plus a promotion code of
 // the same string self-collides ("Duplicate promotionCodes") and the create is refused.
 // A code already taken in that environment (an earlier run) steps to the next one.
 let couponId = null;
-const CODES = ["PRO-FIRST-MONTH", "TT-FIRST-129", "PRO-INTRO-129B", "TT-FIRST-MONTH-2"];
+const CODES = ["CREATOR-FIRST-MONTH", "TT-FIRST-249", "CREATOR-INTRO-B", "TT-FIRST-MONTH-C"];
 for (const code of CODES) {
   try {
     const coupon = await client.coupons.create(
       {
         storeId: STORE_ID,
-        name: `${PREFIX} first month $1.29`,
-        discount: { type: CouponDiscountType.FixedAmount, amountOff: { USD: "7.71" } },
+        name: `${PREFIX} first month $2.49`,
+        discount: { type: CouponDiscountType.FixedAmount, amountOff: { USD: "6.51" } },
         duration: CouponDuration.Once,
-        productIds: products.pro ? [products.pro] : undefined,
+        productIds: products.creator ? [products.creator] : undefined,
         promotionCodes: [{ code, restrictions: { perCustomerLimit: 1 } }],
       },
-      { idempotencyKey: `${PROJECT}-${WAFFO_ENV}-coupon-v2-${code}` },
+      { idempotencyKey: `${PROJECT}-${WAFFO_ENV}-coupon-v3-${code}` },
     );
     couponId = coupon?.coupon?.id ?? coupon?.id ?? null;
     console.error(`coupon ${code}: ${couponId}`);
@@ -110,10 +113,10 @@ for (const [tier, pid] of Object.entries(products)) {
 }
 
 const out = {
-  pro: { product: products.pro, intro_coupon: couponId },
-  "pro-annual": { product: products["pro-annual"] },
+  creator: { product: products.creator, intro_coupon: couponId },
+  "creator-annual": { product: products["creator-annual"] },
   studio: { product: products.studio },
   "studio-annual": { product: products["studio-annual"] },
-  "pack-120": { product: products["pack-120"] },
+  "pack-100": { product: products["pack-100"] },
 };
 console.log(JSON.stringify(out, null, 2));

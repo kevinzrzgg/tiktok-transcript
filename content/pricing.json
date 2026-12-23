@@ -8,7 +8,7 @@
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Every paid plan buys cloud audio minutes: transcription on a stronger model that returns faster than a phone or older laptop can manage. Monthly subscriptions reset each month and cancel anytime; one-time packs never expire. Checkout is handled by Stripe.",
+      "body": "Every paid plan buys cloud audio minutes: transcription on a stronger model that returns faster than a phone or older laptop can manage. Monthly subscriptions reset each month and cancel anytime; one-time packs never expire. Checkout opens on a secure hosted payment page.",
       "items": [
         {
           "title": "Free — device transcription",
@@ -54,6 +54,7 @@
               "Where the job runs",
               "Your device",
               "Cloud",
+              "Cloud",
               "Cloud"
             ],
             "status": "working",
@@ -65,7 +66,8 @@
               "Cloud minutes",
               "None",
               "400 a month",
-              "1200 a month"
+              "1200 a month",
+              "100, once"
             ],
             "status": "working",
             "recordKey": "cmp-minutes",
@@ -76,7 +78,8 @@
               "Price",
               "$0",
               "$9/month ($2.49 first month)",
-              "$19/month"
+              "$19/month",
+              "$4.90 once"
             ],
             "status": "working",
             "recordKey": "cmp-price",
@@ -87,7 +90,8 @@
               "Annual billing",
               "—",
               "$90 a year",
-              "$190 a year"
+              "$190 a year",
+              "—"
             ],
             "status": "working",
             "recordKey": "cmp-annual",
@@ -98,7 +102,8 @@
               "Credits after you stop",
               "—",
               "Run to period end",
-              "Run to period end"
+              "Run to period end",
+              "Never expire"
             ],
             "status": "working",
             "recordKey": "cmp-expiry",

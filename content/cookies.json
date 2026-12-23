@@ -1,6 +1,6 @@
 {
   "title": "Cookie Policy – Tiktok Transcript",
-  "description": "What cookies Tiktok Transcript uses, what Stripe sets during checkout, and how to control cookies in your browser.",
+  "description": "What cookies Tiktok Transcript uses, what the checkout sets, and how to control cookies in your browser.",
   "h1": "Cookie policy",
   "heroText": "Tiktok Transcript keeps cookies to a minimum. This page lists what is set on your device and how to change it.",
   "ctas": [],
@@ -11,9 +11,9 @@
       "body": "The free transcription runs entirely in your browser and sets no tracking or advertising cookies. Nothing about your visits is recorded for marketing, and the pages you use carry no third-party analytics scripts. Any tool preference you change is stored on your own device and never sent to us."
     },
     {
-      "id": "stripe-cookies",
+      "id": "checkout-cookies",
       "title": "Checkout and payment",
-      "body": "Paid plans are bought through Stripe, the payment provider. When you reach checkout, Stripe may set its own cookies to process the payment securely and prevent fraud. Those cookies are governed by Stripe's own policy, not this one, and they are set only on the checkout step."
+      "body": "Paid plans are bought at a hosted checkout run by the site's payment provider. When you reach checkout, that provider may set its own cookies to process the payment securely and prevent fraud. Those cookies are governed by the provider's own policy, not this one, and they are set only on the checkout step."
     },
     {
       "id": "control",

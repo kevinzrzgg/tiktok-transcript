@@ -28,34 +28,34 @@ type RecoveryPlan = {
 
 // Same figures as backend/api.mjs TIERS / INTRO and content/pricing.json.
 const PLANS: Record<string, RecoveryPlan> = {
-  pro: {
-    name: "Pro",
-    title: "Finish your Pro checkout",
+  creator: {
+    name: "Creator",
+    title: "Finish your Creator checkout",
     offer: {
-      id: "pro-recovery",
-      tierId: "pro",
-      button: "Finish Pro checkout — $1.29 first month",
+      id: "creator-recovery",
+      tierId: "creator",
+      button: "Finish Creator checkout — $2.49 first month",
       terms: "then $9 a month",
-      href: "/api/pay/checkout?plan=pro",
+      href: "/api/pay/checkout?plan=creator",
     },
     bullets: [
-      "Transcribes on our servers in about 20 seconds, past the free 3-minute limit",
-      "120 cloud audio minutes a month",
+      "Cloud transcription returns in about a minute, past the free on-device 10-minute cap",
+      "400 cloud audio minutes a month",
     ],
   },
-  "pro-annual": {
-    name: "Pro yearly",
-    title: "Finish your Pro yearly checkout",
+  "creator-annual": {
+    name: "Creator yearly",
+    title: "Finish your Creator yearly checkout",
     offer: {
-      id: "pro-annual-recovery",
-      tierId: "pro-annual",
-      button: "Finish Pro yearly checkout — $90 a year",
+      id: "creator-annual-recovery",
+      tierId: "creator-annual",
+      button: "Finish Creator yearly checkout — $90 a year",
       terms: null,
-      href: "/api/pay/checkout?plan=pro-annual",
+      href: "/api/pay/checkout?plan=creator-annual",
     },
     bullets: [
-      "Everything Pro monthly includes, at $7.50 a month billed yearly",
-      "120 cloud audio minutes a month",
+      "Everything Creator monthly includes, at $7.50 a month billed yearly",
+      "400 cloud audio minutes a month",
     ],
   },
   studio: {
@@ -64,13 +64,13 @@ const PLANS: Record<string, RecoveryPlan> = {
     offer: {
       id: "studio-recovery",
       tierId: "studio",
-      button: "Finish Studio checkout — $24 a month",
+      button: "Finish Studio checkout — $19 a month",
       terms: null,
       href: "/api/pay/checkout?plan=studio",
     },
     bullets: [
-      "480 cloud audio minutes a month, about $0.05 a minute",
-      "The stronger cloud model for the cleanest transcript",
+      "1200 cloud audio minutes a month, about $0.02 a minute",
+      "Ten files per batch upload for the weeks everything comes at once",
     ],
   },
   "studio-annual": {
@@ -79,28 +79,28 @@ const PLANS: Record<string, RecoveryPlan> = {
     offer: {
       id: "studio-annual-recovery",
       tierId: "studio-annual",
-      button: "Finish Studio yearly checkout — $240 a year",
+      button: "Finish Studio yearly checkout — $190 a year",
       terms: null,
       href: "/api/pay/checkout?plan=studio-annual",
     },
     bullets: [
-      "Everything Studio monthly includes, at $20 a month billed yearly",
-      "480 cloud audio minutes a month",
+      "Everything Studio monthly includes, at $15.83 a month billed yearly",
+      "1200 cloud audio minutes a month",
     ],
   },
-  "pack-120": {
-    name: "120-minute pack",
+  "pack-100": {
+    name: "100-minute pack",
     title: "Finish your pack checkout",
     offer: {
-      id: "pack-120-recovery",
-      tierId: "pack-120",
-      button: "Finish checkout — $12 once",
+      id: "pack-100-recovery",
+      tierId: "pack-100",
+      button: "Finish checkout — $4.90 once",
       terms: null,
-      href: "/api/pay/checkout?plan=pack-120",
+      href: "/api/pay/checkout?plan=pack-100",
     },
     bullets: [
-      "120 cloud audio minutes that never expire",
-      "One payment of $12, no subscription",
+      "100 cloud audio minutes that never expire",
+      "One payment of $4.90, no subscription",
     ],
   },
 };

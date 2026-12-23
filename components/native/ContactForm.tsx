@@ -15,6 +15,10 @@ export function ContactForm() {
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (status.kind === "sending") return;
+    if (!email.trim() || !message.trim()) {
+      setStatus({ kind: "error", text: ui.contactEmpty });
+      return;
+    }
     setStatus({ kind: "sending", text: ui.contactSending });
     try {
       const res = await fetch("/api/_site/contact", {
@@ -32,7 +36,7 @@ export function ContactForm() {
   }
 
   return (
-    <form className="contact-form" data-shipsite-contact onSubmit={submit} noValidate>
+    <form className="contact-form" data-shipsite-contact onSubmit={submit}>
       <label htmlFor="contact-email">{ui.contactEmail}</label>
       <input
         id="contact-email"

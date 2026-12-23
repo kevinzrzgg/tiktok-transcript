@@ -1,4 +1,4 @@
-import content from "@/content/how-to-get-tiktok-transcript.json";
+import content from "@/content/how-to.json";
 import { siteConfig as config } from "@/lib/site-config";
 import type { PageContent, PageSection } from "@/lib/content";
 import { PageIntro, DocBody, FaqList, BackToTool } from "@/components/site/DocPage";
