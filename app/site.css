@@ -102,6 +102,10 @@ h1, h2, h3 { text-wrap: balance; }
 /* the tool's helper texts share the page's reading measure inside the 858px drop box */
 .tt .tool-hint, .tt .result-title, .tt .empty-note { max-width: var(--measure); }
 .tt-form { display: grid; gap: var(--space-2); }
+/* the example button is a real control at every width: never smaller than the
+   tool's other buttons (44–48px) — at 390px an unstyled button renders ~30px */
+button.tt-example { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-height: 48px; padding: 10px 16px; font: 600 15px var(--font-text); color: var(--text); background: var(--surface); border: 2px solid var(--accent-line); border-radius: var(--radius-btn); cursor: pointer; transition: border-color .15s, background .15s; }
+button.tt-example:hover { background: var(--accent-soft); border-color: var(--accent); }
 .tt-heading { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; }
 .tt-drop { display: grid; justify-items: center; align-content: center; gap: var(--space-2); border: 2px dashed var(--accent-line); border-radius: var(--radius-inner); background: var(--surface-alt); padding: 22px; text-align: center; transition: border-color .15s, background .15s; cursor: pointer; }
 /* first screen (P2): at desktop the idle tool is the page's subject directly
