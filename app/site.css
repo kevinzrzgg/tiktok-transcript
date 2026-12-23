@@ -207,6 +207,13 @@ button.tt-time:hover { background: #f79ab7; color: var(--accent); }
 /* one right edge: a section's stacked lists take the headings' measure, never the full line */
 .ss-section-main ul.ss-cards, .ss-section-main ol.ss-steps { grid-template-columns: minmax(0, 1fr); max-width: var(--measure-heading); }
 .ss-section-main .ss-cards li { display: grid; grid-template-columns: 220px minmax(0, 1fr); column-gap: 28px; row-gap: 2px; align-items: baseline; }
+/* the steps list reads as a wall the same way: each item stacks a ~30-word
+   paragraph under its bold lead. Beside the number chip the lead keeps its own
+   column and the body another, like the card list above, so the four verbs scan
+   down one edge (finding on /'s "Save the video" list). */
+.ss-section-main ol.ss-steps li { grid-template-columns: 28px 220px minmax(0, 1fr); column-gap: 28px; align-items: baseline; }
+.ss-section-main ol.ss-steps li h3, .ss-section-main ol.ss-steps li p { margin-top: 0; }
+.ss-section-main ol.ss-steps li p { grid-column: 3; }
 .ss-table-wrap { overflow-x: auto; }
 .ss-table { width: 100%; border-collapse: collapse; font-size: 16px; font-variant-numeric: tabular-nums; }
 .ss-table caption { text-align: left; color: var(--text-quiet); font-size: 15px; padding-bottom: 8px; }
@@ -265,6 +272,9 @@ button.tt-time:hover { background: #f79ab7; color: var(--accent); }
   .tt-rail { order: 2; }
   .ss-steps, .ss-cards { grid-template-columns: 1fr; }
   .ss-section-main .ss-cards li { grid-template-columns: 1fr; }
+  .ss-section-main ol.ss-steps li { grid-template-columns: 28px minmax(0, 1fr); column-gap: 14px; align-items: start; }
+  .ss-section-main ol.ss-steps li h3 { margin-top: 3px; }
+  .ss-section-main ol.ss-steps li p { margin-top: 4px; grid-column: 2; }
   .ss-footer-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
   .tt { padding: 16px; }
 }
