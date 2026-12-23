@@ -1,0 +1,254 @@
+{
+  "title": "Tiktok Transcript – How to Get a TikTok Transcript (3 Free Ways)",
+  "description": "Three free ways to get the words out of a TikTok video: read its built-in captions, copy the caption text, or transcribe the saved file on your own device. Steps for each.",
+  "h1": "How to Get a TikTok Transcript",
+  "heroText": "You can get a TikTok transcript three ways without paying anyone: read the auto captions TikTok burned into the video, copy the on-screen caption text, or run the saved video file through a transcription tool. This guide walks through each one, and shows when a full timestamped transcript beats the other two.",
+  "ctas": [
+    {
+      "label": "Transcribe a saved video free",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See how the tool works",
+      "href": "/methodology/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "tiktok-auto-captions",
+      "title": "Read TikTok's built-in captions",
+      "body": "Every TikTok you can watch has a captions button on the right side of the screen. Tap it and TikTok overlays the spoken words it recognized when the video was uploaded.",
+      "steps": [
+        {
+          "title": "Open the video in the TikTok app",
+          "body": "Find the video and play it. Long-press the screen to bring up the video menu if the caption button is hidden."
+        },
+        {
+          "title": "Tap Captions",
+          "body": "The spoken words appear as text over the video, synced to the audio."
+        },
+        {
+          "title": "Note what you can and cannot do",
+          "body": "You can read along, but there is no way to select and copy the captions, and no download. If you need the words as text you can paste somewhere, this way stops here."
+        }
+      ]
+    },
+    {
+      "id": "copy-caption-text",
+      "title": "Copy the caption text",
+      "body": "Many creators paste or type part of the script into the video's own caption field. If the part you need is there, this is the fastest route and costs nothing.",
+      "steps": [
+        {
+          "title": "Open the video's detail page",
+          "body": "Tap the caption area under the video to expand the full text."
+        },
+        {
+          "title": "Long-press and copy",
+          "body": "On most phones a long press on the text brings up Copy. On a desktop browser, select the text under the video and press Ctrl+C."
+        },
+        {
+          "title": "Check what you got",
+          "body": "Captions are short and often rewritten for search, so what you copied may not match what was said. Only use this way when a close paraphrase is good enough."
+        }
+      ]
+    },
+    {
+      "id": "transcribe-saved-file",
+      "title": "Transcribe the saved video file",
+      "body": "When you need the complete script, word for word, with timestamps you can reuse, transcribe the audio track of the file itself. Our free tool does this in your browser: drop in the MP4, MOV, WEBM, M4A or WAV file you already saved — the [TikTok video to text](/tiktok-video-to-text/) page walks through that flow in detail, and the full transcript comes back on your own device with nothing uploaded.",
+      "steps": [
+        {
+          "title": "Save the TikTok video to your device",
+          "body": "Use TikTok's own Save video button on a public video, or the file you already exported from your editor. You only need the file, not the original link, so this also works once a video has been deleted."
+        },
+        {
+          "title": "Open the tool and drop the file in",
+          "body": "The tool on our home page takes the video file directly. It reads the audio track on your device, so the video is never uploaded and there is no sign-up."
+        },
+        {
+          "title": "Wait for the timestamped transcript",
+          "body": "Each line comes back with its start time, so you can jump to any moment in the video from the text and quote precisely."
+        },
+        {
+          "title": "Copy or download",
+          "body": "Copy the transcript as plain text, or download it as TXT for reading, SRT subtitles for a video editor, or VTT for a web player."
+        }
+      ]
+    },
+    {
+      "id": "which-way",
+      "title": "Which way fits your job",
+      "body": "The three ways differ in what you get back and what they cost. Use this table to pick in ten seconds.",
+      "table": {
+        "caption": "Three ways to get a TikTok transcript, compared",
+        "columns": [
+          "Way",
+          "What you get",
+          "Works on private or deleted videos",
+          "Cost"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Read TikTok's captions",
+              "Spoken words on screen, not copyable",
+              "No",
+              "Free"
+            ],
+            "status": "working",
+            "recordKey": "way-read-captions",
+            "observedAt": "2026-12-23"
+          },
+          {
+            "cells": [
+              "Copy the caption text",
+              "Whatever the creator wrote, often a paraphrase",
+              "No",
+              "Free"
+            ],
+            "status": "working",
+            "recordKey": "way-copy-caption",
+            "observedAt": "2026-12-23"
+          },
+          {
+            "cells": [
+              "Transcribe the saved file",
+              "Full script with timestamps, TXT/SRT/VTT download",
+              "Yes — the file is all it needs",
+              "Free on your device"
+            ],
+            "status": "working",
+            "recordKey": "way-transcribe-file",
+            "evidenceRefs": [
+              "ev_053"
+            ],
+            "observedAt": "2026-12-23",
+            "sourceUrl": "https://tiktok-transcript.com/"
+          }
+        ],
+        "lastCheckedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "limits",
+      "title": "What a transcript gets wrong, and how to fix it",
+      "body": "Transcription reads audio, and audio is messy. Three things cause most of the errors you will see.",
+      "items": [
+        {
+          "title": "Loud background music",
+          "body": "Music under the voice competes with the speech. Use the cleanest copy of the video you have, and expect a few wrong words on heavily produced clips."
+        },
+        {
+          "title": "People talking over each other",
+          "body": "Duet and reply chains overlap voices. The transcript picks one speaker at a time, so expect merged lines."
+        },
+        {
+          "title": "Names and slang",
+          "body": "Brand names, usernames and slang get spelled phonetically. Fix these by hand; everything else usually needs no editing."
+        }
+      ]
+    },
+    {
+      "id": "why-timestamps",
+      "title": "Why the timestamps matter",
+      "body": "A wall of text is fine for reading. A timestamped transcript is what you need when the text has to point back into the video: pulling a quote for a rebuttal, cutting a clip for a reaction, or timing subtitles to the speech. If what you want is the hook or the caption text rather than the spoken script, the [TikTok script extractor](/tiktok-script-extractor/) is built for that. Because each line carries its start time, you can move between the text and the exact moment without scrubbing."
+    },
+    {
+      "id": "privacy-note",
+      "title": "What happens to your video",
+      "body": "The transcription way described above runs the whole job in your browser, so the saved file never leaves your device and the transcript is not stored anywhere. Copying text straight from a video screen, including on-screen captions, is its own task; the [copy TikTok video text](/tiktok-video-text-copy/) page covers it. Link-based services work differently: they fetch the video on their own server. TikTok itself transcribes some videos in the cloud on its side; The Intercept reported on that practice in 2021. If where your file goes matters to you, the device way is the one that keeps it local."
+    },
+    {
+      "id": "start",
+      "title": "Get your transcript now",
+      "body": "The tool is on the home page and the file you saved is the only thing it needs."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I get a transcript of a TikTok without the link?",
+      "answer": "Yes. Save the video to your device first, then transcribe the file. A link-based tool needs the video to be public and live, but the file you saved is all a file-based tool needs, so private, deleted and region-locked videos still work."
+    },
+    {
+      "question": "How do I get subtitles I can import into my editor?",
+      "answer": "Download the transcript as an SRT file. SRT subtitles carry the start time of each line, so your editor can lay them on the video timeline without manual timing. Our tool also exports VTT, which web players use."
+    },
+    {
+      "question": "Is the free transcription really free with no limit?",
+      "answer": "On your own device, yes: the tool runs in your browser, there is no sign-up and no daily count, and the TXT, SRT and VTT downloads are included. Cloud transcription on a faster model is the paid side, sold on the [pricing page](/pricing/)."
+    },
+    {
+      "question": "Why does my transcript have wrong words?",
+      "answer": "Loud music, overlapping voices, strong accents and unusual names cause most errors. Compare the transcript against the audio and fix the few words by hand. There is no setting that removes this, on any tool."
+    },
+    {
+      "question": "Can I transcribe a TikTok on my phone?",
+      "answer": "Yes. The tool runs in your phone's browser the same way it runs on a desktop: save the video, open the page, drop the file in. Large or long files finish faster on a computer."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "How to Get a TikTok Transcript – 3 Free Ways",
+        "author": {
+          "@type": "Organization",
+          "name": "Tiktok Transcript"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Tiktok Transcript",
+          "url": "https://tiktok-transcript.com/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I get a transcript of a TikTok without the link?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Save the video to your device first, then transcribe the file. A link-based tool needs the video to be public and live, but the file you saved is all a file-based tool needs."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I get subtitles I can import into my editor?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Download the transcript as an SRT file. SRT subtitles carry the start time of each line, so your editor can lay them on the timeline without manual timing."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is the free transcription really free with no limit?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "On your own device, yes: it runs in your browser with no sign-up and no daily count, and TXT, SRT and VTT downloads are included."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does my transcript have wrong words?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Loud music, overlapping voices, strong accents and unusual names cause most errors. Fix the few wrong words by hand."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I transcribe a TikTok on my phone?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Save the video, open the page in your phone's browser and drop the file in. Long files finish faster on a computer."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

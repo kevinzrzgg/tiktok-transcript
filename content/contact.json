@@ -1,43 +1,60 @@
 {
   "title": "Contact Tiktok Transcript",
-  "description": "Write to the Tiktok Transcript team through the message form: report a wrong transcript, ask about plans or billing, or request data deletion.",
+  "description": "Write to the owner of Tiktok Transcript about a wrong result, a billing question or a privacy request, through the form on this page.",
   "h1": "Contact Tiktok Transcript",
-  "heroText": "Write through the message form below. Messages reach the site's owner directly, and a reply usually comes within a few business days.",
+  "heroText": "This site is small enough that every message reaches the person who runs it. Use the form below and you will hear back by email.",
   "ctas": [],
   "sections": [
     {
-      "id": "what-to-write",
-      "title": "What to include",
-      "body": "One subject per message makes it easy to act on.",
+      "id": "what-to-write-about",
+      "title": "What to write about",
+      "body": "Most messages fall into one of these, and each is easier to answer with a couple of details included.",
       "items": [
         {
-          "title": "A transcript that looks wrong",
-          "body": "Tell us whether it came from the free in-browser transcription or the paid cloud minutes, the file type, and paste the input and the lines you expected. Screenshots help but are never required."
+          "title": "A result that looks wrong",
+          "body": "Include the file type, roughly where in the video the transcript went wrong, and what you expected to hear. That is enough to reproduce and fix."
         },
         {
-          "title": "Plans and billing",
-          "body": "Name the plan and the date of the charge. Questions about refunds are answered on the refund policy page, and the plans themselves are on the [pricing page](/pricing/)."
+          "title": "A paid plan or billing question",
+          "body": "Include the email address you paid with and the date of the charge. Subscription, pack and refund questions all come here."
         },
         {
-          "title": "Privacy and deletion",
-          "body": "Say what data you want removed and the account or email it belongs to. We confirm every deletion in writing. The details are on the [privacy policy](/privacy/)."
+          "title": "A privacy or deletion request",
+          "body": "Say what you asked us to remove and the account it belongs to. Cloud-minute records are the only account data the site keeps."
+        },
+        {
+          "title": "A missing feature",
+          "body": "Name the job you were trying to finish. Requests shape what gets built next."
         }
       ]
     },
     {
-      "id": "limits",
-      "title": "What we cannot help with",
-      "body": "We cannot recover a video you never saved, transcribe private or deleted TikTok videos, or produce transcripts of content you have no right to use. Support for the TikTok app itself belongs to TikTok."
+      "id": "what-we-cannot-help-with",
+      "title": "What this site cannot help with",
+      "body": "The site transcribes files you provide, so messages asking it to fetch a video from TikTok, or to recover a TikTok account, are outside what the owner can do."
+    },
+    {
+      "id": "response-time",
+      "title": "When to expect an answer",
+      "body": "Messages are read daily and answered in the order they arrive, usually within a couple of days."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Contact Tiktok Transcript",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Tiktok Transcript",
-      "url": "https://tiktok-transcript.com/"
-    }
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Contact Tiktok Transcript",
+        "author": {
+          "@type": "Organization",
+          "name": "Tiktok Transcript"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Tiktok Transcript"
+        },
+        "url": "https://tiktok-transcript.com/contact/"
+      }
+    ]
   }
 }

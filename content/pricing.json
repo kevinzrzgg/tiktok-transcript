@@ -1,204 +1,139 @@
 {
-  "title": "Pricing — Tiktok Transcript",
-  "description": "Free transcription on your device; paid plans add cloud audio minutes on a stronger cloud model. Pro from $1.29 for your first month, then $9/mo. Cancel anytime.",
-  "h1": "Tiktok Transcript pricing",
-  "heroText": "Transcribing on your own device is free for everyone, always, and the plans below are only for jobs that need the cloud. See the free side first on [the tool's home page](/), or learn the task in [how to get a TikTok transcript](/how-to-get-tiktok-transcript/).",
-  "ctas": [
-    {
-      "label": "Start free on your device",
-      "href": "/",
-      "primary": false
-    },
-    {
-      "label": "Get Pro — $1.29 first month",
-      "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "pro"
-    },
-    {
-      "label": "Get Pro yearly — $90 a year",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pro_yearly"
-    },
-    {
-      "label": "Get Studio — $24 a month",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio"
-    },
-    {
-      "label": "Get Studio yearly — $240 a year",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio_yearly"
-    },
-    {
-      "label": "Buy 120 cloud minutes — $12",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pack_120"
-    }
-  ],
+  "title": "Tiktok Transcript Pricing – Free Device Tool & Cloud Plans",
+  "description": "Transcribing on your own device is free, no account needed. Cloud minutes start at $2.49 for your first month, with monthly, yearly and one-time packs.",
+  "h1": "Pricing & Plans",
+  "heroText": "These plans are for creators who transcribe often enough that waiting on their own device costs them time, and for teams that need longer clips or a faster turnaround. Everyone else can keep using the free tool exactly as it is.",
+  "ctas": [],
   "sections": [
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Everything here buys cloud audio minutes: transcription on a stronger cloud model that comes back faster than a phone or an older laptop can manage.",
+      "body": "Every paid plan buys cloud audio minutes: transcription on a stronger model that returns faster than a phone or older laptop can manage. Monthly subscriptions reset each month and cancel anytime; one-time packs never expire. Checkout is handled by Stripe.",
       "items": [
         {
           "title": "Free — device transcription",
-          "body": "$0. Transcription runs in your own browser with no account, no payment and no daily count, and the result downloads as TXT, SRT or VTT. It is the tool itself, not a trial."
+          "body": "$0. The tool itself, not a trial: transcription runs in your browser with no account, no payment and no daily count, and the result downloads as TXT, SRT or VTT."
         },
         {
-          "title": "Pro",
-          "body": "That allowance is roughly two hours of speech a month. Cancel anytime."
+          "title": "Creator",
+          "body": "$2.49 for your first month, then $9/month, for new customers only. 400 cloud minutes a month. No more waiting on your own device, and the transcript comes back in minutes."
         },
         {
-          "title": "Pro yearly — best value",
-          "body": "$7.50/mo, billed $90 yearly. Save about 17% against monthly. Same 120 cloud audio minutes a month, charged once a year."
+          "title": "Creator yearly",
+          "body": "$7.50 a month, billed $90 yearly — save 17% against monthly. 400 cloud minutes a month."
         },
         {
           "title": "Studio",
-          "body": "$24/mo. For a heavy week: 480 cloud audio minutes a month, four times the Pro allowance, on the same stronger cloud model. Cancel anytime."
+          "body": "$19/month. 1200 cloud minutes a month. Studio yearly brings the per-minute rate down further still."
         },
         {
           "title": "Studio yearly",
-          "body": "$20/mo, billed $240 yearly. Save about 17% against monthly. Same 480 cloud audio minutes a month, charged once a year."
+          "body": "$15.83 a month, billed $190 yearly — save 17%. 1200 cloud minutes a month."
         },
         {
-          "title": "120-minute pack",
-          "body": "$12 once. 120 cloud audio minutes that never expire — no monthly reset, no subscription. For a one-off project or to top up a month that ran short."
+          "title": "100 Cloud Minutes",
+          "body": "$4.90 once. A pack for a one-off project: 100 cloud minutes that never expire, no subscription."
         }
       ]
     },
     {
       "id": "comparison",
       "title": "What separates the plans",
-      "body": "The differences in one table.",
+      "body": "One table, the differences only.",
       "table": {
-        "caption": "Plan comparison",
+        "caption": "Plan differences at a glance",
         "columns": [
-          "",
           "Free",
-          "Pro",
+          "Creator",
           "Studio",
-          "120-minute pack"
+          "100 Cloud Minutes"
         ],
         "rows": [
+          {
+            "cells": [
+              "Where the job runs",
+              "Your device",
+              "Cloud",
+              "Cloud"
+            ],
+            "status": "working",
+            "recordKey": "cmp-where",
+            "observedAt": "2026-12-23"
+          },
           {
             "cells": [
               "Cloud minutes",
-              "— runs on your device",
-              "120 a month",
-              "480 a month",
-              "120 minutes, once"
+              "None",
+              "400 a month",
+              "1200 a month"
             ],
             "status": "working",
-            "recordKey": "plan-minutes"
+            "recordKey": "cmp-minutes",
+            "observedAt": "2026-12-23"
           },
           {
             "cells": [
-              "Minutes expire",
-              "—",
-              "Reset each month",
-              "Reset each month",
-              "Never"
+              "Price",
+              "$0",
+              "$9/month ($2.49 first month)",
+              "$19/month"
             ],
             "status": "working",
-            "recordKey": "plan-expiry"
+            "recordKey": "cmp-price",
+            "observedAt": "2026-12-23"
           },
           {
             "cells": [
-              "First-month price",
-              "—",
-              "Yes — for new customers",
-              "—",
-              "—"
-            ],
-            "status": "working",
-            "recordKey": "plan-intro"
-          },
-          {
-            "cells": [
-              "Yearly billing",
+              "Annual billing",
               "—",
               "$90 a year",
-              "$240 a year",
-              "—"
+              "$190 a year"
             ],
             "status": "working",
-            "recordKey": "plan-yearly"
+            "recordKey": "cmp-annual",
+            "observedAt": "2026-12-23"
           },
           {
             "cells": [
-              "Best for",
-              "Trying the tool",
-              "A regular creator",
-              "Volume weeks",
-              "A one-off project"
+              "Credits after you stop",
+              "—",
+              "Run to period end",
+              "Run to period end"
             ],
             "status": "working",
-            "recordKey": "plan-fit"
+            "recordKey": "cmp-expiry",
+            "observedAt": "2026-12-23"
           }
         ],
-        "lastCheckedAt": "2026-12-08"
-      }
-    },
-    {
-      "id": "trust",
-      "title": "Trust",
-      "body": "Secure checkout · Cancel anytime · Refunds on the [refund policy page](/refunds/). Where to go when something comes up:",
-      "table": {
-        "caption": "Where to go when something comes up",
-        "columns": ["If…", "Where to go"],
-        "rows": [
-          {
-            "cells": ["Your minutes run out", "Buy a 120-minute pack, which never expires, or wait for the next month's reset on a subscription — the free device path still works"],
-            "status": "working",
-            "recordKey": "trust-minutes"
-          },
-          {
-            "cells": ["You change your mind", "Cancel any time; you keep the plan until the end of the period you paid for"],
-            "status": "working",
-            "recordKey": "trust-cancel"
-          },
-          {
-            "cells": ["A result looks wrong", "Send it through the form on the contact page with the file you used; refunds follow the refund policy page"],
-            "status": "working",
-            "recordKey": "trust-refund"
-          }
-        ],
-        "lastCheckedAt": "2026-12-08"
+        "lastCheckedAt": "2026-12-23"
       }
     },
     {
       "id": "faq",
       "title": "Billing questions",
-      "body": "Billing, cancelling and refunds, in short."
+      "body": "The short answers. Full refund terms live on the [refund policy](/refunds/) page."
     }
   ],
   "faq": [
     {
-      "question": "What is a cloud audio minute?",
-      "answer": "One minute of audio from your video, transcribed on a stronger cloud model instead of your own device. A ten-minute video uses ten of them. Device transcription stays free and is not counted."
+      "question": "What is a cloud minute?",
+      "answer": "One minute of audio sent to the site's server instead of transcribed on your device. A four-minute video uses four cloud minutes, whether you subscribe or spend a pack. Minutes on device transcription never count against anything, because that work happens in your browser."
     },
     {
-      "question": "What happens when my minutes run out?",
-      "answer": "The tool says so plainly — no half-finished result. You can buy a 120-minute pack, which never expires, or wait for the next month's reset on a subscription. The free device path still works in the meantime."
+      "question": "What happens when my monthly minutes run out?",
+      "answer": "The cloud path says plainly that this month's allowance is used, and nothing is charged or silently failed. You can upgrade to Studio, top up with a one-time pack, or keep going free on your own device until the allowance resets."
     },
     {
-      "question": "Can I cancel?",
-      "answer": "Yes, any time. You keep the plan until the end of the period you paid for, and subscription minutes stay usable to that date."
+      "question": "How do I cancel a subscription?",
+      "answer": "Cancel from your account at any time. The subscription stops at the end of the paid period, minutes you have already bought keep working until then, and nothing renews after."
     },
     {
-      "question": "Do you give refunds?",
-      "answer": "Refunds follow the [refund policy](/refunds/). If a result looks wrong, send it through the form on the [contact page](/contact/) with the file you used and what you expected, and it gets looked at."
+      "question": "Can I get a refund?",
+      "answer": "Refund requests go through the contact form and are reviewed case by case. Cancel first to stop the next charge; the details are on the refund policy page, linked above."
+    },
+    {
+      "question": "Do pack minutes expire?",
+      "answer": "No. A 100 Cloud Minutes pack is a one-time purchase and the minutes stay on your account until you spend them, even if you never subscribe."
     }
   ],
   "schema": {
@@ -206,19 +141,63 @@
     "@graph": [
       {
         "@type": "BreadcrumbList",
-        "@id": "https://tiktok-transcript.com/pricing/#breadcrumb",
         "itemListElement": [
           {
             "@type": "ListItem",
             "position": 1,
-            "name": "Home",
+            "name": "Tiktok Transcript",
             "item": "https://tiktok-transcript.com/"
           },
           {
             "@type": "ListItem",
             "position": 2,
-            "name": "Pricing",
+            "name": "Pricing & Plans",
             "item": "https://tiktok-transcript.com/pricing/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is a cloud minute?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "One minute of audio sent to the site's server instead of transcribed on your device. A four-minute video uses four cloud minutes."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens when my monthly minutes run out?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The cloud path says plainly that this month's allowance is used. You can upgrade to Studio, top up with a one-time pack, or keep going free on your own device until the allowance resets."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I cancel a subscription?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Cancel from your account at any time. The subscription stops at the end of the paid period and nothing renews after."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I get a refund?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Refund requests go through the contact form and are reviewed case by case."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do pack minutes expire?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. A 100 Cloud Minutes pack is a one-time purchase and the minutes stay on your account until you spend them."
+            }
           }
         ]
       }

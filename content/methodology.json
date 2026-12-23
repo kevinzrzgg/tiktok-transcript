@@ -1,39 +1,136 @@
 {
-  "title": "How Our Transcripts Are Made — Tiktok Transcript",
-  "description": "The two ways a Tiktok Transcript transcript is made: in your browser on your own device, or on our server with a stronger cloud model. No file is kept.",
-  "h1": "How our transcripts are made",
-  "heroText": "Every transcript on this site comes from one of two paths. This page says what each does, so you can judge the result you are holding.",
-  "ctas": [],
+  "title": "How This Site Transcribes Video – Methodology",
+  "description": "Two ways a video becomes a transcript here: free transcription on your own device, or cloud minutes on a stronger model. How each one works.",
+  "h1": "How this site transcribes video",
+  "heroText": "Every transcript on Tiktok Transcript comes from one of two paths. The free path runs on your own device and never uploads your file. The paid path sends your file to this site's server and buys cloud minutes. This page explains what each path does, step by step, so you can choose the right one for your video.",
+  "ctas": [
+    {
+      "label": "Transcribe a TikTok video now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See plans and prices",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
   "sections": [
     {
-      "id": "device-path",
-      "title": "In your browser",
-      "body": "The free tool transcribes entirely in your browser, on your own device's processor. The audio never leaves your machine, which is why it is free, unmetered and private. The accuracy of speech to text here is good for clear speech and weaker for music-heavy clips, accents and overlapping voices, because a device model is smaller than a data-center model."
+      "id": "two-paths",
+      "title": "Two paths, one result",
+      "body": "Both paths listen to the audio track of a video you supply and return the same kind of output: a timestamped transcript you can read, search, copy, or save. What differs is where the work happens and how fast it comes back.",
+      "items": [
+        {
+          "title": "Free path: your device",
+          "body": "The transcription runs inside your browser. The MP4, MOV, WEBM, M4A, or WAV file you drop in stays on your machine, and the finished transcript is made there too. No account, no sign-up, no daily count."
+        },
+        {
+          "title": "Paid path: the server",
+          "body": "Cloud transcription runs on a stronger model on this site's server. Your file is sent to the server, transcribed there, and the transcript comes back faster than a phone or an older laptop can manage."
+        }
+      ]
+    },
+    {
+      "id": "free-path-steps",
+      "title": "What happens on your device",
+      "body": "The free path is deliberately simple. Four things happen, and your file never leaves your machine.",
+      "steps": [
+        {
+          "title": "You drop in the file",
+          "body": "Any MP4, MOV, WEBM, M4A, or WAV file you already saved. A copy of the TikTok video you filmed or saved yourself is all the tool needs — no public link required."
+        },
+        {
+          "title": "The browser extracts the audio",
+          "body": "Your browser reads the audio track out of the video file. This happens locally, in the same tab, using the browser's own media handling."
+        },
+        {
+          "title": "A speech-to-text model runs locally",
+          "body": "The browser runs a compact speech-to-text model that turns the audio into words. It works best on clear speech in English; loud music and people talking over each other cause errors."
+        },
+        {
+          "title": "Timestamps are written in",
+          "body": "Each line of speech is stamped with the moment it starts, so you can jump from any line back to that point in the clip. The result copies as plain text or saves as TXT, SRT, or VTT."
+        }
+      ]
     },
     {
       "id": "cloud-path",
-      "title": "On our server",
-      "body": "Paid plans sell cloud audio minutes. Only the paid cloud lane sends anything to the server, and cloud uploads are deleted within 7 days. A minute sends your input to our server, where a stronger cloud model transcribes it with higher accuracy on hard audio and returns the same timestamped transcript — and the transcript belongs to you."
+      "title": "What cloud minutes buy",
+      "body": "Cloud minutes are the paid path. When a job needs one, your file goes to this site's server, a stronger model transcribes it, and the finished transcript returns to your browser. A long video that would tie up your laptop for an hour comes back in minutes. Cloud minutes are never free and never given as a trial: they come with the paid plans, which [pricing](/pricing/) lists with their monthly allowances.",
+      "items": [
+        {
+          "title": "What is sent",
+          "body": "Only the file you choose for that job. The transcript is not stored after it is returned."
+        },
+        {
+          "title": "What stays on your device",
+          "body": "Free runs never touch the network. A free transcript exists only in your browser until you copy or save it."
+        }
+      ]
     },
     {
-      "id": "timestamps",
-      "title": "Timestamps and formats",
-      "body": "Both paths produce the same output shape: one line per utterance with its start time. You can copy the text or export TXT, SRT or VTT. If a result looks wrong, the [contact page](/contact/) takes correction reports with the input and the lines you expected."
+      "id": "choose-path",
+      "title": "Which path fits your video",
+      "body": "Most short clips do not need the server at all. The free path suits a video under a few minutes where you are happy to wait while your device does the work. The paid path suits a longer video, a busier machine, or a job you repeat often enough that the wait adds up.",
+      "items": [
+        {
+          "title": "Choose free when",
+          "body": "The clip is short, you want nothing uploaded, and waiting a little is fine. This is also the right path for private videos, since a file works where link-based tools such as a TikTok script extractor stop."
+        },
+        {
+          "title": "Choose cloud minutes when",
+          "body": "The video is long, your device is slow, or you want the result back quickly. The stronger model also copes better with noisy audio."
+        }
+      ]
     },
     {
-      "id": "testing",
-      "title": "How we test",
-      "body": "Before a change ships, the tool is checked end to end with real files in each accepted format, including a long file and a noisy one, in the browser and on the server. A change that breaks a working state does not ship."
+      "id": "accuracy",
+      "title": "Accuracy and honest limits",
+      "body": "No transcription is word-perfect, and it is fair to say where this one struggles. Test any claim you plan to publish against the clip itself.",
+      "items": [
+        {
+          "title": "Music and noise",
+          "body": "Loud background music, echo, and overlapping speakers cause errors, and timestamps can drift slightly on noisy audio."
+        },
+        {
+          "title": "Accents and languages",
+          "body": "Very strong accents lower accuracy on any model, local or cloud. The free path handles English best; the stronger cloud model handles noisy and difficult audio better."
+        },
+        {
+          "title": "Your copy is the check",
+          "body": "Play the transcript back against the video and fix the few lines you need. Most clips need only small edits."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does the free path upload my video anywhere?",
+      "answer": "No. The free transcription runs inside your browser, and the file stays on your device the whole time. The only path that sends a file to a server is the paid cloud path, and only for the file you choose for that run."
+    },
+    {
+      "question": "What exactly is a cloud minute?",
+      "answer": "One minute of audio transcribed on this site's server by a stronger cloud model. Cloud minutes are sold on the paid plans, never free, and each plan lists its monthly allowance on the pricing page."
+    },
+    {
+      "question": "Can I transcribe a video that is private or has no captions?",
+      "answer": "Yes, if you can save the file. The tool works from the video file itself, so it does not need a public link, captions, or an account. Files the platform has taken down can still be transcribed from your own saved copy."
+    },
+    {
+      "question": "Why does the free run take longer than a cloud run?",
+      "answer": "Your device does all the work itself, so speed depends on your hardware. A newer laptop finishes a short clip quickly; a phone or an older machine takes longer. The cloud path moves the same job to a server built for it."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "Article",
-    "headline": "How Our Transcripts Are Made",
+    "headline": "How this site transcribes video",
     "publisher": {
       "@type": "Organization",
       "name": "Tiktok Transcript",
       "url": "https://tiktok-transcript.com/"
-    }
+    },
+    "url": "https://tiktok-transcript.com/methodology/"
   }
 }

@@ -1,44 +1,55 @@
 {
-  "title": "Privacy Policy — Tiktok Transcript",
-  "description": "How Tiktok Transcript handles your data: the free tool uploads nothing, cloud minutes send your input to the server, and files are not kept.",
-  "h1": "Privacy policy",
-  "heroText": "This site runs one free tool and a paid option, and they handle your data differently. This page says exactly how.",
-  "ctas": [],
+  "title": "Privacy Policy – Tiktok Transcript",
+  "description": "How Tiktok Transcript handles your video files, transcripts and account data. Free transcription runs on your device and your file is never uploaded.",
+  "h1": "Privacy Policy",
+  "heroText": "How Tiktok Transcript handles your data: what the free tool keeps on your device, what the paid cloud transcription sends to our server, and what we store when you have an account.",
+  "ctas": [
+    {
+      "label": "Read the terms of service",
+      "href": "/terms/",
+      "primary": false
+    },
+    {
+      "label": "Contact us about your data",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
-      "id": "free-tool",
-      "title": "The free transcription",
-      "body": "When you transcribe for free, the conversion happens in your own browser. Your video or audio file is never uploaded, never stored on any server, and no transcript is saved after you close the page. No account is created and no usage log identifies you."
+      "id": "free-transcription",
+      "title": "Free transcription stays on your device",
+      "body": "The free tool runs entirely in your browser. The video file you drop in is never uploaded to us or anyone else, and the transcript exists only on your device until you copy or download it. When you close the page, nothing remains with us, because nothing reached us."
     },
     {
-      "id": "cloud-minutes",
-      "title": "The paid cloud minutes",
-      "body": "Cloud minutes run on the site's server, so using them sends your input file to that server. The input is processed to produce your transcript and is not kept after the job finishes. We store your account email and a record of the minutes you used, because the plan bills by the minute."
-    },
-    {
-      "id": "payments",
-      "title": "Payments and cookies",
-      "body": "Payments are handled by our payment provider, which receives only the details needed to take the payment. The site uses a small number of cookies to keep your session working; no advertising cookies are set. See the [cookie policy](/cookies/) for the full list. Questions or deletion requests go through the message form on the [contact page](/contact/), and the terms are on the [terms page](/terms/)."
+      "id": "cloud-transcription",
+      "title": "Cloud transcription sends your file to our server",
+      "body": "Cloud transcription, the paid part of the service, cannot run on your device: it sends the file you submit to our server, transcribes it there, and returns the transcript. We process that file only to produce your transcript and do not use it to train models or share it with advertisers."
     },
     {
       "id": "your-files",
       "title": "Your Files",
-      "body": "Files processed in the cloud are uploaded to the operator's own storage. The switch beside the upload control is on by default: while it is on, a file is kept for at most 7 days, used only to test and improve this tool's quality, shared with no one else, and then deleted automatically with the deletion checked; with it off, the file is deleted as soon as the job finishes. Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name.",
-      "table": {
-        "caption": "Where your file goes, by the way you run the job",
-        "columns": ["How the job runs", "What happens to the file"],
-        "rows": [
-          { "cells": ["Free run, on your device", "Nothing is uploaded — the file never leaves your browser"] },
-          { "cells": ["Cloud job, the saved-files switch on", "Kept at most 7 days for quality testing, then deleted automatically"] },
-          { "cells": ["Cloud job, the switch off", "Deleted as soon as the job finishes"] }
-        ]
-      }
+      "body": "Files processed in the cloud are uploaded to the operator's own storage. The switch beside the upload control is what decides where a file goes: leave it off and nothing leaves your device; turn it on and the file is held only while the transcription runs, then deleted once your transcript is returned."
+    },
+    {
+      "id": "account-data",
+      "title": "Account and payment data",
+      "body": "If you buy a plan, we store the email address you sign up with and your plan usage, so your cloud minutes can be counted. Payment details are handled by our payment provider; we do not store card numbers."
+    },
+    {
+      "id": "requests",
+      "title": "Your requests",
+      "body": "You can ask us what we hold about you, or ask for it to be deleted, at any time. Write to us through the contact page and include the email address on the account. Deletion removes your account and its usage records; a transcript made on your own device was never ours to hold."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "Article",
     "headline": "Privacy Policy",
+    "author": {
+      "@type": "Organization",
+      "name": "Tiktok Transcript"
+    },
     "publisher": {
       "@type": "Organization",
       "name": "Tiktok Transcript",

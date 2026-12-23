@@ -1,60 +1,68 @@
 {
-  "title": "Terms of Service — Tiktok Transcript",
-  "description": "Terms of Service for Tiktok Transcript: data practices, commitments, and how to reach the operator.",
-  "h1": "Terms of Service",
-  "heroText": "This page states the terms of service for Tiktok Transcript. Practices change only after this page is updated.",
-  "ctas": [],
+  "title": "Terms of Service – Tiktok Transcript",
+  "description": "The terms that govern your use of tiktok-transcript.com: the free on-device tool, paid cloud plans, accounts, content rights and limits of liability.",
+  "h1": "Tiktok Transcript Terms of Service",
+  "heroText": "These terms govern your use of tiktok-transcript.com. By using the site you accept them.",
+  "ctas": [
+    {
+      "label": "Read how transcription works",
+      "href": "/how-to-get-tiktok-transcript/",
+      "primary": false
+    }
+  ],
   "sections": [
     {
-      "id": "acceptable-use",
-      "title": "Acceptable Use",
-      "body": "Use the site lawfully. Only process files and content you have the right to use, do not use it to infringe anyone else's copyright or other rights, do not try to disrupt, overload or get around how the site works, and do not scrape it at volume with automated tools. Use that breaks these rules may be blocked."
+      "id": "who-we-are",
+      "title": "Who these terms are with",
+      "body": "Tiktok Transcript is an independent site run by its owner. Questions about these terms go through [the contact form](/contact/); we answer with the address you give there."
     },
     {
-      "id": "warranty-boundary",
-      "title": "Warranty Boundary",
-      "body": "The site is provided “as is”, without warranties of any kind, express or implied, including accuracy of results, fitness for a particular purpose, or uninterrupted availability. Treat results as a starting point and check them before relying on them for anything important."
+      "id": "the-service",
+      "title": "What the service does",
+      "body": "The free tool transcribes the audio track of a video or audio file you provide, on your own device, in your browser. Files you transcribe for free are never uploaded. Paid plans add cloud transcription: those jobs send your file to our server, and the transcript comes back to you. What each plan includes and what it costs is stated on [the pricing page](/pricing/)."
+    },
+    {
+      "id": "accounts-and-payment",
+      "title": "Accounts, plans and billing",
+      "body": "Cloud minutes are sold on paid plans: Creator at $9 a month with 400 cloud minutes a month (or $90 a year), Studio at $19 a month with 1200 cloud minutes a month (or $190 a year), and a one-time pack of 100 cloud minutes for $4.90 that never expire. New customers pay $2.49 for their first Creator month, then $9 a month. Buying a plan creates your account; the sign-in that comes with it is yours to keep safe. Subscriptions renew until cancelled, and cancellation takes effect at the end of the paid period. Refunds follow [the refund policy](/refunds/)."
+    },
+    {
+      "id": "acceptable-use",
+      "title": "How you may use the service",
+      "body": "Transcribe only material you have the right to use. You may copy, download and use your transcripts for your own purposes; you are responsible for how you use transcripts of other people's videos, including copyright and privacy law where you live. Do not use the service to process material you have no right to hear, and do not attempt to disrupt or overload the site."
+    },
+    {
+      "id": "disclaimer",
+      "title": "No warranty",
+      "body": "Transcription is automatic and imperfect: expect errors, especially with music, accents or overlapping speech. The service is provided as is, without warranties of any kind, to the extent the law allows. Nothing on the site is legal advice."
     },
     {
       "id": "liability",
-      "title": "Liability",
-      "body": "To the extent the law allows, the operator is not liable for any indirect, incidental or consequential loss arising from using or being unable to use the site, including loss of data or files. Keep a copy of your original files."
+      "title": "Limitation of liability",
+      "body": "To the extent the law allows, Tiktok Transcript is not liable for indirect or consequential loss arising from your use of the site, and our total liability for any claim is limited to what you paid us in the twelve months before it."
     },
     {
-      "id": "termination",
-      "title": "Termination",
-      "body": "You can stop using the site at any time. The operator may suspend or end access for use that breaks these terms, and may change or close the site or any feature of it; what happens to the remaining period of a paid plan is set out in the refund policy."
-    },
-    {
-      "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by TikTok or any other trademark holder it describes. All trademarks belong to their respective owners."
-    },
-    {
-      "id": "terms",
-      "title": "Terms",
-      "body": "By using Tiktok Transcript you agree to these terms. If you do not agree, please stop using the site. The basic tool is free to use; use beyond the free allowance needs an account, and the price, renewal, cancellation and refund of a paid plan are as stated on the [pricing page](/pricing/) and in the [refund policy](/refunds/)."
-    },
-    {
-      "id": "your-content",
-      "title": "Your Content",
-      "body": "Files, text and settings you provide stay yours. The site uses them only to do the processing you asked for, and processing that runs in your browser does not send your content to the operator. You are responsible for the content you provide and for how you use the results."
-    },
-    {
-      "id": "intellectual-property",
-      "title": "Intellectual Property",
-      "body": "The site's text, design, code and images belong to the operator of Tiktok Transcript or its licensors. You may use the results you create with the site's tools for personal or commercial purposes; you may not copy or resell the site itself without permission."
-    },
-    {
-      "id": "changes-to-these-terms",
-      "title": "Changes To These Terms",
-      "body": "These terms may change as the site changes. The updated terms are published on this page and apply from then on; continuing to use the site after an update means you accept them. The date of the latest change is [2026-12-13](#changes-to-these-terms)."
+      "id": "changes",
+      "title": "Changes to these terms",
+      "body": "We may update these terms as the service changes. The date at the bottom of this page shows the current version, and continued use after a change means you accept it."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Terms of Service",
-    "dateModified": "2026-12-13"
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Tiktok Transcript Terms of Service",
+        "author": {
+          "@type": "Organization",
+          "name": "Tiktok Transcript"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Tiktok Transcript",
+          "url": "https://tiktok-transcript.com/"
+        }
+      }
+    ]
   }
 }

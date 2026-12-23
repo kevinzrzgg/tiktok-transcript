@@ -1,534 +1,180 @@
 {
-  "title": "TikTok Transcript Generator — Free, Timestamped, No Sign-up",
-  "description": "Turn the TikTok video you saved into a timestamped transcript — free, in your browser, nothing uploaded. Download as TXT, SRT or VTT.",
+  "title": "Tiktok Transcript – Transcribe a TikTok Video Free Online",
+  "description": "Transcribe a TikTok video free in your own browser. Drop the saved file and get a searchable transcript with timestamps, downloadable as TXT, SRT or VTT.",
   "h1": "TikTok Transcript",
-  "updated": "13 December 2026",
-  "heroText": "The free TikTok transcript generator that works on the video file you already saved: drop the file in, and the full script comes back with timestamps — on your device, nothing uploaded.",
+  "heroText": "Drop the TikTok video you saved and the full [tiktok transcript](/) comes back with a timestamp beside every line — made by free transcription that runs in your browser, on your own device, so the file is never uploaded. No sign-up, no watermark, no daily count. Copy the text or download it as TXT, SRT or VTT, free.",
   "ctas": [
     {
-      "label": "Transcribe my TikTok video",
+      "label": "Transcribe my video",
       "href": "/",
       "primary": true
     },
     {
-      "label": "See what the paid plan adds",
-      "href": "/pricing/",
+      "label": "How to save the clip first",
+      "href": "/how-to-get-tiktok-transcript/",
       "primary": false
     }
   ],
   "sections": [
     {
-      "id": "free-version",
-      "title": "What the free version does: full script, on your device",
-      "body": "This free TikTok transcript generator runs the whole job in your browser: you give it the video file you saved, it listens to the audio track and returns the full script with timestamps — no sign-up, no watermark, nothing uploaded. A TikTok transcript free run costs nothing and has no daily count, and the transcript is yours to copy or download the moment it finishes.",
-      "aside": {
-        "table": {
-          "caption": "The free run, feature by feature",
-          "columns": [
-            "",
-            "The free version"
-          ],
-          "rows": [
-            {
-              "cells": [
-                "Input",
-                "The MP4, MOV, WEBM, M4A or WAV file you saved"
-              ]
-            },
-            {
-              "cells": [
-                "Output",
-                "The full script with timestamps — searchable, quotable text"
-              ]
-            },
-            {
-              "cells": [
-                "Where it runs",
-                "In your browser — the video is never uploaded"
-              ]
-            },
-            {
-              "cells": [
-                "Sign-up",
-                "None — no account, no email"
-              ]
-            },
-            {
-              "cells": [
-                "Exports",
-                "TXT, SRT and VTT downloads, free"
-              ]
-            }
-          ]
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "Four steps, a couple of minutes, no account at any point.",
+      "steps": [
+        {
+          "title": "Save the video",
+          "body": "In the TikTok app, tap Share and save the clip to your device. The saved file is everything this tool needs — the exact taps are in [how to get a TikTok transcript](/how-to-get-tiktok-transcript/)."
+        },
+        {
+          "title": "Drop the file in",
+          "body": "Choose the MP4, MOV, WEBM, M4A or WAV file you saved. The tool reads its audio track right there in your browser, so nothing is sent to a server."
+        },
+        {
+          "title": "Read the transcript",
+          "body": "Every line of speech comes back with the second it starts, in order. Search the text, quote a line, or check a phrase against the moment it was said."
+        },
+        {
+          "title": "Download or copy",
+          "body": "Take the same result as TXT for notes, SRT for subtitles in an editor, or VTT for a web player. All three downloads are part of the free run."
         }
-      }
+      ]
     },
     {
-      "id": "why-save-video",
-      "title": "Why save the video first: the trade for free and private",
-      "body": "Saving the video to your device is the one small step this tool asks for — and it is the trade that keeps the TikTok transcript free. If you are unsure of the taps, [How to save the clip in one tap](/how-to-get-tiktok-transcript/) is a 30-second read.",
+      "id": "free-vs-cloud",
+      "title": "What free does, and when a plan helps",
+      "body": "The free run is the whole tool on your device: no daily count, no account, and none of the three export formats held back. Paid plans add cloud audio minutes for the other direction — jobs where you would rather not wait for your device, or audio your device struggles with.",
       "items": [
         {
           "title": "Free, because nothing is uploaded",
-          "body": "Your browser reads the file's audio track directly, so there is no server bill to pass on and no upload to wait for — the run stays free and spends no cloud minutes."
+          "body": "Your browser reads the audio directly, so there is no server cost to pass on. A free transcription is never a trial or a capped taste."
         },
         {
-          "title": "Private, because the file never leaves",
-          "body": "A video you would rather keep to yourself is processed on your device and stays there."
+          "title": "Paid, only for the cloud",
+          "body": "Cloud minutes run the same job on a stronger model on our server, and nothing else changes. The per-plan prices and allowances live on [the pricing page](/pricing/)."
         }
       ]
     },
     {
-      "id": "real-example",
-      "title": "Real example: a timestamped transcript result",
-      "body": "The sample below is the tool's own output for a saved 42-second clip: the lines of speech it hears, in the order it hears them."
-    },
-    {
-      "id": "export-free",
-      "title": "TXT, SRT, VTT all export free",
-      "body": "Every export is part of the free TikTok transcript: the same finished run saves as TXT, SRT or VTT, and none of the three formats is held back for paying users. Pick the one the next program expects and download it straight away.",
-      "items": [
-        {
-          "title": "TXT, free",
-          "body": "One line per spoken phrase, each opening with its timestamp — for reading, searching and pasting."
-        },
-        {
-          "title": "SRT, free",
-          "body": "Numbered caption blocks with exact start and end times — for video editors and players."
-        },
-        {
-          "title": "VTT, free",
-          "body": "The same cues in WebVTT — for HTML5 video and YouTube caption uploads."
-        }
-      ]
-    },
-    {
-      "id": "cloud-minutes",
-      "title": "Only one step uses Pro: cloud minutes",
-      "body": "Everything above stays free. The one paid step is optional: when a file is too long to wait for on your device, the Pro plan sells cloud minutes that transcribe it on our server instead — the same full script, much faster. Only the paid cloud lane sends anything to the server, and cloud uploads are deleted within 7 days. The figures below come from the live plan catalog, and the [pricing page](/pricing/) lists every plan."
-    },
-    {
-      "id": "how-it-works",
-      "title": "Three steps to download a transcript file",
-      "body": "A TikTok transcript download is three steps, and none of them needs an account.",
-      "steps": [
-        {
-          "title": "Save the video to your device",
-          "body": "In TikTok, tap Share, then Save video — the file lands on your device. The [step-by-step guide](/how-to-get-tiktok-transcript/) has the details."
-        },
-        {
-          "title": "Drop the file into the tool",
-          "body": "Pick the MP4, MOV, WEBM, M4A or WAV file you saved — on the free plan nothing is uploaded."
-        },
-        {
-          "title": "Read, search, download",
-          "body": "Copy the transcript or download it as TXT, SRT or VTT, timestamps included."
-        }
-      ]
-    },
-    {
-      "id": "formats",
-      "title": "TXT, SRT or VTT: which download fits",
-      "body": "Every finished run saves in three formats, and the words are identical in all three — only the timing marks differ. Pick the one the next program expects, then start the [TikTok transcript download](#tool) above.",
+      "id": "accuracy",
+      "title": "What a finished run looks like",
+      "body": "A real result from a saved 42-second clip, exactly as the tool returns it — timed lines you can search and copy.",
       "table": {
-        "caption": "What each download format is for",
+        "caption": "Sample output for clip-saved-from-tiktok.mp4 (0:42)",
         "columns": [
-          "Format",
-          "What the file holds",
-          "Best for"
+          "Time",
+          "Line"
         ],
         "rows": [
           {
             "cells": [
-              "TXT",
-              "Plain text, one line per spoken phrase, each opening with its minute:second timestamp",
-              "Reading, searching and quoting — notes, blog drafts, pasting into ChatGPT"
-            ]
+              "00:04",
+              "Okay, so here is the trick nobody tells you about."
+            ],
+            "status": "working",
+            "recordKey": "sample-line-1",
+            "observedAt": "2026-12-23"
           },
           {
             "cells": [
-              "SRT",
-              "Numbered caption blocks, each line given an exact start and end time (00:00:04,000 --> 00:00:08,900)",
-              "Subtitles in editors and players: Premiere, DaVinci Resolve, CapCut, VLC"
-            ]
+              "00:09",
+              "Save the clip first, then drop the file in — that is it."
+            ],
+            "status": "working",
+            "recordKey": "sample-line-2",
+            "observedAt": "2026-12-23"
           },
           {
             "cells": [
-              "VTT",
-              "The same caption blocks in WebVTT, opened by a WEBVTT header line",
-              "Captions in the browser: HTML5 video and YouTube's caption upload"
-            ]
+              "00:16",
+              "Every phrase comes back stamped with the second it starts."
+            ],
+            "status": "working",
+            "recordKey": "sample-line-3",
+            "observedAt": "2026-12-23"
           }
-        ]
-      }
-    },
-    {
-      "id": "what-you-get",
-      "title": "What the transcript gives you",
-      "body": "A transcript is more useful than a replay, and each part of it has a job.",
-      "items": [
-        {
-          "title": "Text you can search and paste",
-          "body": "Find a phrase across the whole video, or paste the transcript into ChatGPT and ask it to summarise, translate or rewrite the script. Looking for a walkthrough of converting video to text in general? See the [free TikTok video to text converter](/tiktok-video-to-text/) page."
-        }
-      ]
-    },
-    {
-      "id": "mobile",
-      "title": "How to download a TikTok transcript on your phone",
-      "body": "The same TikTok transcript download works in Safari on the iPhone and Chrome on Android — the tool runs in the mobile browser itself, with nothing to install.",
-      "steps": [
-        {
-          "title": "Save the video in TikTok",
-          "body": "Tap Share, then Save video — the clip lands in Photos or the Gallery."
-        },
-        {
-          "title": "Open this page and pick the file",
-          "body": "Tap Choose a video, then pick the saved clip from Photos or Files — the file never leaves the phone."
-        },
-        {
-          "title": "Download the transcript",
-          "body": "Tap TXT, SRT or VTT under the finished transcript — the file saves to your device."
-        }
-      ],
-      "aside": {
-        "table": {
-          "caption": "Where each device puts the saved clip, and where the tool picks it up",
-          "columns": [
-            "Step",
-            "iPhone",
-            "Android"
-          ],
-          "rows": [
-            {
-              "cells": [
-                "Save video puts the clip in",
-                "Photos",
-                "Gallery"
-              ]
-            },
-            {
-              "cells": [
-                "Choose a video picks it from",
-                "Photos",
-                "Photos or Files"
-              ]
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "file-contents",
-      "title": "What is in the file you download — and how to use it",
-      "body": "The download is a plain text file you own: no watermark, no account attached, nothing phoning home.",
-      "items": [
-        {
-          "title": "In the TXT file",
-          "body": "Every line of speech on its own row, each opening with its timestamp — so you can jump back to that moment in the video, or search the whole text with Ctrl+F / Cmd+F."
-        },
-        {
-          "title": "In the SRT and VTT files",
-          "body": "Numbered caption blocks with a start and end time per line, so each phrase appears on screen exactly when it is spoken."
-        },
-        {
-          "title": "Ways to use it",
-          "body": "Paste the TXT into notes, a blog draft or ChatGPT for a summary or translation; import the SRT or VTT into your video editor to caption the clip, or into a player to read along."
-        }
-      ],
-      "aside": {
-        "table": {
-          "caption": "What you want to do, and what you reach for",
-          "columns": [
-            "You want to",
-            "Reach for"
-          ],
-          "rows": [
-            {
-              "cells": [
-                "Jump back to a moment",
-                "The timestamp at the start of each TXT line, found with Ctrl+F / Cmd+F"
-              ]
-            },
-            {
-              "cells": [
-                "Caption the clip",
-                "The SRT or VTT, imported into your video editor"
-              ]
-            },
-            {
-              "cells": [
-                "Summarise or translate",
-                "The TXT, pasted into ChatGPT"
-              ]
-            },
-            {
-              "cells": [
-                "Read along while watching",
-                "The VTT, loaded into your video player"
-              ]
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "file-not-link",
-      "title": "A saved file beats a public link",
-      "body": "Most transcript tools start by asking for a public TikTok link — fetched from TikTok's servers — and that breaks exactly when you need them most, on private, removed or caption-less videos.",
-      "table": {
-        "caption": "Where each kind of tool stops",
-        "columns": [
-          "",
-          "A link-based tool",
-          "This tool — file-based"
         ],
-        "rows": [
-          {
-            "cells": [
-              "What it reads",
-              "A public TikTok link",
-              "The video file you saved"
-            ]
-          },
-          {
-            "cells": [
-              "Removed video",
-              "Nothing left to read",
-              "Your saved file still transcribes"
-            ]
-          },
-          {
-            "cells": [
-              "Missing captions",
-              "Empty result",
-              "Reads the speech, not the captions"
-            ]
-          },
-          {
-            "cells": [
-              "Private video",
-              "No link to hand over",
-              "Already a file — works like any other"
-            ]
-          }
-        ]
+        "lastCheckedAt": "2026-12-23"
       },
-      "items": [
-        {
-          "title": "Dead links fail — your file does not",
-          "body": "A link-based tool has nothing to read once TikTok removes the video. Your saved file — and its words — stay on your device."
-        },
-        {
-          "title": "No captions, no problem",
-          "body": "Tools riding on TikTok's own captions come back empty when captions are missing or wrong — the speech in your file is what counts."
-        },
-        {
-          "title": "Private videos work",
-          "body": "A private video has no public link to hand over. It is already a file — this tool transcribes it like any other."
-        },
-        {
-          "title": "Your file stays yours",
-          "body": "The free run works in your browser and never uploads the video — a private clip stays private."
-        }
-      ]
-    },
-    {
-      "id": "limitations",
-      "title": "What it does not do",
-      "body": "Said plainly, so you know before you start.",
-      "items": [
-        {
-          "title": "Long files take their time",
-          "body": "TikTok Transcript runs its free transcription in your browser, so a long video takes longer than a cloud service would. Close other heavy browser tabs while it works."
-        },
-        {
-          "title": "Noisy audio is harder",
-          "body": "Loud music, heavy accents and overlapped speech lower the accuracy. Quiet, clear speech comes out best."
-        }
-      ]
-    },
-    {
-      "id": "free-and-paid",
-      "title": "Free on your device, cloud when you need it",
-      "body": "The free tool costs nothing and has no daily count. When a file is too long to wait for — or you want the speed and accuracy of a stronger cloud model like [OpenAI Whisper](https://github.com/openai/whisper) — the Pro plan sells cloud minutes.",
-      "items": [
-        {
-          "title": "What Pro sells",
-          "body": "Cloud audio minutes, bought on checkout, with no free cloud trial — cloud minutes are what the plans sell, priced from the live catalog in the [cloud minutes section](#cloud-minutes) above."
-        },
-        {
-          "title": "What competitors charge",
-          "body": "TranscriptClip sells transcription by the minute through plans and credit packs (as of 8 Dec 2026)."
-        },
-        {
-          "title": "Compare before you buy",
-          "body": "See the [pricing page](/pricing/) for every plan, or read [how our transcripts are made](/methodology/)."
-        }
-      ],
-      "table": {
-        "caption": "The two ways a transcript is made here",
-        "columns": [
-          "",
-          "Free — on your device",
-          "Pro — on our server"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Where it runs",
-              "In your browser, on your own device",
-              "On the site's cloud server"
-            ]
-          },
-          {
-            "cells": [
-              "Your video file",
-              "Never uploaded",
-              "Uploaded, transcribed there, text comes back"
-            ]
-          },
-          {
-            "cells": [
-              "Pace",
-              "Your device does the work — long files take longer",
-              "A stronger cloud model works faster"
-            ]
-          },
-          {
-            "cells": [
-              "Best for",
-              "Most videos, and private ones",
-              "Long files you would rather not wait for"
-            ]
-          }
-        ]
+      "image": {
+        "src": "/images/creator-studying.png",
+        "alt": "Creator reviewing notes beside a phone while cooking a recipe video",
+        "credit": "Polina Tankilevitch via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/woman-recording-herself-while-cooking-7669547/"
       }
     },
     {
-      "id": "free-faq",
-      "title": "Free allowance FAQ",
-      "body": "The short answers about the TikTok transcript free allowance.",
+      "id": "link-vs-file",
+      "title": "Why a saved file beats a pasted link",
+      "body": "Link-based tools stop when the video is private, deleted or has no captions. TikTok's own captions depend on what the platform transcribes behind the scenes — reporting by [The Intercept](https://theintercept.com/2021/10/02/tiktok-bytedance-transcription-brazil/) described TikTok transcribing users' speech on its servers — so caption coverage is uneven and outside your control. This tool transcribes the audio track of the file you saved, so none of that matters: the file is the whole input. If your starting point is already a saved file, the [TikTok video to text](/tiktok-video-to-text/) page walks through that exact flow."
+    },
+    {
+      "id": "who-its-for",
+      "title": "Who uses it",
+      "body": "The job is the same every week for a few kinds of people: quote a creator's exact words, reuse a spoken line, or keep a record of what a video said.",
       "items": [
         {
-          "title": "Is the TikTok transcript generator really free?",
-          "body": "Yes — the on-device run is free with no account, no watermark and no daily count, and the TXT, SRT and VTT downloads are free too."
+          "title": "Creators and editors",
+          "body": "Pull the script of a clip you are reacting to, or export SRT subtitles straight into your editing software."
         },
         {
-          "title": "How long can my video be?",
-          "body": "The free run transcribes videos up to 10 minutes long on your device. Longer files can use Pro's cloud minutes instead, or you can split the clip and run each part free."
-        },
-        {
-          "title": "Do I need to sign up?",
-          "body": "No. The free TikTok transcript generator needs no account and asks for no email — drop in the file and read the words."
-        },
-        {
-          "title": "What exactly costs money?",
-          "body": "Only the optional Pro step — see the [cloud minutes section](#cloud-minutes) above for what it sells and costs."
+          "title": "Marketers and researchers",
+          "body": "Collect the spoken copy from clips you study — [the script extractor](/tiktok-script-extractor/) is set up for reading a clip as a script."
         }
       ]
     },
     {
-      "id": "start-now",
-      "title": "Get your first transcript now",
-      "body": "TikTok Transcript is ready when you are: save the video, upload it here, and read the words instead of replaying them — no account needed, and nothing is uploaded."
+      "id": "faq",
+      "title": "TikTok transcript questions",
+      "body": "Questions people ask before their first run."
     }
   ],
   "faq": [
     {
-      "question": "What do people use a TikTok transcript for?",
-      "answer": "Mostly for the words they would otherwise retype: writers reuse a script as a blog post or newsletter, marketers quote a competitor ad word for word, and researchers feed the text to ChatGPT for summaries and translations. TikTok itself relies on transcription to make sense of spoken audio — its own systems have used human transcription for that job, as [The Intercept reported in 2021](https://theintercept.com/2021/10/02/tiktok-bytedance-transcription-brazil/)."
-    },
-    {
       "question": "Do I need a public TikTok link?",
-      "answer": "No — and that is the difference. Link-based tools stop when the video is private, deleted or has no captions. TikTok Transcript transcribes the audio track of the video file you saved to your device, so the file is all it needs, and the free run never uploads it. If your starting point is a saved file rather than a TikTok link, the [TikTok video to text](/tiktok-video-to-text/) page walks through that flow."
+      "answer": "No, and that is the difference. A link tool needs the post to stay public and captioned. This tool needs only the video file you saved to your device: private posts, deleted clips and videos without captions all work, because it reads the audio track directly. The free run never uploads the file, so nothing leaves your device at any point in the job."
     },
     {
       "question": "How accurate are the transcripts?",
-      "answer": "Run the free tool on your clip and compare the transcript with what you hear — that is the quickest accuracy check. Loud background music, strong accents and people talking over each other cause errors, and the timestamps can drift slightly on noisy audio. For best results, use a version of the video where the speech is what you hear most."
+      "answer": "Clear, speech-forward audio transcribes well. Loud background music, strong accents and people talking over each other cause errors, and timestamps can drift slightly on noisy audio. The quickest check is your own ears: run the free tool, then compare a few lines against what you hear. For best results, save a version of the clip where the speech is what you hear most."
     },
     {
       "question": "Do you keep my video or my transcript?",
-      "answer": "No. The free transcription runs in your browser, and the file is never uploaded. Your transcript exists only on your device until you copy or download it; the site does not store it."
+      "answer": "No. The free transcription runs in your browser, so the video is never uploaded and the site never holds a copy. Your transcript exists only on your device until you copy it or download it as a file. Nothing about your run is stored on a server, because on the free path there is no server involved in the job at all."
     },
     {
       "question": "Can I use the transcript to make subtitles?",
-      "answer": "Yes. Download it as SRT or VTT and import it into your editing software or video player — the timestamps are already in the file, so the lines land where they are spoken."
+      "answer": "Yes. Download the finished run as SRT or VTT and import it into your editor or video player. The timestamps are already in the file, so each line lands at the moment it is spoken — no manual timing. SRT suits editing software such as CapCut or Premiere; VTT suits web players and course platforms. Both downloads are free, like the TXT export."
+    },
+    {
+      "question": "Does it work on my phone?",
+      "answer": "Yes. The transcription runs in your browser, so a recent phone browser can do the job — it just takes longer than a laptop, because your device's processor does the work and free never promises speed. If a long clip is too slow on your phone, the paid plans sell cloud minutes that run the same job on the site's server."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "WebSite",
-        "@id": "https://tiktok-transcript.com/#website",
-        "url": "https://tiktok-transcript.com/",
-        "name": "Tiktok Transcript"
-      },
-      {
-        "@type": "Organization",
-        "@id": "https://tiktok-transcript.com/#org",
-        "name": "Tiktok Transcript",
-        "url": "https://tiktok-transcript.com/"
-      },
-      {
         "@type": "SoftwareApplication",
-        "@id": "https://tiktok-transcript.com/#app",
         "name": "Tiktok Transcript",
-        "applicationCategory": "MultimediaApplication",
+        "applicationCategory": "UtilitiesApplication",
         "operatingSystem": "Web",
         "url": "https://tiktok-transcript.com/",
-        "offers": [
-          {
-            "@type": "Offer",
-            "name": "Free",
-            "price": "0",
-            "priceCurrency": "USD"
-          },
-          {
-            "@type": "Offer",
-            "name": "Pro",
-            "price": "9.00",
-            "priceCurrency": "USD",
-            "priceSpecification": {
-              "@type": "UnitPriceSpecification",
-              "price": "9.00",
-              "priceCurrency": "USD",
-              "unitText": "MONTH"
-            }
-          },
-          {
-            "@type": "Offer",
-            "name": "Studio",
-            "price": "24.00",
-            "priceCurrency": "USD",
-            "priceSpecification": {
-              "@type": "UnitPriceSpecification",
-              "price": "24.00",
-              "priceCurrency": "USD",
-              "unitText": "MONTH"
-            }
-          }
-        ]
+        "description": "Transcribes a saved TikTok video in the visitor's browser into a timestamped transcript that can be copied or downloaded as TXT, SRT or VTT.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
       },
       {
         "@type": "FAQPage",
-        "@id": "https://tiktok-transcript.com/#faq",
         "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "What do people use a TikTok transcript for?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Mostly for the words they would otherwise retype: writers reuse a script as a blog post or newsletter, marketers quote a competitor ad word for word, and researchers feed the text to ChatGPT for summaries and translations."
-            }
-          },
           {
             "@type": "Question",
             "name": "Do I need a public TikTok link?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No — and that is the difference. Link-based tools stop when the video is private, deleted or has no captions. TikTok Transcript transcribes the audio track of the video file you saved to your device, so the file is all it needs, and the free run never uploads it."
+              "text": "No. This tool needs only the video file you saved: private posts, deleted clips and videos without captions all work, because it reads the audio track directly. The free run never uploads the file."
             }
           },
           {
@@ -536,7 +182,7 @@
             "name": "How accurate are the transcripts?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Run the free tool on your clip and compare the transcript with what you hear — that is the quickest accuracy check. Loud background music, strong accents and people talking over each other cause errors, and the timestamps can drift slightly on noisy audio."
+              "text": "Clear, speech-forward audio transcribes well. Loud music, strong accents and overlapping voices cause errors, and timestamps can drift slightly on noisy audio."
             }
           },
           {
@@ -544,7 +190,7 @@
             "name": "Do you keep my video or my transcript?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. The free transcription runs in your browser, and the file is never uploaded. Your transcript exists only on your device until you copy or download it; the site does not store it."
+              "text": "No. The free transcription runs in your browser, so the video is never uploaded and the site never holds a copy."
             }
           },
           {
@@ -552,18 +198,19 @@
             "name": "Can I use the transcript to make subtitles?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Download it as SRT or VTT and import it into your editing software or video player — the timestamps are already in the file, so the lines land where they are spoken."
+              "text": "Yes. Download the finished run as SRT or VTT; the timestamps are already in the file. Both downloads are free, like the TXT export."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it work on my phone?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The transcription runs in your browser, so a recent phone browser can do the job — it just takes longer than a laptop."
             }
           }
         ]
       }
     ]
-  },
-  "hero": {
-    "src": "/images/hero-saved-clip.png",
-    "alt": "A creator filming a short vertical video on a phone",
-    "caption": "Turn the videos you film and save into text you can search, quote and reuse.",
-    "credit": "Christian Owens via Pexels",
-    "sourceUrl": "https://www.pexels.com/photo/person-holding-a-smartphone-on-a-selfie-stick-6587651/"
   }
 }

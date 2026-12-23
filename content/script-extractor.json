@@ -1,0 +1,198 @@
+{
+  "title": "Tiktok Transcript – TikTok Script Extractor Free Online",
+  "description": "Extract the spoken script from a TikTok video you saved. Free on-device tool returns a timestamped transcript you can copy or download as TXT, SRT or VTT.",
+  "h1": "TikTok Script Extractor",
+  "heroText": "Drop in the TikTok video file you already saved, and the spoken script comes back line by line with timestamps. The transcription runs on your own device with speech to text, so nothing is uploaded and no sign-up is needed. Copy the words or download transcript files as TXT, SRT or VTT.",
+  "ctas": [
+    {
+      "label": "Extract a script now",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-extraction-works",
+      "title": "How the extraction works",
+      "body": "The page's tool is the same transcriber this site is built around, set up for one job: turning a saved clip into a clean spoken script. Four steps take you from file to finished text.",
+      "steps": [
+        {
+          "title": "Save the video",
+          "body": "Keep the TikTok clip on your device the way you normally save any video. The tool works on the file, not on a link, so private, deleted and caption-less clips all work."
+        },
+        {
+          "title": "Drop the file in",
+          "body": "MP4, MOV, WEBM, M4A and WAV all work. The file stays on your device while the audio track is transcribed in your browser."
+        },
+        {
+          "title": "Read the timestamped script",
+          "body": "Every spoken line comes back with its position in the video, so you can jump straight to the hook, the demo or the call to action."
+        },
+        {
+          "title": "Copy or download",
+          "body": "Select the lines you need and copy them, or download transcript files as plain text, SRT subtitles or VTT captions."
+        }
+      ]
+    },
+    {
+      "id": "script-formats",
+      "title": "Three formats, one transcript",
+      "body": "The same result is exported three ways, and each format suits a different next step.",
+      "table": {
+        "caption": "What each download format is for",
+        "columns": [
+          "Format",
+          "Best for",
+          "What it contains"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "TXT",
+              "Reading, quoting, rewriting into a new script",
+              "The spoken lines with their timestamps, plain text"
+            ],
+            "status": "working",
+            "recordKey": "fmt-txt",
+            "observedAt": "2026-12-23"
+          },
+          {
+            "cells": [
+              "SRT",
+              "Burning subtitles into a video or loading them in an editor",
+              "Numbered caption blocks timed to the speech"
+            ],
+            "status": "working",
+            "recordKey": "fmt-srt",
+            "observedAt": "2026-12-23"
+          },
+          {
+            "cells": [
+              "VTT",
+              "Web players and platforms that take web captions",
+              "The same timed captions in the web video text track format"
+            ],
+            "status": "working",
+            "recordKey": "fmt-vtt",
+            "observedAt": "2026-12-23"
+          }
+        ],
+        "lastCheckedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "clean-script-tips",
+      "title": "Getting a clean script",
+      "body": "The transcriber follows the audio it is given, so the clearer the speech, the cleaner the script.",
+      "items": [
+        {
+          "title": "Pick the clearest copy",
+          "body": "If you have the same clip in two qualities, use the one where the voice is loudest. Heavy background music is the most common cause of wrong words."
+        },
+        {
+          "title": "Trim silence first",
+          "body": "Long quiet stretches and trailing sound waste nothing but add drift to timestamps. A trimmed file gives a tighter script."
+        },
+        {
+          "title": "One speaker is easiest",
+          "body": "Duets and conversations transcribe too, but lines where two people talk over each other can come out merged. Read those spots before you reuse the text."
+        },
+        {
+          "title": "Check names and slang",
+          "body": "Brand names, usernames and platform slang are where errors cluster. A quick pass over the script fixes them in seconds."
+        }
+      ]
+    },
+    {
+      "id": "long-videos",
+      "title": "Longer clips, faster turnaround",
+      "body": "On-device transcription makes a phone or an older laptop wait for long files. Paid plans add cloud minutes, which send the audio to a stronger model and come back faster. See the plans on the [pricing page](/pricing/) if a queue does not suit your deadline."
+    },
+    {
+      "id": "next-steps",
+      "title": "Where the script goes next",
+      "body": "A script is a starting point for other jobs on this site. The [TikTok video to text](/tiktok-video-to-text/) page covers the general flow, and [how to get a TikTok transcript](/how-to-get-tiktok-transcript/) compares three free ways to reach the same text."
+    },
+    {
+      "id": "closing",
+      "title": "Extract your first script",
+      "body": "The tool is on this page, free and without an account."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What exactly is a TikTok script here?",
+      "answer": "The words spoken in the video, written out line by line with a timestamp for each. It is the creator's voiceover or dialogue, not the caption typed under the clip. Creators use it to study hooks and structure, and to rewrite a format that works for their own videos."
+    },
+    {
+      "question": "Which files does the extractor accept?",
+      "answer": "MP4, MOV, WEBM, M4A and WAV. Any file you saved from TikTok or recorded yourself falls into one of these, so you rarely need to convert anything before dropping it in."
+    },
+    {
+      "question": "How do I get SRT subtitles from the script?",
+      "answer": "Run the transcription, then choose the SRT download next to the finished result. The timed caption blocks are generated from the same transcript, so the subtitles match the spoken lines without extra syncing work."
+    },
+    {
+      "question": "Can I edit the script after downloading it?",
+      "answer": "Yes. The downloads are ordinary text files, so any editor opens them. Fix a misheard name in the TXT, or adjust caption timing in the SRT, and the file keeps working wherever you load it."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "TikTok Script Extractor",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web browser",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Extract a timestamped spoken script from a saved TikTok video file, free, on your own device, with TXT, SRT and VTT downloads.",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Tiktok Transcript"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What exactly is a TikTok script here?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The words spoken in the video, written out line by line with a timestamp for each. It is the creator's voiceover or dialogue, not the caption typed under the clip."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which files does the extractor accept?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "MP4, MOV, WEBM, M4A and WAV. Any file you saved from TikTok or recorded yourself falls into one of these."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I get SRT subtitles from the script?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Run the transcription, then choose the SRT download next to the finished result. The timed caption blocks are generated from the same transcript."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I edit the script after downloading it?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The downloads are ordinary text files, so any editor opens them."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

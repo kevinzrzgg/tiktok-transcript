@@ -1,50 +1,38 @@
 {
   "title": "About Tiktok Transcript",
-  "description": "Who runs Tiktok Transcript, how its transcription works, and what the tool does not do. An independent site, run by its owner.",
+  "description": "Who runs Tiktok Transcript, how a transcript is made here, and what the site deliberately does not do.",
   "h1": "About Tiktok Transcript",
-  "heroText": "Tiktok Transcript turns a TikTok video you already have into text: a transcript with timestamps you can read, copy or download as a file. It is for creators, editors and researchers who need the words of a video they can already open on their own device.",
-  "ctas": [
-    {
-      "label": "Try the free tool",
-      "href": "/",
-      "primary": true
-    }
-  ],
+  "heroText": "Tiktok Transcript is a free transcription tool for people who work with TikTok videos: creators studying their own scripts, editors pulling quotes, researchers archiving what was actually said. You give it the video file you already saved; it hands back the words.",
+  "ctas": [],
   "sections": [
     {
-      "id": "how",
-      "title": "How a transcript is made",
-      "body": "The free transcription runs entirely in your browser, on your own device: you upload a file — MP4, MOV, WEBM, M4A or WAV — your device does the work, and the file is never uploaded.",
-      "items": [
-        {
-          "title": "The cloud path",
-          "body": "For jobs that need more speed or accuracy than a device gives, paid plans buy cloud audio minutes. Those send your input to the site's server and transcribe it there. Both paths return TXT, SRT or VTT."
-        },
-        {
-          "title": "Where the device path has limits",
-          "body": "A very long video, an older browser or a phone short on memory can make the on-device path slow or fail. That is a limit of your hardware, not a quota, and the cloud path exists for exactly those jobs."
-        }
-      ]
+      "id": "how-a-transcript-is-made",
+      "title": "How a transcript is made here",
+      "body": "The free tool runs the whole job in your browser. The video file you drop in is read locally, its audio track is transcribed on your device, and the timestamped text is produced there too, so the file is never uploaded. The practical limits follow from that: a recent browser is needed, and very long files take as long as your device needs."
     },
     {
-      "id": "not-do",
+      "id": "what-it-does-not-do",
       "title": "What it does not do",
-      "body": "The site transcribes a file you give it. Getting the file is your step, and a few things are left out by choice.",
+      "body": "Some things are left out on purpose.",
       "items": [
         {
-          "title": "No fetching by link",
-          "body": "The tool does not pull videos from TikTok for you and never signs into your account. You save the video to your device; the tool takes it from there."
+          "title": "No link fetching",
+          "body": "The tool transcribes a file you provide. It does not pull videos off TikTok for you, which keeps it useful for private, deleted and caption-less clips and keeps the site clear of downloading other people's posts."
         },
         {
-          "title": "No editing or caption-burning",
-          "body": "It returns text, not an edited video. There is no subtitle styling, no re-sync tool and no collaboration; any editor handles the SRT or VTT file it gives you."
+          "title": "No AI summaries",
+          "body": "The output is the spoken words and their timestamps. There are no generated summaries, chapters or rewrites, so nothing in a transcript is invented."
+        },
+        {
+          "title": "No stored transcripts",
+          "body": "Your transcript exists on your device until you copy or download it. The free path has nothing to store."
         }
       ]
     },
     {
-      "id": "who",
+      "id": "who-runs-it",
       "title": "Who runs it",
-      "body": "An independent site run by its owner — no company, no team, no outside investors. Questions about a result, a missing feature or a payment go through the form on the [contact page](/contact/) and reach the owner directly. Plans and prices sit on the [pricing page](/pricing/), and [How Our Transcripts Are Made](/methodology/) documents the method."
+      "body": "Tiktok Transcript is an independent site run by its owner, with no company behind it and no affiliation with TikTok or ByteDance. The paid plans exist to cover the cloud minutes that the site itself pays for; the free tool costs the site nothing and stays free. The [methodology page](/methodology/) documents how results are produced, and the [contact page](/contact/) reaches the owner directly."
     }
   ],
   "schema": {
@@ -52,18 +40,16 @@
     "@graph": [
       {
         "@type": "Article",
-        "@id": "https://tiktok-transcript.com/about/#article",
         "headline": "About Tiktok Transcript",
         "author": {
           "@type": "Organization",
-          "name": "Tiktok Transcript",
-          "url": "https://tiktok-transcript.com/"
+          "name": "Tiktok Transcript"
         },
         "publisher": {
           "@type": "Organization",
-          "name": "Tiktok Transcript",
-          "url": "https://tiktok-transcript.com/"
-        }
+          "name": "Tiktok Transcript"
+        },
+        "url": "https://tiktok-transcript.com/about/"
       }
     ]
   }
