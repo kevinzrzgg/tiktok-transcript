@@ -105,7 +105,7 @@
     {
       "id": "link-vs-file",
       "title": "Why a saved file beats a pasted link",
-      "body": "Link-based tools stop when the video is private, deleted or has no captions. TikTok's own captions depend on what the platform transcribes behind the scenes — reporting by [The Intercept](https://theintercept.com/2021/10/02/tiktok-bytedance-transcription-brazil/) described TikTok transcribing users' speech on its servers — so caption coverage is uneven and outside your control. This tool transcribes the audio track of the file you saved, so none of that matters: the file is the whole input. If your starting point is already a saved file, the [TikTok video to text](/tiktok-video-to-text/) page walks through that exact flow."
+      "body": "Link-based tools stop when the video is private, deleted or has no captions. TikTok's own captions depend on what the platform transcribes behind the scenes — reporting by [The Intercept](https://theintercept.com/2021/10/02/tiktok-bytedance-transcription-brazil/) described TikTok transcribing users' speech on its servers — so caption coverage is uneven and outside your control. This tool transcribes the audio track of the file you saved, so none of that matters: the file is the whole input. If your starting point is already a saved file, the [TikTok video to text](/tiktok-video-to-text/) page walks through that exact flow, and the [tiktok script extractor](/tiktok-script-extractor/) is the same transcriber set up for the one job of turning a saved clip into a clean spoken script."
     },
     {
       "id": "who-its-for",
