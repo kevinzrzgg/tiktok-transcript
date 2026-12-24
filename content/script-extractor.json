@@ -14,7 +14,7 @@
     {
       "id": "how-extraction-works",
       "title": "How the extraction works",
-      "body": "The page's tool is the same transcriber this site is built around, set up for one job: turning a saved clip into a clean spoken script. Four steps take you from file to finished text.",
+      "body": "The tool behind this guide is the same transcriber this site is built around, set up for one job: turning a saved clip into a clean spoken script. Four steps take you from file to finished text.",
       "steps": [
         {
           "title": "Save the video",
@@ -116,7 +116,7 @@
     {
       "id": "closing",
       "title": "Extract your first script",
-      "body": "The tool is on this page, free and without an account."
+      "body": "The tool is on the home page, free and without an account."
     }
   ],
   "faq": [

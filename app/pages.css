@@ -103,7 +103,9 @@
 .method-paths { width: 100%; height: auto; color: var(--text); }
 
 /* contact */
-.contact-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px; align-items: start; margin-bottom: 24px; }
+/* the form is the page's short part: it leads in its own measure and the
+   side sections follow below it — no half-empty second column beside it. */
+.contact-grid { display: grid; grid-template-columns: minmax(0, 56ch); gap: 48px; align-items: start; margin-bottom: 24px; }
 .contact-form { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; display: grid; gap: 8px; }
 .contact-form label { font-weight: 600; margin-top: 8px; }
 .contact-form input, .contact-form textarea { font: inherit; color: var(--text); background: var(--surface-alt); border: 1.5px solid var(--line-strong); border-radius: var(--radius-btn); padding: 10px 12px; width: 100%; box-sizing: border-box; }

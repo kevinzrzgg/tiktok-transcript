@@ -59,7 +59,7 @@ const primary = {
   extractorResultTitle: "Your script, timestamped and ready to copy",
   extractorMoreLabel: "Save the script as TXT, SRT or VTT",
   extractorMoreBody: "Not sure which to pick? TXT is the script alone for reading and quoting, SRT carries the timestamps into a subtitle editor, and VTT does the same job for a web player.",
-  extractorClosingAction: "Extract your script",
+  extractorClosingAction: "Transcribe my video",
   resultSummary: "{lines} lines, {duration} of speech",
   noSpeech: "No speech detected",
   toolCopy: "Copy transcript",
