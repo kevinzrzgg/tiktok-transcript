@@ -142,9 +142,9 @@ button.tt-example:hover { background: var(--accent-soft); border-color: var(--ac
 .tt[data-state="empty"] .tt-drop .ss-secondary { min-block-size: 52px; padding: 12px 28px; border: 0; background: var(--accent); color: var(--on-accent); font: 700 17px var(--font-text); }
 .tt[data-state="empty"] .tt-drop .ss-secondary:where(:hover, :focus-visible) { border: 0; background: #9b1b4c; }
 /* the step the visitor cannot take yet reads as a hint, not the headline:
-   neutral surface, quiet text, content-width — never a full-width block at
-   full strength over the drop box. */
-.tt[data-state="empty"] .tt-form .ss-primary[aria-disabled="true"] { justify-self: center; background: var(--surface-alt); color: var(--text-quiet); border: 1.5px solid var(--line); font-weight: 500; opacity: 1; cursor: pointer; }
+   same shape as when it is ready (full column width, same height and
+   radius), only quieter — soft surface, quiet text. */
+.tt[data-state="empty"] .tt-form .ss-primary[aria-disabled="true"] { background: var(--surface-alt); color: var(--text-quiet); border: 1.5px solid var(--line); font-weight: 500; opacity: 1; cursor: pointer; }
 .tt[data-state="empty"] .tt-form .ss-primary[aria-disabled="true"]:where(:hover, :focus-visible) { background: var(--surface-alt); color: var(--text); opacity: 1; }
 .tt[data-state="ready"] .tt-drop .ss-secondary { min-block-size: 48px; padding: 10px 22px; color: var(--text-quiet); font: 500 15px var(--font-text); }
 .tt-working { margin-top: 16px; }
