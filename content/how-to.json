@@ -57,7 +57,7 @@
     {
       "id": "transcribe-saved-file",
       "title": "Transcribe the saved video file",
-      "body": "When you need the complete script, word for word, with timestamps you can reuse, transcribe the audio track of the file itself. Our free tool does this in your browser: drop in the MP4, MOV, WEBM, M4A or WAV file you already saved — the guide on how to [turn a TikTok video into text](/tiktok-video-to-text/) walks through that flow in detail, and the full transcript comes back on your own device with nothing uploaded.",
+      "body": "When you need the complete script, word for word, with timestamps you can reuse, transcribe the audio track of the file itself. Our free tool does this in your browser: drop in the MP4, MOV, WEBM, M4A or WAV file you already saved — our [TikTok video to text](/tiktok-video-to-text/) guide walks through that flow in detail, and the full transcript comes back on your own device with nothing uploaded.",
       "steps": [
         {
           "title": "Save the TikTok video to your device",
@@ -158,7 +158,7 @@
     {
       "id": "privacy-note",
       "title": "What happens to your video",
-      "body": "The transcription way described above runs the whole job in your browser, so the saved file never leaves your device and the transcript is not stored anywhere. Copying text straight from a video screen, including on-screen captions, is its own task; there is a separate page on how to [copy the text from a TikTok video](/tiktok-video-text-copy/). Link-based services work differently: they fetch the video on their own server. TikTok itself transcribes some videos in the cloud on its side; The Intercept [reported on that practice in 2021](https://theintercept.com/2021/10/02/tiktok-bytedance-transcription-brazil/). If where your file goes matters to you, the device way is the one that keeps it local."
+      "body": "The transcription way described above runs the whole job in your browser, so the saved file never leaves your device and the transcript is not stored anywhere. Copying text straight from a video screen, including on-screen captions, is its own task; there is a separate [TikTok video text copy](/tiktok-video-text-copy/) guide for exactly that. Link-based services work differently: they fetch the video on their own server. TikTok itself transcribes some videos in the cloud on its side; The Intercept [reported on that practice in 2021](https://theintercept.com/2021/10/02/tiktok-bytedance-transcription-brazil/). If where your file goes matters to you, the device way is the one that keeps it local."
     },
     {
       "id": "start",
