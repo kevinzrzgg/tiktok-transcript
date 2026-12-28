@@ -781,6 +781,7 @@ export async function handleTranscribe(request, env, url) {
   // Settlement: usable delivery. cost_micros is the actual provider cost in USD millionths:
   // Deepgram nova-3 bills $0.0043 per audio minute ≈ 71.7 micros a second, taken from the duration
   // the provider returned. The provider call is made once (no retry loop), so the total is one call.
+  const costMicros = duration > 0 ? Math.round(duration * 71.6667) : null;
   if (measured) {
     await settleTrialTask(env, {
       projectId: env.SHIPSITE_PROJECT_ID,
@@ -788,9 +789,33 @@ export async function handleTranscribe(request, env, url) {
       access: "paid",
       outcome: "ok",
       reason: null,
-      costMicros: duration > 0 ? Math.round(duration * 71.6667) : null,
+      costMicros,
       seconds: duration > 0 ? duration : null,
     });
+    // Fulfilment: the first cloud job an account runs after paying. When the account's latest
+    // active purchase started after every completed job before this one, this job is that
+    // payment's first use — recorded once per purchase as a fulfilment event, carrying the
+    // same costMicros the settlement just used, so gross margin per fulfilment is computed,
+    // never invented. All guards stay in try/catch: measurement can never break transcription.
+    try {
+      const purchase = await env.DB.prepare(
+        "SELECT plan, started_at FROM purchases WHERE (account_id = ? OR email = ?) AND status = 'active' ORDER BY started_at DESC LIMIT 1"
+      ).bind(account.id, account.email).first();
+      if (purchase) {
+        const prev = await env.DB.prepare(
+          "SELECT MAX(created_at) AS last_use FROM jobs WHERE account_id = ? AND status = 'complete' AND id != ?"
+        ).bind(account.id, jobId).first();
+        const lastUse = prev?.last_use ?? null;
+        if (!lastUse || String(purchase.started_at) > String(lastUse)) {
+          await recordCheckoutEvent(env, "paid_first_use", "/api/transcribe", {
+            plan: purchase.plan,
+            tier: purchase.plan,
+            cost_micros: costMicros,
+            account: account.id,
+          });
+        }
+      }
+    } catch (err) { console.error("paid_first_use not stored", err?.message ?? err); }
   }
   const refreshed = await cloudAllowance(env, account);
   return json({
