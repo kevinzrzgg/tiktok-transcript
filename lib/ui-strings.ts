@@ -46,6 +46,8 @@ const primary = {
   stageLoading: "Loading the speech model (about 70 MB, once)",
   stageTranscribing: "Listening and writing",
   elapsed: "{time} elapsed",
+  etaTotal: "About {time} total, on this device (estimate)",
+  etaComeBack: "You can leave this tab open and come back",
   waitFreeNote: "This run is free — it finishes right here on your device, no payment needed. You can leave the tab open and come back.",
   waitCardTitle: "Still transcribing on your device — this run is free and finishes here. You can keep waiting, or Creator does the same job faster.",
   waitCardFree: "Free, on this device",

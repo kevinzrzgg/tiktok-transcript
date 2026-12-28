@@ -407,7 +407,7 @@ export default function TranscriptTool({ ui, language = "en" }: { ui: Transcript
             <div className="tt-progress" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress)} aria-valuetext={`${stageLine}, ${formatMessage(ui.elapsed, { time: clock(elapsed) })}`}>
               <span className="tt-progress-fill" style={{ width: `${progress}%` }} />
             </div>
-            <p className="tt-stage" role="status" aria-live="polite">{stageLine}. <span className="tt-elapsed">{formatMessage(ui.elapsed, { time: clock(elapsed) })}</span>{stage === "transcribing" && etaSeconds !== null ? <span className="tt-elapsed"> · About {clock(etaSeconds)} left (estimate)</span> : null}</p>
+            <p className="tt-stage" role="status" aria-live="polite">{stageLine}. <span className="tt-elapsed">{formatMessage(ui.elapsed, { time: clock(elapsed) })}</span>{stage === "transcribing" && etaSeconds !== null ? <span className="tt-elapsed"> · About {clock(etaSeconds)} left (estimate) — {ui.etaComeBack}</span> : null}{stage !== "transcribing" && durationRef.current > 0 ? <span className="tt-elapsed"> · {formatMessage(ui.etaTotal, { time: clock(durationRef.current * 0.5 + 6 + 8) })}</span> : null}</p>
             <p className="tt-note">{ui.waitFreeNote}</p>
             <button type="button" className="tt-btn tt-btn-quiet" onClick={cancel}>{ui.toolCancel}</button>
             {waitOffer && waitOffer.freeSeconds != null && waitOffer.paidSeconds != null && elapsed >= (waitOffer.afterSeconds ?? 20) ? (
