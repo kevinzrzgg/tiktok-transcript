@@ -211,7 +211,7 @@ async function handleAuth(request, env, url) {
 // live, PAYMENT_TEST_PRICES test). This code opens Waffo's own hosted checkout and
 // keeps the store's webhook honest: verify with the SDK's built-in platform key,
 // deduplicate on (eventType, eventId), then record the purchase.
-const TIERS = {
+export const TIERS = {
   creator: { name: "Creator", amount: 9, period: "month", minutes: 400, max_video_minutes: 180 },
   "creator-annual": { name: "Creator (yearly)", amount: 90, period: "year", minutes: 400, max_video_minutes: 180 },
   studio: { name: "Studio", amount: 19, period: "month", minutes: 1200, max_video_minutes: 180, batch_files: 10 },
@@ -230,7 +230,7 @@ const safeParse = (s) => { try { return s ? JSON.parse(s) : null; } catch { retu
 const INTRO = { creator: { amount: 2.49, label: "$2.49 for your first month (new customers only), then $9 a month" } };
 // The product names the catalog setup (scripts/waffo-setup.mjs) creates; renewals and
 // plan changes that arrive without the checkout's metadata are attributed by name.
-const TIER_BY_NAME = {
+export const TIER_BY_NAME = {
   "Tiktok Transcript Creator": "creator",
   "Tiktok Transcript Creator (yearly)": "creator-annual",
   "Tiktok Transcript Studio": "studio",
@@ -238,7 +238,7 @@ const TIER_BY_NAME = {
   "Tiktok Transcript 100 cloud minutes": "pack-100",
 };
 
-function paymentConfig(env) {
+export function paymentConfig(env) {
   const prod = env.SHIPSITE_ENVIRONMENT === "production";
   const merchantId = prod ? env.PAYMENT_MERCHANT_ID : env.PAYMENT_TEST_MERCHANT_ID;
   const privateKey = prod ? env.PAYMENT_PRIVATE_KEY : env.PAYMENT_TEST_PRIVATE_KEY;
@@ -272,7 +272,7 @@ function paymentConfig(env) {
 // The client is built per request from the environment's own keys (never at module top
 // level). Signing sessions carry no environment of their own, so the config states it
 // explicitly: the preview Worker signs test-store data, production signs prod data.
-function waffoClient(cfg) {
+export function waffoClient(cfg) {
   return new WaffoPancake({ merchantId: cfg.merchantId, privateKey: cfg.privateKey, environment: cfg.mode === "live" ? "prod" : "test" });
 }
 function priceEntry(cfg, tier) {

@@ -1,4 +1,14 @@
 import { handleApi } from "./backend/api.mjs";
+// Payment reconciliation (backend/sync.mjs): fetches the store's recent Waffo
+// charges and inserts any site order record the webhook never recorded, then
+// triggers the paid-first-use fulfilment tracking. The /api/pay/sync route is
+// handled here (one-directional import: sync.mjs -> api.mjs, never both ways).
+import { handlePaySync, paymentSync } from "./backend/sync.mjs";
+// Boot tick throttle: one reconciler run per isolate per interval. The run is
+// idempotent (dedupe by provider order id and charge id), so an isolate booting
+// again just re-reads the same charges and records nothing new.
+const PAYMENT_SYNC_INTERVAL_MS = 15 * 60 * 1000;
+let lastPaymentSyncAt = 0;
 // CSP script-src (CSP_SCRIPT_SRC wrangler var):
 //   unset / anything else -> no script-src of either kind (the default). The
 //                            enforced header still carries base-uri,
@@ -171,8 +181,17 @@ export default {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     if (new URL(request.url).pathname.startsWith("/api/")) {
+      const syncResponse = await handlePaySync(request, env);
+      if (syncResponse) return syncResponse;
       const api = await handleApi(request, env);
       if (api) return api;
+      // Boot tick: the first API request after an isolate boots runs the payment
+      // reconciliation in the background, at most once per interval. It never
+      // blocks or fails the request that triggered it.
+      if (ctx?.waitUntil && Date.now() - lastPaymentSyncAt > PAYMENT_SYNC_INTERVAL_MS) {
+        lastPaymentSyncAt = Date.now();
+        ctx.waitUntil(paymentSync(env).catch((err) => console.error("payment sync boot tick failed", err?.message ?? err)));
+      }
     }
     const hostRedirect = publicHostRedirect(request, env);
     if (hostRedirect) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: hostRedirect, "Cache-Control": "public, max-age=3600" } });
