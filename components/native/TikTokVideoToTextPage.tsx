@@ -16,7 +16,7 @@ const ui = {
 };
 
 // Neighbours the reader needs next: labels come from the routes' own nav copy.
-const related = ["/", "/tiktok-script-extractor/", "/how-to-get-tiktok-transcript/", "/pricing/", "/methodology/"]
+const related = ["/", "/toktranscript/", "/tiktok-script-extractor/", "/how-to-get-tiktok-transcript/", "/pricing/", "/methodology/"]
   .map((href) => ({ href, route: config.routes.find((r) => r.path === href) }))
   .filter((r) => r.route);
 

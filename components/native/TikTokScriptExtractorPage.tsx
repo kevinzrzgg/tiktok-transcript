@@ -10,7 +10,7 @@ const ui = uiStringsFor("en");
 // PageCtas and the lede live in DocPage now (shared with the other tool page).
 
 // Neighbours the reader needs next: labels come from the routes' own nav copy.
-const related = ["/tiktok-video-to-text/", "/how-to-get-tiktok-transcript/", "/"]
+const related = ["/tiktok-video-to-text/", "/toktranscript/", "/how-to-get-tiktok-transcript/", "/"]
   .map((href) => ({ href, route: config.routes.find((r) => r.path === href) }))
   .filter((r) => r.route);
 
