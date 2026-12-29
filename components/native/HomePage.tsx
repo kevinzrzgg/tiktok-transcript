@@ -8,6 +8,12 @@ import type { PageImage, PageSection } from "@/lib/content";
 
 const ui = uiStringsFor("en");
 
+// Guides a visitor who landed here often needs next: labels come from the
+// routes' own nav copy (same pattern as the guide pages' related-pages nav).
+const related = ["/tiktok-video-to-text/", "/toktranscript/", "/tiktok-script-extractor/", "/how-to-get-tiktok-transcript/"]
+  .map((href) => ({ href, route: config.routes.find((r) => r.path === href) }))
+  .filter((r) => r.route);
+
 /** [text](href) links inside approved copy, rendered as real links. */
 function Rich({ text }: { text: string }) {
   const parts: ReactNode[] = [];
@@ -149,6 +155,20 @@ export default function HomePage() {
             </div>
           </section>
         ) : null}
+
+        {/* homepage sections carry their own container; the guide pages' .page
+            pad does not exist here, so the nav takes one itself. */}
+        <div className="ss-container">
+          <nav className="related-pages" aria-label="Related pages">
+            <ul className="tt-export">
+              {related.map(({ href, route: r }) => (
+                <li key={href}>
+                  <a href={href}>{r?.navLabel ?? href}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
 
         <section className="ss-section ss-closing">
           <div className="ss-container ss-closing-inner">
