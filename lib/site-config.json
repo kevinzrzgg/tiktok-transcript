@@ -408,6 +408,17 @@
       "copyContractRef": "copy:550efdc2ccd8203d732a6c25499455b7264713ab2a36b0c3bbfae23380a33285",
       "verdict": "not_applicable",
       "lastModified": "2026-12-23"
+    },
+    {
+      "path": "/toktranscript/",
+      "contentKey": "toktranscript",
+      "role": "tool_variant",
+      "title": "Toktranscript – Turn a TikTok Video into Text",
+      "description": "Turn a TikTok video into text free in your browser. Drop the saved file and get a timestamped transcript you can copy or download as TXT, SRT or VTT.",
+      "index": true,
+      "navLabel": "Toktranscript",
+      "lastModified": "2026-12-29",
+      "canonical": "/toktranscript/"
     }
   ],
   "nav": [
@@ -1566,6 +1577,10 @@
         {
           "label": "Tiktok Transcript",
           "href": "/"
+        },
+        {
+          "label": "Toktranscript",
+          "href": "/toktranscript/"
         },
         {
           "label": "Video to Text",

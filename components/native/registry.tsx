@@ -44,6 +44,7 @@ import TikTokVideoToTextPage from "./TikTokVideoToTextPage.tsx";
 import HowToGetTikTokTranscriptPage from "./HowToGetTikTokTranscriptPage.tsx";
 import TikTokVideoTextCopyPage from "./TikTokVideoTextCopyPage.tsx";
 import TikTokScriptExtractorPage from "./TikTokScriptExtractorPage.tsx";
+import ToktranscriptPage from "./ToktranscriptPage.tsx";
 
 export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
@@ -60,4 +61,5 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/how-to-get-tiktok-transcript/": HowToGetTikTokTranscriptPage,
   "/tiktok-video-text-copy/": TikTokVideoTextCopyPage,
   "/tiktok-script-extractor/": TikTokScriptExtractorPage,
+  "/toktranscript/": ToktranscriptPage,
 };

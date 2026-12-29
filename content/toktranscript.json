@@ -1,0 +1,129 @@
+{
+  "title": "Toktranscript – Turn a TikTok Video into Text",
+  "description": "Turn a TikTok video into text free in your browser. Drop the saved file and get a timestamped transcript you can copy or download as TXT, SRT or VTT.",
+  "h1": "Turn a TikTok Video into Text",
+  "heroText": "The tool below runs right on this page. Drop in the video file you saved from TikTok — MP4, MOV, WEBM, M4A or WAV — and the transcript appears here in your browser. It works on the saved file, not on a pasted link, so there are no captions to find and no account to make. Everything else on this page sits below the tool, so you can start before you read.",
+  "ctas": [
+    {
+      "label": "Transcribe a video now",
+      "href": "/toktranscript/",
+      "primary": true
+    },
+    {
+      "label": "See how transcription works here",
+      "href": "/methodology/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "Three steps, start to finish",
+      "body": "There is no sign-up screen and no settings to learn. The whole job is: get the file onto your device, hand it to the tool, take the text away. If you have never saved a TikTok video to your device before, the guide on [how to get a TikTok transcript](/how-to-get-tiktok-transcript/) walks through the saving part in detail.",
+      "items": [
+        {
+          "title": "1. Save the video from TikTok",
+          "body": "Open the video in the TikTok app, tap Share, then Save video. The file lands in your device's downloads or gallery as a regular video file. Saving it yourself is what makes this work for videos no link-based tool can reach."
+        },
+        {
+          "title": "2. Drop the file into the tool",
+          "body": "Drag the saved file into the tool at the top of this page, or tap to pick it from your files. You can also use a clip you filmed yourself; the tool only cares about the audio track inside the file."
+        },
+        {
+          "title": "3. Read, copy, or download the transcript",
+          "body": "The transcript appears in the same tab, one timestamped line at a time. Read it there, copy it to your clipboard, or download it as TXT, SRT or VTT depending on what you need it for next."
+        }
+      ]
+    },
+    {
+      "id": "sample",
+      "title": "What the output actually looks like",
+      "body": "Rather than describe the result, here it is. This is the site's real sample transcript, loaded from a saved 42-second clip and shown exactly as the tool returns it — each line carries the moment it starts, the whole thing is searchable with your browser's find function, and in the tool you can edit any line in place before you copy or save it.",
+      "items": [
+        {
+          "title": "00:00",
+          "body": "Okay, three things nobody tells you about posting every day."
+        },
+        {
+          "title": "00:04",
+          "body": "One: your first video is going to be bad, and that's fine."
+        },
+        {
+          "title": "00:09",
+          "body": "Two: the algorithm is not your friend, it's a mirror."
+        },
+        {
+          "title": "00:15",
+          "body": "Post what people already search for, not what you think is clever."
+        },
+        {
+          "title": "00:22",
+          "body": "Three: consistency beats talent every single time."
+        },
+        {
+          "title": "00:28",
+          "body": "I posted forty videos before one of them took off."
+        },
+        {
+          "title": "00:34",
+          "body": "Save this one so you remember it on the days you want to quit."
+        }
+      ]
+    },
+    {
+      "id": "no-captions",
+      "title": "Videos with no subtitles still come out complete",
+      "body": "Most transcript tools for TikTok quietly depend on captions that already exist — the ones the creator typed or the ones TikTok generated. If a video has neither, those tools return nothing. This tool takes a different route: it reads the audio track of the file directly in your browser and writes down the spoken words, so a video with zero captions comes out fully transcribed anyway. Every line carries its start time, and the SRT or VTT export drops straight into the subtitle track of an editor such as CapCut or Premiere, ready for syncing against the clip."
+    },
+    {
+      "id": "check-it-here",
+      "title": "Four claims you can verify on this page",
+      "body": "Transcription tools ask for a lot of trust — your files, your time, sometimes your card. Everything claimed below is checkable right here, without taking anyone's word for it.",
+      "items": [
+        {
+          "title": "The file never leaves your device",
+          "body": "The transcription runs inside your browser tab. Open your browser's network inspector while a run is in progress and watch: nothing is uploaded to a server, because there is no server in the free path. That is the honest reason the tool works on private videos and videos the platform has already taken down — your saved file is the only copy it needs."
+        },
+        {
+          "title": "No account, no daily count",
+          "body": "There is no sign-up anywhere on this page, and nothing counts your runs: no daily quota, no cap, no email required. The whole job runs on your own machine, so there is no per-run cost for anyone to meter."
+        },
+        {
+          "title": "Every line is timestamped",
+          "body": "Scroll the sample transcript above: each line carries the moment it starts. That is not a preview feature — it is the same output every run produces."
+        },
+        {
+          "title": "All three export formats on every run",
+          "body": "TXT, SRT and VTT are each one click away from any finished transcript, on every run, with no extra step or gate."
+        }
+      ]
+    },
+    {
+      "id": "when-a-link-tool-is-the-wrong-tool",
+      "title": "Why this works where link tools stop",
+      "body": "Link-based tools fetch a video from TikTok's servers, which means they fail the moment TikTok's servers stop cooperating: the video went private, it was deleted, or it never had captions for them to scrape. This page never touches a link. Because the input is the file on your device, none of those situations matter — if you saved the video before it disappeared, the transcript is still one drop away. The same file-based route is what the [TikTok video to text](/tiktok-video-to-text/) tool on the homepage uses, and the [TikTok script extractor](/tiktok-script-extractor/) page covers the related job of pulling a spoken script out of a clip for rewriting."
+    },
+    {
+      "id": "start",
+      "title": "Your video is probably already saved",
+      "body": "If you have a TikTok video sitting in your downloads or gallery, you have everything this tool needs. Scroll back up, drop the file in, and read the words instead of replaying the clip again. If you are still weighing the ways to get the text, the guide on [how to get a TikTok transcript](/how-to-get-tiktok-transcript/) compares all three."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I just paste a TikTok link?",
+      "answer": "No — this tool works on the saved video file, not on a pasted link. Saving the file first is a step, but it is also the reason no-caption, private and deleted videos still transcribe: your saved copy is the only thing the tool needs."
+    },
+    {
+      "question": "How long does a run take?",
+      "answer": "It depends on your hardware and the clip, honestly. The transcription runs on your own device, so a newer laptop finishes faster than a phone or an older machine, and a longer clip takes longer than a short one. No speed promise here — the wait is the price of nothing being uploaded."
+    },
+    {
+      "question": "Is it really free, and how many runs do I get?",
+      "answer": "The tool on this page is free to use, and there is no counter behind it: no daily quota, no run cap, no account or email required. The paid side of this site is separate — it buys cloud minutes for faster, stronger transcription — and the pricing for that lives on its own page."
+    },
+    {
+      "question": "Where does my video go when I drop it in?",
+      "answer": "Nowhere. The file is read by your own browser, the transcript is built on your own device, and nothing is sent to a server. You can verify that with your browser's network inspector during a run."
+    }
+  ]
+}
