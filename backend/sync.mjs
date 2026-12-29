@@ -1,0 +1,175 @@
+// Payment reconciliation (the payment/sync step).
+//
+// Why it exists: /api/pay/webhook only grants orders Waffo pushes. A charge whose
+// event never arrives — a bare `charge` kind the handler does not match, a webhook
+// registered late, a missed delivery — left the site's purchases table without the
+// order record the revenue and fulfilment reports read. Measured 2026-12-27: the
+// store's $4.90 pack-100 charge at 2026-12-27T09:24:56.145Z (kind=charge) had
+// siteRecorded=false, imported=24.
+//
+// The sync runs on boot (throttled, the first /api/ request after an isolate
+// boots) and is reachable at GET /api/pay/sync. It fetches the store's recent succeeded payments
+// from Waffo's GraphQL API, inserts any purchase row the webhook did not record,
+// and triggers the paid-first-use fulfilment tracking (owner request
+// orq_rnev4ielwh: "付款后是否用上没统计") for a reconciled order that a completed
+// cloud job has already served. Dedupe: the purchases primary key (= provider
+// order id, the same id the webhook grants with, so an INSERT..ON CONFLICT can
+// never double-grant or overwrite a webhook record) plus a ledger keyed by
+// provider + mode + charge id. Prices, tiers and the free tier are never touched.
+// Every step is guarded: a sync failure never breaks a page or an API response.
+import { paymentConfig, waffoClient, TIERS, TIER_BY_NAME } from "./api.mjs";
+
+const LOOKBACK_DAYS = 90;
+
+const PAYMENTS_QUERY = `query {
+  payments(filter: { status: { eq: "succeeded" } }) {
+    id
+    status
+    createdAt
+    snapshotAmountDetails { currency total }
+    onetimeOrder { id buyerEmail onetimeProduct { id name } }
+    subscriptionOrder { id buyerEmail subscriptionProduct { id name } }
+  }
+}`;
+
+// Waffo returns ISO stamps; the site's tables (and the paid-first-use comparison
+// in backend/api.mjs handleTranscribe) use SQL "YYYY-MM-DD HH:MM:SS" strings.
+const sqlStamp = (iso) => {
+  const d = new Date(iso);
+  return Number.isNaN(d.getTime()) ? null : d.toISOString().replace("T", " ").slice(0, 19);
+};
+const sanitize = (s) => String(s ?? "").replace(/[^a-zA-Z0-9]/g, "").slice(0, 48);
+
+export async function paymentSync(env, log = console) {
+  if (!env?.DB) return { skipped: "no_db" };
+  const cfg = paymentConfig(env);
+  if (cfg.provider !== "waffo" || !cfg.merchantId || !cfg.privateKey) return { skipped: "payment_not_connected" };
+  const result = { fetched: 0, imported: 0, already_recorded: 0, first_use_recorded: 0, unattributed: 0, errors: [] };
+  // Tier attribution must not depend on the store's product display name staying
+  // in step with TIER_BY_NAME: a charge carries the product id checkout actually
+  // charged, and that id is pinned per tier in this environment's PAYMENT_PRICES
+  // (test pair on preview, live pair on production). The id map is authoritative;
+  // the name map only covers a product the prices config does not list.
+  const tierByProductId = {};
+  for (const [tier, entry] of Object.entries(cfg.prices ?? {})) {
+    const id = typeof entry === "string" ? entry : entry?.product;
+    if (id) tierByProductId[id] = tier;
+  }
+  let payments;
+  try {
+    const res = await waffoClient(cfg).graphql.query({ query: PAYMENTS_QUERY });
+    payments = res?.data?.payments ?? null;
+    if (!payments) throw new Error(JSON.stringify(res?.errors ?? res).slice(0, 300));
+  } catch (err) {
+    log.error?.("payment sync: waffo fetch failed", err?.message ?? err);
+    return { ...result, error: "waffo_fetch_failed" };
+  }
+  result.fetched = payments.length;
+  const cutoffIso = new Date(Date.now() - LOOKBACK_DAYS * 86400000).toISOString();
+  for (const payment of payments) {
+    try {
+      const chargeId = payment?.id;
+      if (!chargeId) continue;
+      const occurredIso = payment.createdAt ?? null;
+      // Reconcile recent charges only; older history predates the webhook setup.
+      if (occurredIso && occurredIso < cutoffIso) continue;
+      const order = payment.onetimeOrder ?? payment.subscriptionOrder ?? null;
+      const orderId = order?.id ?? null;
+      const email = typeof order?.buyerEmail === "string" && order.buyerEmail.includes("@") ? order.buyerEmail : null;
+      const productId =
+        payment.onetimeOrder?.onetimeProduct?.id ?? payment.subscriptionOrder?.subscriptionProduct?.id ?? null;
+      const productName =
+        payment.onetimeOrder?.onetimeProduct?.name ?? payment.subscriptionOrder?.subscriptionProduct?.name ?? null;
+      const tier = (productId && tierByProductId[productId]) || TIER_BY_NAME[productName] || null;
+      if (!tier || !orderId) { result.unattributed++; continue; }
+      const amount = payment?.snapshotAmountDetails?.currency === "USD"
+        ? Number(payment.snapshotAmountDetails.total)
+        : null;
+      const startedAt = sqlStamp(occurredIso);
+      // Insert the missing order record; a row the webhook granted (same primary
+      // key = order id) makes this a no-op, so webhook and sync can never both
+      // grant the same order or overwrite each other.
+      const ins = await env.DB
+        .prepare(
+          `INSERT INTO purchases (id, account_id, email, plan, period, status, amount_usd, provider, provider_session, provider_subscription, started_at)
+           VALUES (?, NULL, ?, ?, ?, 'active', ?, 'waffo', ?, ?, COALESCE(?, datetime('now')))
+           ON CONFLICT(id) DO NOTHING`
+        )
+        .bind(orderId, email, tier, TIERS[tier].period, amount, orderId, orderId, startedAt)
+        .run();
+      const inserted = (ins.meta?.changes ?? 0) > 0;
+      // One ledger row per provider charge id + timestamp, whatever the outcome.
+      await env.DB
+        .prepare(
+          `INSERT OR IGNORE INTO shipsite_synced_charges (provider, mode, charge_id, order_id, occurred_at, amount_usd, tier)
+           VALUES ('waffo', ?, ?, ?, ?, ?, ?)`
+        )
+        .bind(cfg.mode, chargeId, orderId, startedAt, amount, tier)
+        .run();
+      if (!inserted) { result.already_recorded++; continue; }
+      result.imported++;
+      if (await recordFirstUse(env, orderId, tier, email, log)) result.first_use_recorded++;
+    } catch (err) {
+      result.errors.push(String(err?.message ?? err).slice(0, 200));
+      log.error?.("payment sync: charge failed", err?.message ?? err);
+    }
+  }
+  return result;
+}
+
+// Fulfilment tracking for a reconciled order (owner request orq_rnev4ielwh). The
+// first cloud job the buyer runs at or after the purchase's start is the payment's
+// first real use; its cost is the same per-second figure handleTranscribe settles
+// with (71.6667 micros a second of Deepgram audio). The event id is derived from
+// the provider order id, so a later sync can never record the fulfilment twice,
+// and a purchase with no completed job yet stays unrecorded until one lands.
+async function recordFirstUse(env, orderId, tier, email, log) {
+  try {
+    if (!email) return false;
+    const account = await env.DB.prepare("SELECT id FROM accounts WHERE email = ? LIMIT 1").bind(email).first();
+    if (!account?.id) return false;
+    const purchase = await env.DB.prepare("SELECT started_at FROM purchases WHERE id = ?").bind(orderId).first();
+    const job = await env.DB
+      .prepare(
+        `SELECT id, seconds FROM jobs
+         WHERE account_id = ? AND status = 'complete' AND created_at >= ?
+         ORDER BY created_at ASC LIMIT 1`
+      )
+      .bind(account.id, purchase?.started_at ?? "1970-01-01 00:00:00")
+      .first();
+    if (!job) return false;
+    const seconds = Number(job.seconds);
+    const costMicros = seconds > 0 ? Math.round(seconds * 71.6667) : null;
+    const eventId = "pf_" + sanitize(orderId) + "_" + tier;
+    await env.DB
+      .prepare(
+        `INSERT OR IGNORE INTO shipsite_events (id, name, path, props, occurred_at)
+         VALUES (?, 'paid_first_use', '/api/pay/sync', ?, datetime('now'))`
+      )
+      .bind(eventId, JSON.stringify({
+        plan: tier, tier, cost_micros: costMicros, account: account.id, order_id: orderId, reconciled: true,
+      }).slice(0, 2000))
+      .run();
+    return true;
+  } catch (err) {
+    log.error?.("payment sync: paid_first_use backfill failed", err?.message ?? err);
+    return false;
+  }
+}
+
+// The /api/pay/sync endpoint: runs the reconciliation and reports what it did.
+// Idempotent — every charge is processed once — so it is safe to call again.
+export async function handlePaySync(request, env) {
+  const url = new URL(request.url);
+  if (url.pathname !== "/api/pay/sync") return null;
+  if (request.method !== "GET" && request.method !== "POST") {
+    return new Response(JSON.stringify({ error: "method_not_allowed" }), {
+      status: 405, headers: { "content-type": "application/json", allow: "GET, POST" },
+    });
+  }
+  const result = await paymentSync(env);
+  return new Response(JSON.stringify(result), {
+    status: result?.error ? 502 : 200,
+    headers: { "content-type": "application/json", "cache-control": "no-store" },
+  });
+}
