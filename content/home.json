@@ -108,6 +108,11 @@
       "body": "Link-based tools stop when the video is private, deleted or has no captions. TikTok's own captions depend on what the platform transcribes behind the scenes — reporting by [The Intercept](https://theintercept.com/2021/10/02/tiktok-bytedance-transcription-brazil/) described TikTok transcribing users' speech on its servers — so caption coverage is uneven and outside your control. This tool transcribes the audio track of the file you saved, so none of that matters: the file is the whole input. If your starting point is already a saved file, the guide on how to [turn a TikTok video into text](/tiktok-video-to-text/) walks through that exact flow, and the [tiktok script extractor](/tiktok-script-extractor/) is the same transcriber set up for the one job of turning a saved clip into a clean spoken script. If the caption text itself is all you need, there is a separate page on how to [copy the text from a TikTok video](/tiktok-video-text-copy/)."
     },
     {
+      "id": "tiktok-transcript-generator",
+      "title": "TikTok transcript generator — or your own device?",
+      "body": "Most results for this kind of tool paste a link into someone else's server; this site runs the transcription directly in your browser as a free TikTok transcript generator. The output is the same timestamped text, downloadable as TXT, SRT or VTT, and nothing is uploaded to the cloud unless you choose a paid plan — the free run never sends your file anywhere."
+    },
+    {
       "id": "who-its-for",
       "title": "Who uses it",
       "body": "The job is the same every week for a few kinds of people: quote a creator's exact words, reuse a spoken line, or keep a record of what a video said.",
@@ -148,6 +153,10 @@
     {
       "question": "Does it work on my phone?",
       "answer": "Yes. The transcription runs in your browser, so a recent phone browser can do the job — it just takes longer than a laptop, because your device's processor does the work and free never promises speed. If a long clip is too slow on your phone, the paid plans sell cloud minutes that run the same job on the site's server."
+    },
+    {
+      "question": "How does this TikTok transcript generator work?",
+      "answer": "You drop the TikTok video file you saved to your device into the tool, and your browser reads the audio track on your own device — on the free run the file is never uploaded. Each line of speech comes back with the second it starts, and you can copy the transcript or download it as TXT, SRT or VTT. It is free: no account, no daily limit and no watermark."
     }
   ],
   "schema": {
@@ -207,6 +216,14 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Yes. The transcription runs in your browser, so a recent phone browser can do the job — it just takes longer than a laptop."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does this TikTok transcript generator work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You drop the saved TikTok video file into the tool, and your browser reads the audio on your own device — the file is never uploaded on the free run. Each line of speech comes back with the second it starts, and you can copy the transcript or download it as TXT, SRT or VTT. It is free."
             }
           }
         ]
