@@ -72,11 +72,19 @@ export async function paymentSync(env, log = console) {
     if (id) tierByProductId[String(id).toLowerCase()] = tier;
   }
   // A charge carries the amount it settled at (Waffo snapshotAmountDetails).
+  // The total may arrive as a number or a numeric string ("4.90"); the currency
+  // is matched case-insensitively (a store snapshot with "usd" must still
+  // attribute), and a snapshot with no currency at all is accepted when the
+  // total itself is a finite number. A non-USD currency is still rejected.
   const amountOf = (payment) => {
     const details = payment?.snapshotAmountDetails;
-    if (details?.currency !== "USD") return null;
-    const amount = Number(details.total);
-    return Number.isFinite(amount) ? amount : null;
+    if (details == null) return null;
+    const total = details.total;
+    if (typeof total !== "number" && typeof total !== "string") return null;
+    const amount = Number(total);
+    if (!Number.isFinite(amount)) return null;
+    const currency = typeof details.currency === "string" ? details.currency.trim().toUpperCase() : "";
+    return currency === "" || currency === "USD" ? amount : null;
   };
   let payments;
   try {
@@ -144,6 +152,18 @@ export async function paymentSync(env, log = console) {
             order_id: orderId ?? null,
             amount_usd: amount,
             occurred_at: occurredIso,
+            // The store's raw snapshot of the settled amount, so the next run
+            // shows exactly why attribution missed (currency casing or absence,
+            // the total's shape). Ids and amounts only: any value that looks
+            // like a buyer email is dropped, never logged.
+            snapshot_amount_details:
+              payment?.snapshotAmountDetails == null
+                ? null
+                : Object.fromEntries(
+                    Object.entries(payment.snapshotAmountDetails).filter(
+                      ([, v]) => !(typeof v === "string" && v.includes("@"))
+                    )
+                  ),
           })
         );
         continue;
