@@ -106,14 +106,18 @@ export async function paymentSync(env, log = console) {
       const amount = amountOf(payment);
       const startedAt = sqlStamp(occurredIso);
       // Attribution, in order: the product id this environment's prices config pins
-      // (case-insensitive), the product's catalog name, then — last resort, only
-      // for a charge inside the 90-day lookback that carries an order id — the
-      // settled USD amount. The amount fallback never attributes without an order id.
+      // (case-insensitive), the product's catalog name, then — last resort, for a
+      // charge inside the 90-day lookback — the settled USD amount against the
+      // known one-time amounts. The amount fallback attributes even without an
+      // order id (owner promise, orq_rnev4ielwh: the $4.90 pack charge Waffo
+      // recorded without one); when the order id is missing, a stable synthetic
+      // one is derived from the provider charge id, so the record is idempotent
+      // on re-run and can never collide with a webhook row's real order id.
       let tier = (productId && tierByProductId[String(productId).toLowerCase()]) || TIER_BY_NAME[productName] || null;
-      if (!tier && orderId && amount != null && occurredIso && occurredIso >= cutoffIso) {
+      if (!tier && amount != null && occurredIso && occurredIso >= cutoffIso) {
         tier = tierForAmount(amount);
       }
-      if (!tier || !orderId) {
+      if (!tier) {
         result.unattributed++;
         // Diagnostic ledger row: the charge itself is kept (tier NULL, with its
         // amount and occurred_at) so the next check can see exactly that a charge
@@ -144,6 +148,11 @@ export async function paymentSync(env, log = console) {
         );
         continue;
       }
+      // A charge Waffo recorded without an order id still gets a stable order id,
+      // derived from the provider charge id, so the purchases primary key stays
+      // filled and a re-run finds the row (idempotent); a webhook row with a real
+      // order id can never collide with a synthetic "wo_" id.
+      const effectiveOrderId = orderId ?? ("wo_" + sanitize(chargeId));
       // Insert the missing order record; a row the webhook granted (same primary
       // key = order id) makes this a no-op, so webhook and sync can never both
       // grant the same order or overwrite each other.
@@ -153,7 +162,7 @@ export async function paymentSync(env, log = console) {
            VALUES (?, NULL, ?, ?, ?, 'active', ?, 'waffo', ?, ?, COALESCE(?, datetime('now')))
            ON CONFLICT(id) DO NOTHING`
         )
-        .bind(orderId, email, tier, TIERS[tier].period, amount, orderId, orderId, startedAt)
+        .bind(effectiveOrderId, email, tier, TIERS[tier].period, amount, effectiveOrderId, effectiveOrderId, startedAt)
         .run();
       const inserted = (ins.meta?.changes ?? 0) > 0;
       // One ledger row per provider charge id, whatever the outcome. An earlier
@@ -168,11 +177,11 @@ export async function paymentSync(env, log = console) {
              amount_usd = COALESCE(shipsite_synced_charges.amount_usd, excluded.amount_usd),
              tier = COALESCE(shipsite_synced_charges.tier, excluded.tier)`
         )
-        .bind(cfg.mode, chargeId, orderId, startedAt, amount, tier)
+        .bind(cfg.mode, chargeId, effectiveOrderId, startedAt, amount, tier)
         .run();
       if (!inserted) { result.already_recorded++; continue; }
       result.imported++;
-      if (await recordFirstUse(env, orderId, tier, email, log)) result.first_use_recorded++;
+      if (await recordFirstUse(env, effectiveOrderId, tier, email, log)) result.first_use_recorded++;
     } catch (err) {
       result.errors.push(String(err?.message ?? err).slice(0, 200));
       log.error?.("payment sync: charge failed", err?.message ?? err);
