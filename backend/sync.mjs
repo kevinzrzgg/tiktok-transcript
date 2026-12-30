@@ -21,6 +21,20 @@ import { paymentConfig, waffoClient, TIERS, TIER_BY_NAME } from "./api.mjs";
 
 const LOOKBACK_DAYS = 90;
 
+// Amount-based last-resort attribution (USD totals from snapshotAmountDetails).
+// Used only when neither the product id nor the product name matches: a charge of
+// a known one-time price attributes to that tier. The annual amounts (90/190) are
+// deliberately absent — an annual charge the id and name both miss stays
+// unattributed and is written to the ledger for diagnosis rather than guessed.
+const TIERS_BY_AMOUNT = [
+  [4.9, "pack-100"],
+  [2.49, "creator"],
+  [9.0, "creator"],
+  [19.0, "studio"],
+];
+const tierForAmount = (amount) =>
+  TIERS_BY_AMOUNT.find(([known]) => Math.abs(amount - known) < 0.005)?.[1] ?? null;
+
 const PAYMENTS_QUERY = `query {
   payments(filter: { status: { eq: "succeeded" } }) {
     id
@@ -53,8 +67,17 @@ export async function paymentSync(env, log = console) {
   const tierByProductId = {};
   for (const [tier, entry] of Object.entries(cfg.prices ?? {})) {
     const id = typeof entry === "string" ? entry : entry?.product;
-    if (id) tierByProductId[id] = tier;
+    // Compared case-insensitively: a product id whose casing drifted in the store
+    // still attributes (the $4.90 pack charge failed on an exact-match id).
+    if (id) tierByProductId[String(id).toLowerCase()] = tier;
   }
+  // A charge carries the amount it settled at (Waffo snapshotAmountDetails).
+  const amountOf = (payment) => {
+    const details = payment?.snapshotAmountDetails;
+    if (details?.currency !== "USD") return null;
+    const amount = Number(details.total);
+    return Number.isFinite(amount) ? amount : null;
+  };
   let payments;
   try {
     const res = await waffoClient(cfg).graphql.query({ query: PAYMENTS_QUERY });
@@ -80,12 +103,47 @@ export async function paymentSync(env, log = console) {
         payment.onetimeOrder?.onetimeProduct?.id ?? payment.subscriptionOrder?.subscriptionProduct?.id ?? null;
       const productName =
         payment.onetimeOrder?.onetimeProduct?.name ?? payment.subscriptionOrder?.subscriptionProduct?.name ?? null;
-      const tier = (productId && tierByProductId[productId]) || TIER_BY_NAME[productName] || null;
-      if (!tier || !orderId) { result.unattributed++; continue; }
-      const amount = payment?.snapshotAmountDetails?.currency === "USD"
-        ? Number(payment.snapshotAmountDetails.total)
-        : null;
+      const amount = amountOf(payment);
       const startedAt = sqlStamp(occurredIso);
+      // Attribution, in order: the product id this environment's prices config pins
+      // (case-insensitive), the product's catalog name, then — last resort, only
+      // for a charge inside the 90-day lookback that carries an order id — the
+      // settled USD amount. The amount fallback never attributes without an order id.
+      let tier = (productId && tierByProductId[String(productId).toLowerCase()]) || TIER_BY_NAME[productName] || null;
+      if (!tier && orderId && amount != null && occurredIso && occurredIso >= cutoffIso) {
+        tier = tierForAmount(amount);
+      }
+      if (!tier || !orderId) {
+        result.unattributed++;
+        // Diagnostic ledger row: the charge itself is kept (tier NULL, with its
+        // amount and occurred_at) so the next check can see exactly that a charge
+        // exists but was never attributed; an attributed pass later fills it in.
+        try {
+          await env.DB.prepare(
+            `INSERT INTO shipsite_synced_charges (provider, mode, charge_id, order_id, occurred_at, amount_usd, tier)
+             VALUES ('waffo', ?, ?, ?, ?, ?, NULL)
+             ON CONFLICT(provider, mode, charge_id) DO UPDATE SET
+               order_id = COALESCE(shipsite_synced_charges.order_id, excluded.order_id),
+               occurred_at = COALESCE(shipsite_synced_charges.occurred_at, excluded.occurred_at),
+               amount_usd = COALESCE(shipsite_synced_charges.amount_usd, excluded.amount_usd)`
+          ).bind(cfg.mode, chargeId, orderId, startedAt, amount).run();
+        } catch (err) {
+          log.error?.("payment sync: diagnostic ledger row failed", err?.message ?? err);
+        }
+        // Privacy: ids and amounts only — never a buyer email.
+        log.error?.(
+          "payment sync: charge unattributed after product id, product name and amount fallback",
+          JSON.stringify({
+            charge_id: chargeId,
+            product_id: productId,
+            product_name: productName,
+            order_id: orderId ?? null,
+            amount_usd: amount,
+            occurred_at: occurredIso,
+          })
+        );
+        continue;
+      }
       // Insert the missing order record; a row the webhook granted (same primary
       // key = order id) makes this a no-op, so webhook and sync can never both
       // grant the same order or overwrite each other.
@@ -98,11 +156,17 @@ export async function paymentSync(env, log = console) {
         .bind(orderId, email, tier, TIERS[tier].period, amount, orderId, orderId, startedAt)
         .run();
       const inserted = (ins.meta?.changes ?? 0) > 0;
-      // One ledger row per provider charge id + timestamp, whatever the outcome.
+      // One ledger row per provider charge id, whatever the outcome. An earlier
+      // pass's diagnostic row (tier NULL) is filled in, never overwritten.
       await env.DB
         .prepare(
-          `INSERT OR IGNORE INTO shipsite_synced_charges (provider, mode, charge_id, order_id, occurred_at, amount_usd, tier)
-           VALUES ('waffo', ?, ?, ?, ?, ?, ?)`
+          `INSERT INTO shipsite_synced_charges (provider, mode, charge_id, order_id, occurred_at, amount_usd, tier)
+           VALUES ('waffo', ?, ?, ?, ?, ?, ?)
+           ON CONFLICT(provider, mode, charge_id) DO UPDATE SET
+             order_id = COALESCE(shipsite_synced_charges.order_id, excluded.order_id),
+             occurred_at = COALESCE(shipsite_synced_charges.occurred_at, excluded.occurred_at),
+             amount_usd = COALESCE(shipsite_synced_charges.amount_usd, excluded.amount_usd),
+             tier = COALESCE(shipsite_synced_charges.tier, excluded.tier)`
         )
         .bind(cfg.mode, chargeId, orderId, startedAt, amount, tier)
         .run();
