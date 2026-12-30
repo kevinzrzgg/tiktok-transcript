@@ -54,11 +54,12 @@ const sqlStamp = (iso) => {
 };
 const sanitize = (s) => String(s ?? "").replace(/[^a-zA-Z0-9]/g, "").slice(0, 48);
 
-export async function paymentSync(env, log = console) {
+export async function paymentSync(env, log = console, diag = false) {
   if (!env?.DB) return { skipped: "no_db" };
   const cfg = paymentConfig(env);
   if (cfg.provider !== "waffo" || !cfg.merchantId || !cfg.privateKey) return { skipped: "payment_not_connected" };
   const result = { fetched: 0, imported: 0, already_recorded: 0, first_use_recorded: 0, unattributed: 0, errors: [] };
+  if (diag) result.diag = [];
   // Tier attribution must not depend on the store's product display name staying
   // in step with TIER_BY_NAME: a charge carries the product id checkout actually
   // charged, and that id is pinned per tier in this environment's PAYMENT_PRICES
@@ -96,6 +97,39 @@ export async function paymentSync(env, log = console) {
     return { ...result, error: "waffo_fetch_failed" };
   }
   result.fetched = payments.length;
+  // Diagnostics (owner request orq_rnev4ielwh): one sanitized entry per fetched
+  // payment, collected BEFORE the attribution loop so the raw shape Waffo
+  // returns is visible when the amount fallback misses. Read-only: no guard,
+  // ledger row, idempotency check or attribution step below changes.
+  if (diag) {
+    for (const payment of payments) {
+      const details = payment?.snapshotAmountDetails ?? null;
+      result.diag.push({
+        charge_id: payment?.id ?? null,
+        occurred_at: payment?.createdAt ?? null,
+        order_id_present: Boolean(
+          payment?.onetimeOrder?.id ?? payment?.subscriptionOrder?.id ?? null
+        ),
+        product_id:
+          payment?.onetimeOrder?.onetimeProduct?.id ??
+          payment?.subscriptionOrder?.subscriptionProduct?.id ??
+          null,
+        product_name:
+          payment?.onetimeOrder?.onetimeProduct?.name ??
+          payment?.subscriptionOrder?.subscriptionProduct?.name ??
+          null,
+        amount_details:
+          details == null
+            ? null
+            : Object.fromEntries(
+                Object.entries(details).filter(
+                  ([, v]) => !(typeof v === "string" && v.includes("@"))
+                )
+              ),
+        amount_parsed: amountOf(payment),
+      });
+    }
+  }
   const cutoffIso = new Date(Date.now() - LOOKBACK_DAYS * 86400000).toISOString();
   for (const payment of payments) {
     try {
@@ -260,7 +294,8 @@ export async function handlePaySync(request, env) {
       status: 405, headers: { "content-type": "application/json", allow: "GET, POST" },
     });
   }
-  const result = await paymentSync(env);
+  const diag = url.searchParams.has("diag");
+  const result = await paymentSync(env, console, diag);
   return new Response(JSON.stringify(result), {
     status: result?.error ? 502 : 200,
     headers: { "content-type": "application/json", "cache-control": "no-store" },
